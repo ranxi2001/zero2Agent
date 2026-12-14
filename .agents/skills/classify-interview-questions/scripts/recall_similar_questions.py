@@ -100,6 +100,8 @@ TERM_EXPANSIONS = (
     (re.compile(r"\bstring\b"), "string 字符串"),
 )
 SOURCE_SEMANTIC_TAGS = frozenset({"semantic:coding-workflow", "semantic:context-skills"})
+SOURCE_LINK_RE = re.compile(r"\[[^\]]*\]\(https?://[^)]+\)")
+FOLLOW_UP_RE = re.compile(r"(?:同题|追问)[：:]([^【】；\n]+)")
 
 
 @dataclass(frozen=True)
@@ -169,7 +171,8 @@ def parse_index(path: Path) -> list[IndexedQuestion]:
             title = heading_question.group(1).strip()
             questions.append(make_indexed_question(dimension, title, raw_line))
             continue
-        question_match = QUESTION_RE.match(raw_line)
+        # Numbered lines in a seasonal article are answer steps, not questions.
+        question_match = None if dimension.startswith("backend:") else QUESTION_RE.match(raw_line)
         if not question_match or dimension == "unknown":
             if in_algorithm_table:
                 row_match = TABLE_ROW_RE.match(raw_line)
@@ -202,8 +205,13 @@ def parse_json_index(path: Path) -> list[IndexedQuestion]:
 
 
 def make_indexed_question(dimension: str, title: str, search_text: str) -> IndexedQuestion:
-    tokens = list(tokenize(search_text, semantic_text=title))
-    tokens.extend(tag for tag in semantic_tags(search_text) if tag in SOURCE_SEMANTIC_TAGS)
+    # Evidence URLs and employer names must not penalize frequently cited titles in BM25.
+    tokens = list(tokenize(title))
+    annotations = FOLLOW_UP_RE.findall(SOURCE_LINK_RE.sub("", search_text))
+    # Limit free-text follow-ups to one title's worth of additional tokens.
+    tokens.extend(tokenize(" ".join(annotations), semantic_text="")[:len(tokens)])
+    tags = {tag for note in annotations for tag in semantic_tags(note)}
+    tokens.extend(sorted((tags & SOURCE_SEMANTIC_TAGS).difference(tokens)))
     return IndexedQuestion(
         dimension=dimension,
         title=title,

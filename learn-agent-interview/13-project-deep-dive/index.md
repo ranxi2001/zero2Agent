@@ -1,7 +1,7 @@
 ---
 layout: default
 title: 简历项目拷打：面试官追着你的 Agent 项目问到底
-description: Agent 面试中最难的环节不是八股，而是面试官针对你简历上的项目穷追猛打。本文覆盖 12 道高频项目拷打题，从部署上线到性能优化，教你怎么从「做过」答到「做深」。适用于淘宝闪购、阿里、字节等大厂 AI Agent 岗位面试准备。
+description: Agent 面试中最难的环节不是八股，而是面试官针对你简历上的项目穷追猛打。本文覆盖 25 道高频项目拷打题，从部署上线到性能优化，教你怎么从「做过」答到「做深」。适用于淘宝闪购、阿里、字节等大厂 AI Agent 岗位面试准备。
 keywords: Agent面试项目拷打,简历项目追问,Agent项目经验,淘宝闪购AI面试,阿里Agent面试,Agent部署上线,知识库构建面试,工具调用面试,意图识别面试,RAG面试实战,Agent框架选型
 eyebrow: Agent 面试通关 / 13
 ---
@@ -12,7 +12,7 @@ eyebrow: Agent 面试通关 / 13
 
 面试官拿着你的简历，从架构选型到线上效果，一层一层往下挖。回答得越泛，追问越狠；回答得越具体，面试官越满意。项目拷打没有标准答案——面试官听的不是“正确答案”，而是**你做决策的过程**：为什么选 A 不选 B？遇到问题怎么排查？效果不好怎么迭代？
 
-本维度覆盖面试官针对 Agent 项目最常追问的 12 个方向。每道题的“新手答”是面试官一听就知道你没做过的典型回答，“高手答”是真正做过项目的人才说得出的深度。
+本维度覆盖面试官针对 Agent 项目常问的 25 道题。每道题的“新手答”是面试官一听就知道你没做过的典型回答，“高手答”是真正做过项目的人才说得出的深度。
 
 **面试官识别假经验的三个信号**：
 1. 只描述架构不描述决策——“我们用了 LangChain”但说不出为什么
@@ -26,7 +26,7 @@ eyebrow: Agent 面试通关 / 13
 
 ### Q：你的 Agent 项目用了什么框架？为什么选它？
 
-> 来源：淘宝闪购 AI应用研发 一面 【CVTE AI应用工程师一面追问：为什么基于 LangGraph 做】；[互联网金融 Agent 开发三面](https://www.nowcoder.com/feed/main/detail/88c55ee65af04ac98c218b9d17c47a71)；[百度 Agent 二面](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)；本轮追问：第一个Coding Agent项目是基于什么开源项目改的吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)）；[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)；[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)；本轮追问：如果选择一个开源框架构建 Agent Runtime，会从哪些维度选型？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；本轮追问：为什么选 LangGraph，不选 LangChain 或者其他编排框架？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；本轮追问：为什么选 LangGraph？工作流是怎样的？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)；本轮追问：你之前的项目从 Hello Agent 改成 LangGraph，改造做了哪些改动，解决了什么痛点？（[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[10.15 阶跃星辰 开发者关系技术向实习一面](https://www.nowcoder.com/feed/main/detail/277091082aa9484a96a15d49af4b047a)；[阳光保险AI应用开发一面](https://www.nowcoder.com/feed/main/detail/20a1e12257c441d4804216625f11f8f4)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)；[海尔 Agent 系统工程师一面](https://www.nowcoder.com/feed/main/detail/f05864ee1b43409297abd2610078c790)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)；[数字政通 Agent 研发一面](https://www.nowcoder.com/feed/main/detail/8e7596549e1c4ff197f755284a30484e)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[快手 AI 应用二面](https://www.nowcoder.com/discuss/944286343738257408)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)
+> 来源：淘宝闪购 AI应用研发 一面 【CVTE AI应用工程师一面追问：为什么基于 LangGraph 做】；[互联网金融 Agent 开发三面](https://www.nowcoder.com/feed/main/detail/88c55ee65af04ac98c218b9d17c47a71)；[百度 Agent 二面](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)；本轮追问：第一个Coding Agent项目是基于什么开源项目改的吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)）；[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)；[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)；本轮追问：如果选择一个开源框架构建 Agent Runtime，会从哪些维度选型？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；本轮追问：为什么选 LangGraph，不选 LangChain 或者其他编排框架？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；本轮追问：为什么选 LangGraph？工作流是怎样的？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)；本轮追问：你之前的项目从 Hello Agent 改成 LangGraph，改造做了哪些改动，解决了什么痛点？（[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[10.15 阶跃星辰 开发者关系技术向实习一面](https://www.nowcoder.com/feed/main/detail/277091082aa9484a96a15d49af4b047a)；[阳光保险AI应用开发一面](https://www.nowcoder.com/feed/main/detail/20a1e12257c441d4804216625f11f8f4)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)；[海尔 Agent 系统工程师一面](https://www.nowcoder.com/feed/main/detail/f05864ee1b43409297abd2610078c790)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)；[数字政通 Agent 研发一面](https://www.nowcoder.com/feed/main/detail/8e7596549e1c4ff197f755284a30484e)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[快手 AI 应用二面](https://www.nowcoder.com/discuss/944286343738257408)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)；[未注明公司 RAG 校招面试官记录](https://www.nowcoder.com/discuss/959131488123994112)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)；[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)；[卓尔摄影 AI 全栈社招面试](https://www.nowcoder.com/discuss/957607560478035968)；[蚂蚁集团 Agent 应用一面](https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
 
 **新手答**：“用了 LangChain，因为最流行，社区资源多。”
 
@@ -63,6 +63,8 @@ eyebrow: Agent 面试通关 / 13
 
 **追问补充**：以 Eino 为例，可核对组件、流式编排、回调和 Checkpoint 等接口，再用最小原型验证重试、恢复、Trace 与自定义节点是否满足需求，不能只因项目使用 Go 就决定选型。[Eino 文档](https://www.cloudwego.io/docs/eino/)记录了这些模块；具体版本的能力与限制仍应实测，并保留替换模型和执行后端的边界。
 
+**追问补充**：先说具体复用了哪一层。例如 [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) 提供现成执行循环与工具能力，[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)偏向显式编排有状态的长任务。若只需要单次请求和少量固定步骤，直接写业务代码也应纳入对照。
+
 **差距在哪**：新手选框架没有理由，或者理由是“最流行”。高手能说清楚框架的优缺点、在项目中的实际体验、以及做了哪些取舍。面试官考的不是“你用没用 LangChain”，而是**你有没有能力评估技术选型的 trade-off**。回答“没用框架”不丢分，回答“用了但说不出为什么”才丢分。
 
 **追问：出于安全合规考量，开源方案和闭源 SDK 怎么选？**
@@ -85,7 +87,7 @@ eyebrow: Agent 面试通关 / 13
 
 ### Q：你的 Agent 项目有没有真正上线部署？线上效果怎么样？
 
-> 来源：淘宝闪购 AI应用研发 一面【[汇川技术-AI全栈开发工程师 技术一面 8/27 应届实习（含转正）](https://www.nowcoder.com/discuss/925156092424749056)追问：日常有没有将项目上线到云服务器？】；[科大讯飞羚羊 一面](https://www.nowcoder.com/feed/main/detail/e5141a1836ff4e8889edf42dcc85e86a)；[阿里云 AI 评测工程师 MaaS 评测 一面](https://www.nowcoder.com/feed/main/detail/472458811ea24fd9bc22dbd1780dbd9a)
+> 来源：淘宝闪购 AI应用研发 一面【[汇川技术-AI全栈开发工程师 技术一面 8/27 应届实习（含转正）](https://www.nowcoder.com/discuss/925156092424749056)追问：日常有没有将项目上线到云服务器？】；[科大讯飞羚羊 一面](https://www.nowcoder.com/feed/main/detail/e5141a1836ff4e8889edf42dcc85e86a)；[阿里云 AI 评测工程师 MaaS 评测 一面](https://www.nowcoder.com/feed/main/detail/472458811ea24fd9bc22dbd1780dbd9a)；[苏州博世 AI 工程师学员技术面](https://www.nowcoder.com/discuss/961947793298419712)；[蔚森智能 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/9885ed76dc5f46b0aee12f98cb2ea8aa)；[小红书 AI 全栈二面](https://www.nowcoder.com/feed/main/detail/f9d0229e8501404aa71d86e1e8b282e7)；[未注明公司 AI 开发实习面试](https://www.nowcoder.com/feed/main/detail/75553ff2dea9406ab30a5bfc863da213)；[字节跳动飞书一面](https://www.nowcoder.com/feed/main/detail/aa8cc4a7185b48d49ba092932aaa782a)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“做了一个 demo，效果挺好的，能完成基本的对话和工具调用。”
 
@@ -117,6 +119,8 @@ eyebrow: Agent 面试通关 / 13
 
 **追问补充**：分析上先按任务类型、失败环节和耗时拆分线上 trace，再做基线对比、消融实验和小流量 A/B：分别验证意图预处理、工具重试、历史压缩等改动对完成率、延迟、Token 成本和错误率的影响。效果只报告实际样本和统计结果；若没有严谨实验数据，应说明结论仍是观察性结果，不能只说“效果变好”。
 
+**追问补充**：区分模拟数据联调、真实数据离线回放和线上流量，说明观察窗口与分母。检索召回率按标注证据统计，工具选择准确率按有明确正确动作的请求统计，不要把两者混成一个上线成功率。
+
 **差距在哪**：新手的回答停留在“做出来了”——面试官追一句“线上跑了多久？多少用户？遇到什么问题？”就答不上来。高手能说清楚部署方案、线上指标、迭代过程，展示的是**从 demo 到生产的完整工程经验**。面试官通过这道题判断你是“写了个脚本”还是“交付了一个系统”。
 
 ---
@@ -125,7 +129,7 @@ eyebrow: Agent 面试通关 / 13
 
 ### Q：意图识别模块具体怎么做的？
 
-> 来源：淘宝闪购 AI应用研发 一面【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：意图识别模块应采用分类模型还是规则引擎？如何提升准确率？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：意图识别是怎么做的，使用的什么模型，介绍意图识别树结构。】；[本轮来源](https://www.nowcoder.com/discuss/926528416512315392)；本轮追问：用户意图标签是在进入小程序前生成，还是在对话过程中生成？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：你具体改了哪个模块？是否改过第三方框架源码？（[本轮追问](https://www.nowcoder.com/feed/main/detail/31bdec3009dd4557936291038fae6bc0)）；本轮追问：为什么选择 Qwen 2.5 系列，并在意图分类环节使用 0.5B 量级模型？参数规模是如何考虑的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/77660a0c109d42f89001980a8f94c1a6)；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；本轮追问：AI意图识别依赖模型，选品推品跟模型结合，这里有针对它做什么研发吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ca3fd84341004d72a1dc2c9b853fe25a)）；本轮追问：情绪识别准确率怎么保证？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；本轮追问：为什么抽象化后意图识别的效果更好？（[【社招】腾讯三面面经](https://www.nowcoder.com/feed/main/detail/431b4ca35c7f43909219d31aebba5b56)）；本轮追问：意图识别具体是怎么做的，最终的准确率有多少？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；本轮追问：Agent路由是怎么做的？LLM打分、关键词分类还是规则表？具体怎么做的？（[理想智能体应用开发一面](https://www.nowcoder.com/feed/main/detail/5857f695ca2c4edda99e2befd20afafd)）；[深至科技一面丨全栈开发实习（医疗AI）](https://www.nowcoder.com/feed/main/detail/4dc705fe3d284276a68a86a59b1acb4f)；[快商通一面凉经 丨 大模型Agent全栈](https://www.nowcoder.com/feed/main/detail/36f96f0e0ff249e2b8025cbe9b19927d)；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[10.12京东金融推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/ecc02b93de0643c797cbc516e736fea7)；[理想智能应用研发一面](https://www.nowcoder.com/discuss/941713098040221696)；[水滴AI全栈一面](https://www.nowcoder.com/feed/main/detail/ae70e9823b9f40cead0f8016b949b7c2)；[小厂Agent开发一面](https://www.nowcoder.com/feed/main/detail/51a65e9e02e949dbb52e90b5691a20f4)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：淘宝闪购 AI应用研发 一面【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：意图识别模块应采用分类模型还是规则引擎？如何提升准确率？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：意图识别是怎么做的，使用的什么模型，介绍意图识别树结构。】；[本轮来源](https://www.nowcoder.com/discuss/926528416512315392)；本轮追问：用户意图标签是在进入小程序前生成，还是在对话过程中生成？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：你具体改了哪个模块？是否改过第三方框架源码？（[本轮追问](https://www.nowcoder.com/feed/main/detail/31bdec3009dd4557936291038fae6bc0)）；本轮追问：为什么选择 Qwen 2.5 系列，并在意图分类环节使用 0.5B 量级模型？参数规模是如何考虑的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/77660a0c109d42f89001980a8f94c1a6)；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；本轮追问：AI意图识别依赖模型，选品推品跟模型结合，这里有针对它做什么研发吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ca3fd84341004d72a1dc2c9b853fe25a)）；本轮追问：情绪识别准确率怎么保证？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；本轮追问：为什么抽象化后意图识别的效果更好？（[【社招】腾讯三面面经](https://www.nowcoder.com/feed/main/detail/431b4ca35c7f43909219d31aebba5b56)）；本轮追问：意图识别具体是怎么做的，最终的准确率有多少？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；本轮追问：Agent路由是怎么做的？LLM打分、关键词分类还是规则表？具体怎么做的？（[理想智能体应用开发一面](https://www.nowcoder.com/feed/main/detail/5857f695ca2c4edda99e2befd20afafd)）；[深至科技一面丨全栈开发实习（医疗AI）](https://www.nowcoder.com/feed/main/detail/4dc705fe3d284276a68a86a59b1acb4f)；[快商通一面凉经 丨 大模型Agent全栈](https://www.nowcoder.com/feed/main/detail/36f96f0e0ff249e2b8025cbe9b19927d)；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[10.12京东金融推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/ecc02b93de0643c797cbc516e736fea7)；[理想智能应用研发一面](https://www.nowcoder.com/discuss/941713098040221696)；[水滴AI全栈一面](https://www.nowcoder.com/feed/main/detail/ae70e9823b9f40cead0f8016b949b7c2)；[小厂Agent开发一面](https://www.nowcoder.com/feed/main/detail/51a65e9e02e949dbb52e90b5691a20f4)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/feed/main/detail/0c1ce2157965452aa4298ed6e03b3197)
 
 **新手答**：“用 Prompt 让模型判断用户意图，分成几个类别。”
 
@@ -188,7 +192,7 @@ flowchart LR
 
 ### Q：你的 Agent 有哪些工具？工具是怎么设计的？
 
-> 来源：淘宝闪购 AI应用研发 一面；[字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)；本轮追问：Claude的设计模式是什么？它原有的工具有哪些？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)；[上海联蔚数科agent面经](https://www.nowcoder.com/feed/main/detail/97ee6dec31b14d12a1f800b709e21a4c)；本轮追问：设计一个智能行程规划Agent，用户说“周末去南京玩两天，预算2000”，工具怎么编排？（[美团AI全栈一面，AICoding把我整不会了](https://www.nowcoder.com/discuss/929871920625963008)）；[佰聆数据 助理AI应用开发工程师](https://www.nowcoder.com/feed/main/detail/3e95d47e9d4d40e09b1e5f2e8daf06c9)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[蚂蚁 Agent 一面](https://www.nowcoder.com/feed/main/detail/3b05460868c7429193e93f8d09f62794)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)
+> 来源：淘宝闪购 AI应用研发 一面；[字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)；本轮追问：Claude的设计模式是什么？它原有的工具有哪些？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)；[上海联蔚数科agent面经](https://www.nowcoder.com/feed/main/detail/97ee6dec31b14d12a1f800b709e21a4c)；本轮追问：设计一个智能行程规划Agent，用户说“周末去南京玩两天，预算2000”，工具怎么编排？（[美团AI全栈一面，AICoding把我整不会了](https://www.nowcoder.com/discuss/929871920625963008)）；[佰聆数据 助理AI应用开发工程师](https://www.nowcoder.com/feed/main/detail/3e95d47e9d4d40e09b1e5f2e8daf06c9)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[蚂蚁 Agent 一面](https://www.nowcoder.com/feed/main/detail/3b05460868c7429193e93f8d09f62794)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[苏州博世 AI 工程师学员技术面](https://www.nowcoder.com/discuss/961947793298419712)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)
 
 **新手答**：“有搜索工具、数据库查询工具、计算工具，用 function calling 调用。”
 
@@ -229,7 +233,7 @@ flowchart LR
 
 ### Q：怎么提升工具调用的正确率？
 
-> 来源：淘宝闪购 AI应用研发 一面【[字节跳动9.3 Agent开发一面面经](https://www.nowcoder.com/discuss/925342611194286080)追问：Agent在执行过程中需要调用工具，这些工具都有固定的入参，需要模型结合上下文提供，如何保障工具调用的可靠性？】【[第三次去哪儿旅行一面，AI面试问的是前端吗？](https://www.nowcoder.com/feed/main/detail/2ed12b3fa1d4491f8bb029f99cf9de73)追问：Agent工具调用失败的常见原因有哪些？如何优化工具调用成功率？】；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；本轮追问：Agent 工具调用的边缘 case 有哪些？（[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)）；[拼多多 agent 一面凉经](https://www.nowcoder.com/feed/main/detail/4dd4b979b1f74625aaef3e7b975142ba)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)
+> 来源：淘宝闪购 AI应用研发 一面【[字节跳动9.3 Agent开发一面面经](https://www.nowcoder.com/discuss/925342611194286080)追问：Agent在执行过程中需要调用工具，这些工具都有固定的入参，需要模型结合上下文提供，如何保障工具调用的可靠性？】【[第三次去哪儿旅行一面，AI面试问的是前端吗？](https://www.nowcoder.com/feed/main/detail/2ed12b3fa1d4491f8bb029f99cf9de73)追问：Agent工具调用失败的常见原因有哪些？如何优化工具调用成功率？】；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；本轮追问：Agent 工具调用的边缘 case 有哪些？（[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)）；[拼多多 agent 一面凉经](https://www.nowcoder.com/feed/main/detail/4dd4b979b1f74625aaef3e7b975142ba)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)；[蚂蚁集团 Agent 应用一面](https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33)
 
 **新手答**：“优化 Prompt，让模型更准确地选择工具。”
 
@@ -239,7 +243,7 @@ flowchart LR
 
 **1. 工具描述迭代**
 
-工具描述是模型选择工具的唯一信号。我的经验是：好的描述不只说“这个工具做什么”，更要说**“什么场景用它”和“什么场景不要用它”**。
+工具描述是模型选择工具的重要信号。我的经验是：好的描述不只说“这个工具做什么”，更要说**“什么场景用它”和“什么场景不要用它”**。
 
 比如搜索工具的描述：
 ```text
@@ -250,7 +254,7 @@ flowchart LR
 
 **2. 工具路由层**
 
-工具数量超过 5-6 个后，直接让模型从所有工具中选，准确率会下降。解决方案是加一个路由层——先判断任务类别，再只展示该类别下的 2-3 个候选工具。
+相似工具多时，先用混淆集测量误选率。解决方案是加一个路由层——先判断任务类别，再只展示该类别下的 2-3 个候选工具。
 
 **3. 置信度 + 兜底**
 
@@ -263,6 +267,8 @@ flowchart LR
 
 边缘 case 还包括：工具选择歧义或参数缺失、上下文过期、权限不足、超时与限流、返回空结果或部分成功，以及重复调用造成副作用。应设置超时、幂等键和重试边界，并记录请求与结果用于回放排查。
 
+**追问补充**：不改原生执行器也能改候选集、描述和参数约束。用同一批历史任务对照原版与改版，拆出未召回、选错和漏调三类变化，并验证最终任务没有变差。只报一个百分比无法说明优化是否有效。
+
 **差距在哪**：新手只有一招“优化 Prompt”。高手从描述迭代、路由分层、置信度兜底、评测闭环四个维度系统提升——这不是一次性优化，而是一个持续迭代的工程体系。面试官考的是你有没有**数据驱动的优化方法论**。
 
 ---
@@ -270,7 +276,7 @@ flowchart LR
 
 ### Q：工具调用时怎么保证参数提取准确？
 
-> 来源：淘宝闪购 AI应用研发 一面；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)
+> 来源：淘宝闪购 AI应用研发 一面；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)
 
 **新手答**：“在 Prompt 里写清楚参数格式，让模型按格式输出。”
 
@@ -304,7 +310,7 @@ flowchart LR
 
 ### Q：知识库是怎么构建的？
 
-> 来源：淘宝闪购 AI应用研发 一面【[8.26百度二面](https://www.nowcoder.com/feed/main/detail/190c6c68414b491d856091e42aef2386)追问：IM 项目中的 AI 助手和知识检索是怎么做的？】【[拼多多 复活赛 一面](https://www.nowcoder.com/feed/main/detail/2109cf8eb0254507911fbf86bcbf51e4)追问：你们现在知识库具体是怎么做的？】；本轮追问：项目中各模块的具体实现方式是什么？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/77660a0c109d42f89001980a8f94c1a6)；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；[本轮来源](https://www.nowcoder.com/feed/main/detail/8aa09d879bfc408fae7442565fd25fbe)；[本轮来源](https://www.nowcoder.com/feed/main/detail/f9e65706c3274fac86b52f27a70bf902)；[8.25 小红书实习 AI全栈开发实习一面挂凉经](https://www.nowcoder.com/feed/main/detail/c712eda7fbf44ba69835b6dd2ff7fc4c)；本轮追问：项目中的 RAG 是怎么做的？存多大的文档？（[9.18 虾皮shopee chatbot研发实习一面凉经](https://www.nowcoder.com/feed/main/detail/9f02a7f8009d4aca9fc730a18b9f96cc)）；本轮追问：知识库如何构建？Markdown、TXT、PDF 分别怎么切块？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[10.8号顺丰AI全栈一面](https://www.nowcoder.com/discuss/937690332462927872)；[9.30 binance AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/e2194645f6a44f68ab131372025297c1)；[小天才ai应用开发一面10.21](https://www.nowcoder.com/discuss/942444785531473920)；[快手 AI 全栈开发 面经](https://www.nowcoder.com/feed/main/detail/b65f5ee779b34f1399be9d97bbae3937)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[顺丰科技27届AI开发工程师 一面面经](https://www.nowcoder.com/feed/main/detail/463a64c7df7e4efaac8c6ad32648b454)；[(秋招) 10.15 - 银泰百货 - 银泰星AI工程师 - 一面](https://www.nowcoder.com/discuss/942055584050733056)；[字节跳动 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/c1fbd2d203714b129e4e09736be5006a)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[未注明公司 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/e30ca62858b840ba8d825877611a9bba)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：淘宝闪购 AI应用研发 一面【[8.26百度二面](https://www.nowcoder.com/feed/main/detail/190c6c68414b491d856091e42aef2386)追问：IM 项目中的 AI 助手和知识检索是怎么做的？】【[拼多多 复活赛 一面](https://www.nowcoder.com/feed/main/detail/2109cf8eb0254507911fbf86bcbf51e4)追问：你们现在知识库具体是怎么做的？】；本轮追问：项目中各模块的具体实现方式是什么？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/77660a0c109d42f89001980a8f94c1a6)；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；[本轮来源](https://www.nowcoder.com/feed/main/detail/8aa09d879bfc408fae7442565fd25fbe)；[本轮来源](https://www.nowcoder.com/feed/main/detail/f9e65706c3274fac86b52f27a70bf902)；[8.25 小红书实习 AI全栈开发实习一面挂凉经](https://www.nowcoder.com/feed/main/detail/c712eda7fbf44ba69835b6dd2ff7fc4c)；本轮追问：项目中的 RAG 是怎么做的？存多大的文档？（[9.18 虾皮shopee chatbot研发实习一面凉经](https://www.nowcoder.com/feed/main/detail/9f02a7f8009d4aca9fc730a18b9f96cc)）；本轮追问：知识库如何构建？Markdown、TXT、PDF 分别怎么切块？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[10.8号顺丰AI全栈一面](https://www.nowcoder.com/discuss/937690332462927872)；[9.30 binance AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/e2194645f6a44f68ab131372025297c1)；[小天才ai应用开发一面10.21](https://www.nowcoder.com/discuss/942444785531473920)；[快手 AI 全栈开发 面经](https://www.nowcoder.com/feed/main/detail/b65f5ee779b34f1399be9d97bbae3937)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[顺丰科技27届AI开发工程师 一面面经](https://www.nowcoder.com/feed/main/detail/463a64c7df7e4efaac8c6ad32648b454)；[(秋招) 10.15 - 银泰百货 - 银泰星AI工程师 - 一面](https://www.nowcoder.com/discuss/942055584050733056)；[字节跳动 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/c1fbd2d203714b129e4e09736be5006a)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[未注明公司 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/e30ca62858b840ba8d825877611a9bba)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[B-up 多模态 Agent 实习一面](https://www.nowcoder.com/feed/main/detail/92181e7f3e35406a90809e52ea8b3004)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/feed/main/detail/0c1ce2157965452aa4298ed6e03b3197)；[实在智能 Agent 开发二面](https://www.nowcoder.com/feed/main/detail/2d328870cf574f55af48171c297077d3)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)
 
 **新手答**：“把文档切块，用 Embedding 模型转成向量，存进向量数据库，检索的时候做相似度匹配。”
 
@@ -420,7 +426,7 @@ chunk 大小不是越小越好，也不是越大越好：
 
 ### Q：构建知识库时如何解析上传的表格或图片文件？
 
-> 来源：淘宝闪购 AI应用研发 一面【[虾皮Agent一面](https://www.nowcoder.com/feed/main/detail/409dc8793a7b450eb51ee32c2b923d49)追问：文档里面存在表格、图片，如何处理？】；[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)
+> 来源：淘宝闪购 AI应用研发 一面【[虾皮Agent一面](https://www.nowcoder.com/feed/main/detail/409dc8793a7b450eb51ee32c2b923d49)追问：文档里面存在表格、图片，如何处理？】；[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[B-up 多模态 Agent 实习一面](https://www.nowcoder.com/feed/main/detail/92181e7f3e35406a90809e52ea8b3004)
 
 **新手答**：“用 OCR 识别文字，然后和普通文本一样处理。”
 
@@ -523,7 +529,7 @@ flowchart LR
 
 ### Q：开发 Agent 过程中遇到的最大问题是什么？如果重新设计某一模块会怎么做？
 
-> 来源：CVTE/AI应用工程师一面；[阿里云 SOC Agent Infra 一面](https://www.nowcoder.com/feed/main/detail/1bde9ba913d74ca6847962f679865f7e)；本轮追问：在PPT管线生成中遇到了哪些难题？你是如何克服的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/1c1b97aa3ccb4b2a915eeed85d01107a)）；本轮追问：如何理解 Agent，开发中会遇到哪些问题？（[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)）；[原力灵机具身智能算法工程师面经](https://www.nowcoder.com/discuss/939528346956726272)；[滴滴 java 一面 10.15](https://www.nowcoder.com/feed/main/detail/5b57de7f52e94f3f8985ee51f1f78a43)；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)；[快手可灵 Agent Harness 一面](https://www.nowcoder.com/discuss/946891033357381632)；[科大讯飞羚羊 一面](https://www.nowcoder.com/feed/main/detail/e5141a1836ff4e8889edf42dcc85e86a)；[金蝶 软件开发 AI 岗一面](https://www.nowcoder.com/feed/main/detail/96615cf2fa874246b43c68bbc12dcc05)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)；[网易云音乐全栈三面，只问项目。。](https://www.nowcoder.com/feed/main/detail/f777113fd1644e55a1b53270dd27d49f)；[Leqee乐其电商（乐其集团）Agent开发工程师 一面](https://www.nowcoder.com/feed/main/detail/d4d71b2d04844652b1ed6bf27d8d5060)
+> 来源：CVTE/AI应用工程师一面；[阿里云 SOC Agent Infra 一面](https://www.nowcoder.com/feed/main/detail/1bde9ba913d74ca6847962f679865f7e)；本轮追问：在PPT管线生成中遇到了哪些难题？你是如何克服的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/1c1b97aa3ccb4b2a915eeed85d01107a)）；本轮追问：如何理解 Agent，开发中会遇到哪些问题？（[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)）；[原力灵机具身智能算法工程师面经](https://www.nowcoder.com/discuss/939528346956726272)；[滴滴 java 一面 10.15](https://www.nowcoder.com/feed/main/detail/5b57de7f52e94f3f8985ee51f1f78a43)；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)；[快手可灵 Agent Harness 一面](https://www.nowcoder.com/discuss/946891033357381632)；[科大讯飞羚羊 一面](https://www.nowcoder.com/feed/main/detail/e5141a1836ff4e8889edf42dcc85e86a)；[金蝶 软件开发 AI 岗一面](https://www.nowcoder.com/feed/main/detail/96615cf2fa874246b43c68bbc12dcc05)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)；[网易云音乐全栈三面，只问项目。。](https://www.nowcoder.com/feed/main/detail/f777113fd1644e55a1b53270dd27d49f)；[Leqee乐其电商（乐其集团）Agent开发工程师 一面](https://www.nowcoder.com/feed/main/detail/d4d71b2d04844652b1ed6bf27d8d5060)；[华为 AI 应用技术面](https://www.nowcoder.com/feed/main/detail/a7dc754c8dda42c6baba7b9d30b4c38c)
 
 **新手答**：“遇到过模型输出不稳定的问题，后来调了 Prompt 就好了。”
 
@@ -549,6 +555,53 @@ Agent 是以大模型为决策核心、能根据目标自主规划并调用工�
 **追问补充**：面试时还应明确自己的实际贡献：负责哪一层、做过哪些方案比较，以及为何取舍。例如在一致性、开发成本与运行性能之间权衡，并用故障案例或评测结果说明重构收益，避免只描述团队方案。
 
 **差距在哪**：新手的回答太轻描淡写——“调了 Prompt 就好了”说明没做过复杂系统。高手描述了一个真实的架构演进痛点（状态膨胀），且给出了具体的重构方案。面试官考的是你对系统复杂度的认知和工程反思能力。
+
+---
+
+### Q：LangGraph 中的 State 怎么定义和流转？节点多了怎么防止状态膨胀？
+
+> 来源：蚂蚁 AI应用开发 二面 【钉学科技 FDE 实习一面追问：State、Node、Edge 的设计优先级】；[本轮来源](https://www.nowcoder.com/feed/main/detail/51ff89e97d4949bd9db8e12a605b7aa9)；[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)；本轮追问：如果做电商客服类 Agent，用 LangGraph 怎么设计工作流和节点？状态会怎么设计？（[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)）；本轮追问：讲一下LangGraph原理是什么？（[科大讯飞 Agent开发 一面](https://www.nowcoder.com/feed/main/detail/ec89f399f5e24573a019238282a9b912)）；本轮追问：所有节点都围绕共享state做读写，这种全局共享状态的设计，相比每个节点独立传参的朴素实现，实际带来了哪些额外的代价？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；本轮追问：为什么选用 LangGraph？里面的主要状态节点是怎么样的？有没有设置过 checkpoint？有什么作用？（[携程agent开发一面](https://www.nowcoder.com/feed/main/detail/0d590f82f4f243b180ee923860010b94)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[微店ai全栈一面](https://www.nowcoder.com/discuss/940646573107650560)；[百奥算法实习面试](https://www.nowcoder.com/feed/main/detail/82830f3058fb41719350ac0b163f5a95)
+
+**新手答**：“State 就是一个字典，每个节点往里面加数据。”
+
+**高手答**：
+
+设计顺序应当是 **State 契约优先，Node 次之，Edge 最后**。State 先定义跨节点共享的事实、字段所有者、生命周期和合并规则；Node 再围绕单一职责读取必要字段并返回最小更新，能确定性实现的校验、转换和副作用提交就不要交给 LLM；Edge 只表达路由、终止、重试和人工中断条件，不承载隐藏的业务状态。
+
+原因是图画得再漂亮，也救不了坏的 State schema：字段语义不清会让节点互相耦合，多节点写同一字段会产生覆盖或 Reducer 冲突，版本升级时还会造成 Checkpoint 迁移困难。先稳定数据契约，再拆节点和连边，测试边界也会更清楚。
+
+**State 的定义逻辑**：
+
+LangGraph 的 State 是一个 TypedDict（或 Pydantic Model），定义了图执行过程中所有节点共享的状态结构。每个节点接收当前 State 作为输入，输出 State 的更新部分——框架自动做合并。
+
+```text
+State = {messages: [], current_step: str, tool_results: {}, user_intent: str}
+Node_A(state) → {"current_step": "search", "tool_results": {"query": "..."}}
+→ 框架合并后传给下一个节点
+```
+
+关键设计：State 的字段用 **Annotated 类型 + Reducer 函数**控制合并策略。比如 `messages` 字段用 `add` reducer（追加），`current_step` 用默认 reducer（覆盖）。
+
+**状态膨胀的防治**：
+
+节点多了之后，State 对象容易膨胀——每个节点都往里塞数据，最终 State 变成一个巨大的字典，内存和序列化成本都很高。
+
+1. **分层 State**：把 State 拆成全局 State 和节点局部 State。全局 State 只存跨节点共享的核心信息（如 messages、current_step），节点内部的中间计算结果用局部变量，不写入全局 State
+2. **及时清理**：工具调用的原始返回值处理完后，只保留摘要或结论，不保留原始数据。可以在节点末尾显式清理不再需要的字段
+3. **Checkpoint 策略**：LangGraph 内置 Checkpoint 机制。对于长流程，定期保存 Checkpoint 到外部存储，清理内存中的历史 State。需要回溯时从 Checkpoint 恢复
+
+**多轮对话→用户画像的实现路径**：
+
+在 Agent 系统中，多轮对话信息提炼为结构化用户画像是记忆系统的关键能力。实现路径：
+
+1. **实体提取**：每轮对话后，用轻量 Prompt 提取用户提到的偏好、约束、历史行为等结构化信息
+2. **画像合并**：新提取的信息与已有画像做合并——新信息覆盖旧信息（如地址变更），偏好类信息做增量追加
+3. **入库持久化**：画像存入用户维度的数据库（PostgreSQL / MongoDB），按 user_id 索引，每次会话开始时加载到 State 中
+
+
+电商客服可按“意图识别→检索商品或订单→调用查询/售后工具→结果校验→回复或人工转接”建图；State 保留会话、用户标识、意图、证据、工具结果和审批信息。共享 State 会增加序列化、字段耦合、并发合并冲突及敏感数据暴露成本。Checkpoint 用于暂停审批、失败重试、回放排障，恢复时需保证工具节点幂等。
+
+**差距在哪**：新手只知道 State 是字典。高手展示了 Reducer 合并策略、状态膨胀防治（分层+清理+Checkpoint）、以及用户画像的完整实现路径。面试官考的是你对有状态 Agent 框架的工程理解深度。
 
 ---
 
@@ -593,53 +646,6 @@ Agent 不知道自己“不知道”——对低置信度任务没有主动上�
 **追问补充**：观测查询应按时间、run_id、任务和失败类型建立索引，采用列式或预聚合存储，避免默认扫描原始事件，并对高频看板做缓存。优化按影响面分级：先处理安全、数据正确性和高频阻断缺陷，再处理稳定性、延迟和体验问题；每项改动用离线集、线上灰度和回归指标验证，结果沉淀到 Runtime、CLI 与 Skill 的版本迭代。
 
 **差距在哪**：新手要么说“没什么问题”（缺乏自我认知），要么列一堆问题但没有优先级（缺乏判断力）。高手能准确识别核心短板，按影响优先级排序，并给出可落地的改进路线图。面试官考的不是你的系统有多完美，而是你对系统的**反思深度**和**改进能力**。
-
----
-
-### Q：LangGraph 中的 State 怎么定义和流转？节点多了怎么防止状态膨胀？
-
-> 来源：蚂蚁 AI应用开发 二面 【钉学科技 FDE 实习一面追问：State、Node、Edge 的设计优先级】；[本轮来源](https://www.nowcoder.com/feed/main/detail/51ff89e97d4949bd9db8e12a605b7aa9)；[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)；本轮追问：如果做电商客服类 Agent，用 LangGraph 怎么设计工作流和节点？状态会怎么设计？（[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)）；本轮追问：讲一下LangGraph原理是什么？（[科大讯飞 Agent开发 一面](https://www.nowcoder.com/feed/main/detail/ec89f399f5e24573a019238282a9b912)）；本轮追问：所有节点都围绕共享state做读写，这种全局共享状态的设计，相比每个节点独立传参的朴素实现，实际带来了哪些额外的代价？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；本轮追问：为什么选用 LangGraph？里面的主要状态节点是怎么样的？有没有设置过 checkpoint？有什么作用？（[携程agent开发一面](https://www.nowcoder.com/feed/main/detail/0d590f82f4f243b180ee923860010b94)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[微店ai全栈一面](https://www.nowcoder.com/discuss/940646573107650560)
-
-**新手答**：“State 就是一个字典，每个节点往里面加数据。”
-
-**高手答**：
-
-设计顺序应当是 **State 契约优先，Node 次之，Edge 最后**。State 先定义跨节点共享的事实、字段所有者、生命周期和合并规则；Node 再围绕单一职责读取必要字段并返回最小更新，能确定性实现的校验、转换和副作用提交就不要交给 LLM；Edge 只表达路由、终止、重试和人工中断条件，不承载隐藏的业务状态。
-
-原因是图画得再漂亮，也救不了坏的 State schema：字段语义不清会让节点互相耦合，多节点写同一字段会产生覆盖或 Reducer 冲突，版本升级时还会造成 Checkpoint 迁移困难。先稳定数据契约，再拆节点和连边，测试边界也会更清楚。
-
-**State 的定义逻辑**：
-
-LangGraph 的 State 是一个 TypedDict（或 Pydantic Model），定义了图执行过程中所有节点共享的状态结构。每个节点接收当前 State 作为输入，输出 State 的更新部分——框架自动做合并。
-
-```text
-State = {messages: [], current_step: str, tool_results: {}, user_intent: str}
-Node_A(state) → {"current_step": "search", "tool_results": {"query": "..."}}
-→ 框架合并后传给下一个节点
-```
-
-关键设计：State 的字段用 **Annotated 类型 + Reducer 函数**控制合并策略。比如 `messages` 字段用 `add` reducer（追加），`current_step` 用默认 reducer（覆盖）。
-
-**状态膨胀的防治**：
-
-节点多了之后，State 对象容易膨胀——每个节点都往里塞数据，最终 State 变成一个巨大的字典，内存和序列化成本都很高。
-
-1. **分层 State**：把 State 拆成全局 State 和节点局部 State。全局 State 只存跨节点共享的核心信息（如 messages、current_step），节点内部的中间计算结果用局部变量，不写入全局 State
-2. **及时清理**：工具调用的原始返回值处理完后，只保留摘要或结论，不保留原始数据。可以在节点末尾显式清理不再需要的字段
-3. **Checkpoint 策略**：LangGraph 内置 Checkpoint 机制。对于长流程，定期保存 Checkpoint 到外部存储，清理内存中的历史 State。需要回溯时从 Checkpoint 恢复
-
-**多轮对话→用户画像的实现路径**：
-
-在 Agent 系统中，多轮对话信息提炼为结构化用户画像是记忆系统的关键能力。实现路径：
-
-1. **实体提取**：每轮对话后，用轻量 Prompt 提取用户提到的偏好、约束、历史行为等结构化信息
-2. **画像合并**：新提取的信息与已有画像做合并——新信息覆盖旧信息（如地址变更），偏好类信息做增量追加
-3. **入库持久化**：画像存入用户维度的数据库（PostgreSQL / MongoDB），按 user_id 索引，每次会话开始时加载到 State 中
-
-
-电商客服可按“意图识别→检索商品或订单→调用查询/售后工具→结果校验→回复或人工转接”建图；State 保留会话、用户标识、意图、证据、工具结果和审批信息。共享 State 会增加序列化、字段耦合、并发合并冲突及敏感数据暴露成本。Checkpoint 用于暂停审批、失败重试、回放排障，恢复时需保证工具节点幂等。
-
-**差距在哪**：新手只知道 State 是字典。高手展示了 Reducer 合并策略、状态膨胀防治（分层+清理+Checkpoint）、以及用户画像的完整实现路径。面试官考的是你对有状态 Agent 框架的工程理解深度。
 
 ---
 
@@ -724,37 +730,9 @@ Agent 执行代码有两个硬需求：① 不能让 Agent 的代码破坏宿主
 
 ---
 
-### Q：你做过的不同 AI 项目之间，核心技术差异是什么？
-
-> 来源：数据智能查询平台面试（通用化：订单售后问答 vs 数据智能查询）；本轮追问：你在电信实习项目中使用了哪些技术栈（如Dify、LangChain）？（[本轮追问](https://www.nowcoder.com/feed/main/detail/1c1b97aa3ccb4b2a915eeed85d01107a)）；本轮追问：研究生阶段几个强化学习项目的整体研究思路是什么？项目之间有关联吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/46556042061840eca6af69727e72909c)）；本轮追问：Agent 的项目你做了什么？你觉得其中的难点在哪里？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5b7e7cb510914d3baa40af22ce602b4c)）；[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)
-
-**新手答**：“一个用了 RAG，一个用了 Agent。”
-
-**高手答**：
-
-面试官问这个问题，是想看你能不能**抽象出不同 AI 系统的本质差异**，而不只是功能罗列。以“数据查询 Agent”和“知识问答 Agent”为例：
-
-| 维度 | 数据查询（Text2SQL） | 知识问答（RAG） |
-|------|---------------------|----------------|
-| 输出形式 | 结构化（SQL + 表格结果） | 非结构化（自然语言段落） |
-| 正确性验证 | 可自动验证（SQL 能执行 + 结果集对比） | 难自动验证（需人工判断答案质量） |
-| 知识来源 | 数据库 Schema + 业务规则 | 文档/FAQ/历史对话 |
-| 核心难点 | 业务语义对齐（相同词在不同场景含义不同） | 检索相关性 + 生成忠实度 |
-| 架构选型 | 偏 Workflow（DDL→规则→生成→校验，流程确定） | 偏 Agent（需要多轮检索、追问、工具调用） |
-| 评测方式 | 精确匹配 + 执行准确率（客观） | RAGAS + 人工评分（主观+客观） |
-
-**高手的表达框架**：
-1. 先一句话概括差异本质：数据查询 Agent 是“确定性高但业务规则复杂”，知识问答 Agent 是“灵活性高但质量难保证”
-2. 再从 3 个维度展开：输出形式、验证方式、核心瓶颈
-3. 最后说迁移经验：“我从 Text2SQL 项目中学到的规则层沉淀方法，后来迁移到知识问答项目的 Prompt 约束设计中”
-
-**差距在哪**：新手按功能罗列（这个用了A技术，那个用了B技术），没有深层对比。高手能抽象出“确定性 vs 灵活性”的本质差异，并从验证方式、评测方式等维度做结构化对比。面试官考的是你的技术视野——同一个人做过多个项目后，有没有形成方法论。
-
----
-
 ### Q：你的 Agent 和别人开发的相比，核心差异是什么？
 
-> 来源：淘宝闪购 Agent 一面；本轮追问：你们的 Agent 开发是全部自主化开发的，还是基于第三方平台改造的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/31bdec3009dd4557936291038fae6bc0)）；本轮追问：我做的这种后台开发的一些 Agent 和他们游戏里的 Agent 有什么不同？（[本轮追问](https://www.nowcoder.com/feed/main/detail/85a64d94c3374a10afa20d7466d24d5d)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)
+> 来源：淘宝闪购 Agent 一面；本轮追问：你们的 Agent 开发是全部自主化开发的，还是基于第三方平台改造的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/31bdec3009dd4557936291038fae6bc0)）；本轮追问：我做的这种后台开发的一些 Agent 和他们游戏里的 Agent 有什么不同？（[本轮追问](https://www.nowcoder.com/feed/main/detail/85a64d94c3374a10afa20d7466d24d5d)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；[虾皮 SSC 日常实习二面](https://www.nowcoder.com/feed/main/detail/1bcca5bfb24a484c969b9a2ef6b92fd7)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)
 
 **新手答**：“我用了更好的模型，效果更好。”
 
@@ -764,15 +742,15 @@ Agent 执行代码有两个硬需求：① 不能让 Agent 的代码破坏宿主
 
 **1. 严格的 Function Schema 校验**
 
-不依赖模型自觉遵守格式——在工具调用前加一层 schema 校验，格式不合规直接拒绝并要求模型重新生成。这一层减少了约 15-20% 的格式错误。
+不依赖模型自觉遵守格式——在工具调用前加一层 schema 校验，格式不合规直接拒绝并要求模型重新生成。用格式错误率和修复后的成功率验证收益。
 
 **2. CLI 封装原子化操作**
 
-把常用的多步操作封装成单条 CLI 命令——模型一次调用完成，而不是分 3-5 步分别调用。效果：token 消耗降低约 30%，错误传播链缩短。
+把常用的多步操作封装成单条 CLI 命令——模型一次调用完成，而不是分 3-5 步分别调用。比较相同任务下的 Token 消耗和失败恢复次数。
 
 **3. 针对业务裁剪工具集**
 
-不用 MCP 通用协议暴露全量工具，而是按任务类型预筛——每个任务只暴露 5-8 个相关工具，而不是 50+ 个全量工具。效果：平均工具调用轮次从 8 降至 4，选错工具的概率大幅下降。
+不用 MCP 通用协议暴露全量工具，而是按任务类型预筛——每个任务只暴露 5-8 个相关工具，而不是 50+ 个全量工具。同时检查正确工具是否被过滤掉。
 
 **回答框架**：
 
@@ -781,13 +759,15 @@ Agent 执行代码有两个硬需求：① 不能让 Agent 的代码破坏宿主
      = Schema 校验减错误 + CLI 封装降 token + 工具裁剪提准确率
 ```
 
-**差距在哪**：新手用模型和框架的选择来回答差异。高手用工程打磨细节来回答——Schema 校验、CLI 封装、工具集裁剪。面试官考的是你有没有超越“调 API”层面的工程能力，以及你能不能用数据量化差异（“降低 30%”“从 8 降至 4”）。
+**追问补充**：对比编码助手与消息渠道里的业务助手，先选同一个可验收任务。前者可能以代码改动和测试为交付物，后者要处理会话归属、异步通知和业务回执。展示一次故障恢复比引用没有基线的提升比例更可信。
+
+**差距在哪**：新手用模型和框架的选择来回答差异。高手用工程打磨细节来回答——Schema 校验、CLI 封装、工具集裁剪。面试官考的是你有没有超越“调 API”层面的工程能力，以及你能不能用数据量化差异。
 
 ---
 
 ### Q：你的系统有没有用到 ReAct 模式？怎么用的？
 
-> 来源：淘宝闪购 AI应用研发 一面 【美团食杂后端一面同题：如何基于 ReAct 架构开发的】；[互联网金融 Agent 开发三面](https://www.nowcoder.com/feed/main/detail/88c55ee65af04ac98c218b9d17c47a71)；[中科曙光 AI Agent 一面](https://www.nowcoder.com/feed/main/detail/9ca655a5f5a9472da0c27670c8cc9d8c)
+> 来源：淘宝闪购 AI应用研发 一面 【美团食杂后端一面同题：如何基于 ReAct 架构开发的】；[互联网金融 Agent 开发三面](https://www.nowcoder.com/feed/main/detail/88c55ee65af04ac98c218b9d17c47a71)；[中科曙光 AI Agent 一面](https://www.nowcoder.com/feed/main/detail/9ca655a5f5a9472da0c27670c8cc9d8c)；[苏州博世 AI 工程师学员技术面](https://www.nowcoder.com/discuss/961947793298419712)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)
 
 **新手答**：“用了 ReAct，就是让模型先 Thought 再 Action 再 Observation，循环执行。”
 
@@ -818,7 +798,37 @@ Agent 执行代码有两个硬需求：① 不能让 Agent 的代码破坏宿主
 2. **Thought 压缩**：每轮的 Thought 会累积在上下文里，轮次多了 token 消耗大。我在第 3 轮后对之前的 Thought 做摘要压缩
 3. **Observation 截断**：工具返回结果太长时（比如搜索返回 10 条结果），只保留前 3 条最相关的摘要，避免上下文爆炸
 
+**追问补充**：ReAct 描述如何根据观察决定下一步，图描述节点和允许的转移。两者可以同时出现：用图固定权限与验收节点，在允许循环的子图内由模型选工具。见 [LangGraph 图接口](https://docs.langchain.com/oss/python/langgraph/graph-api)。
+
 **差距在哪**：新手能复述 ReAct 的定义——Thought-Action-Observation。高手能说清楚在系统的哪些模块用了 ReAct、哪些没用、为什么这样分、做了哪些工程化改造。面试官考的是你对 ReAct 的理解是**停留在论文层面还是有落地经验**。
+
+---
+
+### Q：你做过的不同 AI 项目之间，核心技术差异是什么？
+
+> 来源：数据智能查询平台面试（通用化：订单售后问答 vs 数据智能查询）；本轮追问：你在电信实习项目中使用了哪些技术栈（如Dify、LangChain）？（[本轮追问](https://www.nowcoder.com/feed/main/detail/1c1b97aa3ccb4b2a915eeed85d01107a)）；本轮追问：研究生阶段几个强化学习项目的整体研究思路是什么？项目之间有关联吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/46556042061840eca6af69727e72909c)）；本轮追问：Agent 的项目你做了什么？你觉得其中的难点在哪里？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5b7e7cb510914d3baa40af22ce602b4c)）；[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)
+
+**新手答**：“一个用了 RAG，一个用了 Agent。”
+
+**高手答**：
+
+面试官问这个问题，是想看你能不能**抽象出不同 AI 系统的本质差异**，而不只是功能罗列。以“数据查询 Agent”和“知识问答 Agent”为例：
+
+| 维度 | 数据查询（Text2SQL） | 知识问答（RAG） |
+|------|---------------------|----------------|
+| 输出形式 | 结构化（SQL + 表格结果） | 非结构化（自然语言段落） |
+| 正确性验证 | 可自动验证（SQL 能执行 + 结果集对比） | 难自动验证（需人工判断答案质量） |
+| 知识来源 | 数据库 Schema + 业务规则 | 文档/FAQ/历史对话 |
+| 核心难点 | 业务语义对齐（相同词在不同场景含义不同） | 检索相关性 + 生成忠实度 |
+| 架构选型 | 偏 Workflow（DDL→规则→生成→校验，流程确定） | 偏 Agent（需要多轮检索、追问、工具调用） |
+| 评测方式 | 精确匹配 + 执行准确率（客观） | RAGAS + 人工评分（主观+客观） |
+
+**高手的表达框架**：
+1. 先一句话概括差异本质：数据查询 Agent 是“确定性高但业务规则复杂”，知识问答 Agent 是“灵活性高但质量难保证”
+2. 再从 3 个维度展开：输出形式、验证方式、核心瓶颈
+3. 最后说迁移经验：“我从 Text2SQL 项目中学到的规则层沉淀方法，后来迁移到知识问答项目的 Prompt 约束设计中”
+
+**差距在哪**：新手按功能罗列（这个用了A技术，那个用了B技术），没有深层对比。高手能抽象出“确定性 vs 灵活性”的本质差异，并从验证方式、评测方式等维度做结构化对比。面试官考的是你的技术视野——同一个人做过多个项目后，有没有形成方法论。
 
 ---
 
@@ -916,7 +926,7 @@ flowchart TB
 
 ## Q：视频 AI Agent 项目主要解决什么业务问题？
 
-> 来源：[阿里 Token Foundry AI应用研发三面面经（三面挂）](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)；[阿里 Token Foundry AI应用研发二面面经](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)；本轮追问：请分享一个你做过的最具技术挑战、最值得深入探讨的大模型应用项目，它要解决什么问题，核心难点在哪？你又是如何攻克的？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)
+> 来源：[阿里 Token Foundry AI应用研发三面面经（三面挂）](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)；[阿里 Token Foundry AI应用研发二面面经](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)；本轮追问：请分享一个你做过的最具技术挑战、最值得深入探讨的大模型应用项目，它要解决什么问题，核心难点在哪？你又是如何攻克的？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 > 来源：[阿里 Token Foundry AI应用研发二面面经](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)；[阿里 Token Foundry AI应用研发三面面经（三面挂）](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)
 
 **新手答**：让用户用自然语言检索、理解和总结长视频，减少人工浏览成本。
@@ -964,14 +974,6 @@ flowchart TB
 
 **差距在哪**：考察上下文建模、可追溯性和存储边界。
 
-## 推荐阅读
-
-项目拷打题的知识基础，可以在以下维度文章中深入学习：
-
-- 工具设计相关 → [工具管理：参数校验、工具路由与百级工具库](../02-tool-management/index.html)
-- 知识库和检索相关 → [RAG 与检索系统：从 chunk 设计到多路召回](../09-rag-retrieval/index.html)
-- 架构选型相关 → [架构选型：ReAct、Plan-and-Execute 与 ToT 怎么选](../01-architecture-design/index.html)
-- 工程化问题相关 → [工程化踩坑：死循环、状态丢失与成本控制](../07-engineering-pitfalls/index.html)
 ## Q：表格解析后如何保证结构和数值正确？
 
 > 来源：[上海沐润天海文化科技 agent开发一面](https://www.nowcoder.com/discuss/928253581973553152)
@@ -997,6 +999,15 @@ flowchart TB
 
 **差距在哪**：考察是否掌握项目全链路和技术取舍。
 
+
+## 推荐阅读
+
+项目拷打题的知识基础，可以在以下维度文章中深入学习：
+
+- 工具设计相关 → [工具管理：参数校验、工具路由与百级工具库](../02-tool-management/index.html)
+- 知识库和检索相关 → [RAG 与检索系统：从 chunk 设计到多路召回](../09-rag-retrieval/index.html)
+- 架构选型相关 → [架构选型：ReAct、Plan-and-Execute 与 ToT 怎么选](../01-architecture-design/index.html)
+- 工程化问题相关 → [工程化踩坑：死循环、状态丢失与成本控制](../07-engineering-pitfalls/index.html)
 
 ## 这类题的答题模式
 

@@ -16,7 +16,7 @@ eyebrow: Agent 面试通关 / 04
 
 ### Q：上下文窗口不够用，对话太长了怎么办？
 
-> 来源：Agent 岗面试高频题 / 字节 Agent 实习二面 / [蚂蚁 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/39451cad5d2245b491d16778f2a9ca01) / [虾皮一面](https://www.nowcoder.com/feed/main/detail/e133c2610bde4adc812bba66c62e1641) 【小红书 Agent 岗一面追问：两层压缩、LLM 保留判定与大结果落盘】【阿里 Agent Infra 一面题库同题：长 Context 不能全部塞给模型】【[拼多多 - Agent 开发岗（工程化 + 数据库）](https://www.nowcoder.com/discuss/926273867092430848)追问：1M 也不够怎么办？】；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；[本轮来源](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)；本轮追问：长流程下上下文超限了怎么办？如果1M也不够呢？请给出具体的工程方案。（[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)）；[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)
+> 来源：Agent 岗面试高频题 / 字节 Agent 实习二面 / [蚂蚁 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/39451cad5d2245b491d16778f2a9ca01) / [虾皮一面](https://www.nowcoder.com/feed/main/detail/e133c2610bde4adc812bba66c62e1641) 【小红书 Agent 岗一面追问：两层压缩、LLM 保留判定与大结果落盘】【阿里 Agent Infra 一面题库同题：长 Context 不能全部塞给模型】【[拼多多 - Agent 开发岗（工程化 + 数据库）](https://www.nowcoder.com/discuss/926273867092430848)追问：1M 也不够怎么办？】；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；[本轮来源](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)；本轮追问：长流程下上下文超限了怎么办？如果1M也不够呢？请给出具体的工程方案。（[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)）；[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[青炬智能科技技术面](https://www.nowcoder.com/feed/main/detail/aa552bb68ae14b2aa66da1f6e45a601b)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)；[华为 AI 应用三面](https://www.nowcoder.com/feed/main/detail/6003e1c10fc14b82a8c4a759983784d2)
 
 **新手答**：“截断早期消息，只保留最近几轮。”
 
@@ -189,7 +189,7 @@ eyebrow: Agent 面试通关 / 04
 
 ### Q：讲一下 Agent 中的“长短期记忆”
 
-> 来源：字节后端开发 Agent 一面 / [字节中国交易与广告 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/b34f6902e8544fe2953696ed52e49dba) / [百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/53542e2dcfd44b1d84b0ae55b4fc1b35) 【蚂蚁AI应用开发二面同题：Agent 长期记忆设计思路】【淘天Agent开发同题：短期对话记忆和长期记忆分别怎么提取和存储】【[MiniMax - 大模型算法岗（后训练 / SFT / RL）](https://www.nowcoder.com/discuss/926272883872075776)追问：记忆模块如何实现，长期存储和短期存储分别采用什么方案？】【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何进行记忆分层（工作记忆/长期记忆），存储方案如何设计？】【[万仞二面CEO](https://www.nowcoder.com/feed/main/detail/641608e014b147c7b8aaa3c2e4387f2c)追问：短期记忆和长期记忆怎么做的？】；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；本轮追问：为什么要这样设计 Memory？不同类型的记忆分别解决什么问题？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；本轮追问：请介绍短期记忆机制如何实现，以及简历中各项指标的具体含义。（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/c639e7ea920b49b1834839f2a090809e)；[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)；本轮追问：Agent Memory 通常如何分类？（[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)）；本轮追问：Agent 第二大脑与长期记忆方案 / Agent 记忆的读写与存储内容（[乐言科技一面](https://www.nowcoder.com/feed/main/detail/70faa87a0e1046a68c864a2a7c4c6789)）；[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[美团agent一面](https://www.nowcoder.com/feed/main/detail/554bdcc695ae42f8b0d78e3c44dd17d5)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[度小满 - AI 全栈研发 - 三面](https://www.nowcoder.com/feed/main/detail/e98c29d76e854e2bbd1b40731d6ce715)；[南方基金 AI应用大模型方向 笔面试梳理](https://www.nowcoder.com/feed/main/detail/0d707380326e4d8cbd3fa310c3f6f441)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[微店ai全栈一面](https://www.nowcoder.com/discuss/940646573107650560)；[HW技术一面（10.13）](https://www.nowcoder.com/feed/main/detail/978bed84f8f74b31b7f3798a71f67f5a)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[网易互娱｜AI应用开发实习一面](https://www.nowcoder.com/feed/main/detail/2d982457b8b94da09fab383e275de93d)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[海尔 Agent 系统工程师一面](https://www.nowcoder.com/feed/main/detail/f05864ee1b43409297abd2610078c790)；[OPPO Agent 一面](https://www.nowcoder.com/feed/main/detail/1bee89abbd3d4e3fbf0fe535f0a8ff91)；[字节跳动 后端 Agent 一面](https://www.nowcoder.com/feed/main/detail/6f9d862d77ec4284a05d07d3ec3cc92e)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)
+> 来源：字节后端开发 Agent 一面 / [字节中国交易与广告 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/b34f6902e8544fe2953696ed52e49dba) / [百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/53542e2dcfd44b1d84b0ae55b4fc1b35) 【蚂蚁AI应用开发二面同题：Agent 长期记忆设计思路】【淘天Agent开发同题：短期对话记忆和长期记忆分别怎么提取和存储】【[MiniMax - 大模型算法岗（后训练 / SFT / RL）](https://www.nowcoder.com/discuss/926272883872075776)追问：记忆模块如何实现，长期存储和短期存储分别采用什么方案？】【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何进行记忆分层（工作记忆/长期记忆），存储方案如何设计？】【[万仞二面CEO](https://www.nowcoder.com/feed/main/detail/641608e014b147c7b8aaa3c2e4387f2c)追问：短期记忆和长期记忆怎么做的？】；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；本轮追问：为什么要这样设计 Memory？不同类型的记忆分别解决什么问题？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；本轮追问：请介绍短期记忆机制如何实现，以及简历中各项指标的具体含义。（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/c639e7ea920b49b1834839f2a090809e)；[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)；本轮追问：Agent Memory 通常如何分类？（[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)）；本轮追问：Agent 第二大脑与长期记忆方案 / Agent 记忆的读写与存储内容（[乐言科技一面](https://www.nowcoder.com/feed/main/detail/70faa87a0e1046a68c864a2a7c4c6789)）；[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[美团agent一面](https://www.nowcoder.com/feed/main/detail/554bdcc695ae42f8b0d78e3c44dd17d5)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[度小满 - AI 全栈研发 - 三面](https://www.nowcoder.com/feed/main/detail/e98c29d76e854e2bbd1b40731d6ce715)；[南方基金 AI应用大模型方向 笔面试梳理](https://www.nowcoder.com/feed/main/detail/0d707380326e4d8cbd3fa310c3f6f441)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[微店ai全栈一面](https://www.nowcoder.com/discuss/940646573107650560)；[HW技术一面（10.13）](https://www.nowcoder.com/feed/main/detail/978bed84f8f74b31b7f3798a71f67f5a)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[网易互娱｜AI应用开发实习一面](https://www.nowcoder.com/feed/main/detail/2d982457b8b94da09fab383e275de93d)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[海尔 Agent 系统工程师一面](https://www.nowcoder.com/feed/main/detail/f05864ee1b43409297abd2610078c790)；[OPPO Agent 一面](https://www.nowcoder.com/feed/main/detail/1bee89abbd3d4e3fbf0fe535f0a8ff91)；[字节跳动 后端 Agent 一面](https://www.nowcoder.com/feed/main/detail/6f9d862d77ec4284a05d07d3ec3cc92e)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)
 
 **新手答**：“短期记忆是当前对话，长期记忆存数据库。”
 
@@ -236,7 +236,7 @@ Agent 的记忆系统可以类比人类认知模型，分三层：
 
 ### Q：一个 Agent 系统里，什么时候应该追问用户，什么时候应该自己继续推理？
 
-> 来源：腾讯大模型应用开发二面【[美团 - Agent 开发岗（场景设计方向）](https://www.nowcoder.com/discuss/926273749555376128)追问：模糊需求（如“找个好吃的”）的多轮澄清机制？】；本轮追问：用户语义不明确，Agent 使用默认参数填写，但与事实不符合，如何解决？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；本轮追问：置信度通过什么规则、约束来判断，什么情况需要二次确认用户？（[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)）；本轮追问：用户问题比较口语化、有错别字或意图不明确时，如何处理？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[阳光保险AI应用开发一面](https://www.nowcoder.com/feed/main/detail/20a1e12257c441d4804216625f11f8f4)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)
+> 来源：腾讯大模型应用开发二面【[美团 - Agent 开发岗（场景设计方向）](https://www.nowcoder.com/discuss/926273749555376128)追问：模糊需求（如“找个好吃的”）的多轮澄清机制？】；本轮追问：用户语义不明确，Agent 使用默认参数填写，但与事实不符合，如何解决？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；本轮追问：置信度通过什么规则、约束来判断，什么情况需要二次确认用户？（[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)）；本轮追问：用户问题比较口语化、有错别字或意图不明确时，如何处理？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[阳光保险AI应用开发一面](https://www.nowcoder.com/feed/main/detail/20a1e12257c441d4804216625f11f8f4)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)
 
 **新手答**：“不确定就问用户。”
 
@@ -310,7 +310,7 @@ Agent 的记忆系统可以类比人类认知模型，分三层：
 
 ### Q：你怎么理解 Agent 里的“状态”而不是“上下文”？
 
-> 来源：腾讯大模型应用开发二面 / [百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/53542e2dcfd44b1d84b0ae55b4fc1b35) 【阿里 Agent Infra 一面题库追问：State、Context、Memory 的区别】；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)
+> 来源：腾讯大模型应用开发二面 / [百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/53542e2dcfd44b1d84b0ae55b4fc1b35) 【阿里 Agent Infra 一面题库追问：State、Context、Memory 的区别】；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[科大讯飞一面](https://www.nowcoder.com/feed/main/detail/36f79403b25b4ae8afa08de37625bba5)
 
 **新手答**：“状态就是上下文的一部分。”
 
@@ -336,13 +336,15 @@ Memory 是之后可能被检索和重用的跨 Step/Session 信息，不等于�
 
 **追问补充**：实现上可自建一个 Runtime：用结构化 State Schema 描述阶段、输入、结果和错误，通过状态机或受限迁移更新；持久层保存版本并用条件写保证并发一致。框架只负责编排或存储适配，不替代状态模型，是否采用应以恢复、重试和审计需求验证。
 
+**追问补充**：会话历史记录用户说过什么，任务状态记录哪些动作已经提交，本轮上下文只是为下一次决策选出的工作集。删掉一段提示词不能抹掉已经发送过邮件的事实。
+
 **差距在哪**：新手把状态和上下文混为一谈。高手区分了两者——上下文是“模型看到的输入”，状态是“系统对任务进度的结构化刻画”。面试官考的是你理不理解 Agent 的核心工程挑战：把隐式的执行进度变成显式的结构化状态。
 
 ---
 
 ### Q：Agent 需要同时读知识库、调外部 API、结合用户历史偏好，怎么处理这三类上下文的优先级？
 
-> 来源：腾讯大模型应用开发二面【[字节二面（Trae）](https://www.nowcoder.com/discuss/924821959647440896)追问：上下文管理是怎么做的？】；[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/e7981675c7a44b098d97e90a854f9c3c)；本轮追问：历史消息膨胀与错/漏召回怎样处理，Context 怎么分层？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[字节即梦后端实习生一面](https://www.nowcoder.com/feed/main/detail/ccd6ea94a9ee4c7a9b9e5f77fe3492b1)
+> 来源：腾讯大模型应用开发二面【[字节二面（Trae）](https://www.nowcoder.com/discuss/924821959647440896)追问：上下文管理是怎么做的？】；[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/e7981675c7a44b098d97e90a854f9c3c)；本轮追问：历史消息膨胀与错/漏召回怎样处理，Context 怎么分层？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[字节即梦后端实习生一面](https://www.nowcoder.com/feed/main/detail/ccd6ea94a9ee4c7a9b9e5f77fe3492b1)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)；[华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e)
 
 **新手答**：“都放进上下文里让模型自己判断。”
 
@@ -555,7 +557,7 @@ Dreaming 机制的核心工作：
 
 ### Q：在实现长期记忆时，什么情况选向量数据库，什么情况选传统的 KV 或关系数据库？
 
-> 来源：后端 AI 八股 / Memory 系统；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[快手 Agent 开发二面](https://www.nowcoder.com/discuss/944882264687534080)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)
+> 来源：后端 AI 八股 / Memory 系统；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[快手 Agent 开发二面](https://www.nowcoder.com/discuss/944882264687534080)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“记忆都用向量数据库。”
 
@@ -581,6 +583,8 @@ Dreaming 机制的核心工作：
 **追问补充**：结构化工作流定义及权限、发布版本应存入适合事务或版本管理的权威存储，向量库可作语义发现索引。Markdown可以是可审查的记忆源，检索它也能组成RAG；二者不是互斥架构。更新时同步来源版本、索引与缓存，分别测新鲜度、权限过滤和召回效果，不以文件格式推断规模或成本。
 
 **追问补充**：文件系统可以保存原文，也可通过路径、关键词或索引检索；语义 RAG 是检索方式，并非文件系统的替代存储。应比较查询类型、权限过滤、更新与审计需求，可将文件作为权威内容、索引作为派生结构；多租户隔离和语义召回都需额外实现。
+
+**追问补充**：换数据库与压缩上下文是两个独立决策。[pgvector](https://github.com/pgvector/pgvector)能在 PostgreSQL 中保存向量并检索近邻，但向量仍要由嵌入模型生成。只有联合过滤、事务管理或运维成本的实测收益超过迁移代价，才值得替换已有存储。
 
 **差距在哪**：新手“全用向量数据库”是一刀切。高手按查询模式选存储，区分了情景记忆（KV）、语义记忆（向量库）、结构化记忆（关系库）、关联记忆（图库），且指出实际系统是混合架构。面试官考的是你有没有数据存储选型的工程经验——不同查询模式对应不同的最优存储引擎。
 
@@ -726,7 +730,7 @@ Embedding 计算：按 5000 万条/天 × $0.0001/条 ≈ $5,000/月
 
 ### Q：记忆摘要、压缩、去重、合并这几件事，你会怎么设计触发时机？
 
-> 来源：Agent 开发面试 30 题；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；本轮追问：除了工具压缩还有哪些压缩机制？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[小厂Agent开发一面](https://www.nowcoder.com/feed/main/detail/51a65e9e02e949dbb52e90b5691a20f4)；[上海某中厂Agent开发一面凉经](https://www.nowcoder.com/feed/main/detail/0fabdc17ea3e43e881d516745c148327)
+> 来源：Agent 开发面试 30 题；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；本轮追问：除了工具压缩还有哪些压缩机制？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[小厂Agent开发一面](https://www.nowcoder.com/feed/main/detail/51a65e9e02e949dbb52e90b5691a20f4)；[上海某中厂Agent开发一面凉经](https://www.nowcoder.com/feed/main/detail/0fabdc17ea3e43e881d516745c148327)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“定时跑一个清理任务。”
 
@@ -781,7 +785,7 @@ Embedding 计算：按 5000 万条/天 × $0.0001/条 ≈ $5,000/月
 
 ### Q：你会如何判断一条历史信息该进入长期记忆，还是只留在当前会话里？
 
-> 来源：Agent 开发面试 30 题 / [去哪儿 AI 全栈 AI 面](https://www.nowcoder.com/feed/main/detail/9cf516b3c2404100baeac52564e40709)；[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)
+> 来源：Agent 开发面试 30 题 / [去哪儿 AI 全栈 AI 面](https://www.nowcoder.com/feed/main/detail/9cf516b3c2404100baeac52564e40709)；[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“重要的存长期，不重要的只留会话。”
 
@@ -948,7 +952,7 @@ flowchart LR
 
 ### Q：如何减少无关上下文对模型的干扰？当前上下文有哪些优化思路？
 
-> 来源：快手 AI Agent 开发一面【[百度后端一面](https://www.nowcoder.com/discuss/924730985210458112)追问：处理上下文过长有哪些常见策略？】【[字节跳动9.3 Agent开发一面面经](https://www.nowcoder.com/discuss/925342611194286080)追问：随着提问轮次增加，上下文窗口会越来越大，该如何解决？】【[月之暗面（Moonshot）- Agent 应用开发岗](https://www.nowcoder.com/discuss/926274239747952640)追问：如何进行上下文管理，避免上下文过长导致效果下降？】【[第三次去哪儿旅行一面，AI面试问的是前端吗？](https://www.nowcoder.com/feed/main/detail/2ed12b3fa1d4491f8bb029f99cf9de73)追问：Agent记忆模块如何设计？上下文无限膨胀有哪些处理方案？】；[本轮来源](https://www.nowcoder.com/discuss/926539013991796736)；[本轮来源](https://www.nowcoder.com/discuss/927597050630270976)；[本轮来源](https://www.nowcoder.com/feed/main/detail/13bdf306b95f4cc9b6fafeec2e74ad70)；本轮追问：导致模型上下文膨胀的原因有哪些？（[本轮追问](https://www.nowcoder.com/feed/main/detail/767320afaa484643842873c525a2b477)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；本轮追问：上下文、prompt 方面你做了哪些设计，你的贡献是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)）；[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)；[斑头雁（Agent实习生面试一面）](https://www.nowcoder.com/discuss/930139676764102656)；本轮追问：多Agent交互、推理多导致上下文膨胀，上下文处理相关机制你了解吗？（[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)）；[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)；[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)；本轮追问：你的上下文方案是针对某个 Case 的修补，还是能在不同场景复用？（[9.15快手二面AI应用](https://www.nowcoder.com/feed/main/detail/5356d768dc7a4c62a989ee425bef7b12)）；[传化智联一面](https://www.nowcoder.com/feed/main/detail/52fbdc53e752443e8d261246c7bcc491)；[联宝科技秋招AI应用开发AI面面经](https://www.nowcoder.com/feed/main/detail/15a413ed04ef43e0a3061a82bd5ff6bb)；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[安恒信息一面｜Python Agent开发实习生](https://www.nowcoder.com/feed/main/detail/42ad85eefd20401a8a076203ec850175)；[小米 技术一面](https://www.nowcoder.com/feed/main/detail/0ab2c08a8f934009b7ff0a958eea0954)；[快手 二面](https://www.nowcoder.com/feed/main/detail/44030be23c2e436bbdb5c21ae3eba037)；[广东亿迅科技 日常实习面试](https://www.nowcoder.com/feed/main/detail/7cfb34fbb0c14b39b92874e84cc4344e)；[未注明公司 Agent 面试问题整理](https://www.nowcoder.com/feed/main/detail/feeede5d38f341f791c665bb7585adf7)；[数盾股份 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/98d81ac1218340f39763399f11fca557)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：快手 AI Agent 开发一面【[百度后端一面](https://www.nowcoder.com/discuss/924730985210458112)追问：处理上下文过长有哪些常见策略？】【[字节跳动9.3 Agent开发一面面经](https://www.nowcoder.com/discuss/925342611194286080)追问：随着提问轮次增加，上下文窗口会越来越大，该如何解决？】【[月之暗面（Moonshot）- Agent 应用开发岗](https://www.nowcoder.com/discuss/926274239747952640)追问：如何进行上下文管理，避免上下文过长导致效果下降？】【[第三次去哪儿旅行一面，AI面试问的是前端吗？](https://www.nowcoder.com/feed/main/detail/2ed12b3fa1d4491f8bb029f99cf9de73)追问：Agent记忆模块如何设计？上下文无限膨胀有哪些处理方案？】；[本轮来源](https://www.nowcoder.com/discuss/926539013991796736)；[本轮来源](https://www.nowcoder.com/discuss/927597050630270976)；[本轮来源](https://www.nowcoder.com/feed/main/detail/13bdf306b95f4cc9b6fafeec2e74ad70)；本轮追问：导致模型上下文膨胀的原因有哪些？（[本轮追问](https://www.nowcoder.com/feed/main/detail/767320afaa484643842873c525a2b477)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；本轮追问：上下文、prompt 方面你做了哪些设计，你的贡献是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)）；[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)；[斑头雁（Agent实习生面试一面）](https://www.nowcoder.com/discuss/930139676764102656)；本轮追问：多Agent交互、推理多导致上下文膨胀，上下文处理相关机制你了解吗？（[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)）；[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)；[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)；本轮追问：你的上下文方案是针对某个 Case 的修补，还是能在不同场景复用？（[9.15快手二面AI应用](https://www.nowcoder.com/feed/main/detail/5356d768dc7a4c62a989ee425bef7b12)）；[传化智联一面](https://www.nowcoder.com/feed/main/detail/52fbdc53e752443e8d261246c7bcc491)；[联宝科技秋招AI应用开发AI面面经](https://www.nowcoder.com/feed/main/detail/15a413ed04ef43e0a3061a82bd5ff6bb)；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[安恒信息一面｜Python Agent开发实习生](https://www.nowcoder.com/feed/main/detail/42ad85eefd20401a8a076203ec850175)；[小米 技术一面](https://www.nowcoder.com/feed/main/detail/0ab2c08a8f934009b7ff0a958eea0954)；[快手 二面](https://www.nowcoder.com/feed/main/detail/44030be23c2e436bbdb5c21ae3eba037)；[广东亿迅科技 日常实习面试](https://www.nowcoder.com/feed/main/detail/7cfb34fbb0c14b39b92874e84cc4344e)；[未注明公司 Agent 面试问题整理](https://www.nowcoder.com/feed/main/detail/feeede5d38f341f791c665bb7585adf7)；[数盾股份 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/98d81ac1218340f39763399f11fca557)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[实在智能 Agent 开发二面](https://www.nowcoder.com/feed/main/detail/2d328870cf574f55af48171c297077d3)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
 
 **新手答**：“把不相关的信息删掉。”
 
@@ -1029,7 +1033,7 @@ System Prompt 区（最稳定）：系统规则、安全约束、输出格式
 
 ### Q：做上下文工程最关键的工作是什么？
 
-> 来源：蚂蚁集团 Agent 开发二面；本轮追问：上下文工程和Memory模块怎么做的？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[网易云音乐 全栈开发一面](https://www.nowcoder.com/discuss/944165886930309120)
+> 来源：蚂蚁集团 Agent 开发二面；本轮追问：上下文工程和Memory模块怎么做的？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[网易云音乐 全栈开发一面](https://www.nowcoder.com/discuss/944165886930309120)；[滴滴一、二面](https://www.nowcoder.com/discuss/958066244794564608)
 
 **新手答**：“把相关信息尽量多地塞进上下文。”
 
@@ -1147,7 +1151,7 @@ Memory 模块应把短期记忆与长期记忆分层：短期记忆随会话维�
 
 ### Q：Code Agent 的上下文工程，和普通对话 Agent 相比有哪些独特挑战？
 
-> 来源：蚂蚁集团 Agent 开发一面 / [OPPO IT 开发一面](https://www.nowcoder.com/discuss/923561467092160512)【[拼多多 - Agent 开发岗（工程化 + 数据库）](https://www.nowcoder.com/discuss/926273867092430848)追问：大规模代码场景的上下文维护？】；本轮追问：模型的上下文里面具体包含哪些内容？（[斑头雁（Agent实习生面试一面）](https://www.nowcoder.com/discuss/930139676764102656)）
+> 来源：蚂蚁集团 Agent 开发一面 / [OPPO IT 开发一面](https://www.nowcoder.com/discuss/923561467092160512)【[拼多多 - Agent 开发岗（工程化 + 数据库）](https://www.nowcoder.com/discuss/926273867092430848)追问：大规模代码场景的上下文维护？】；本轮追问：模型的上下文里面具体包含哪些内容？（[斑头雁（Agent实习生面试一面）](https://www.nowcoder.com/discuss/930139676764102656)）；[米哈游 Agent 方向一面](https://www.nowcoder.com/feed/main/detail/925738d51a77467d9f546aec46de588a)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)
 
 **新手答**：“代码多了上下文放不下，截断就行。”
 
@@ -1181,13 +1185,15 @@ Code Agent 每做一步操作（写文件、运行测试），项目状态就变
 
 实际组装上下文时，先建立轻量 repo map，根据当前符号的定义、引用、类型和测试关系渐进展开，而不是一次读全仓库。每次编辑后使旧索引失效，重跑定向搜索和测试；当依赖边界或生成代码无法验证时，停止扩大修改范围并请求补充证据。
 
+**追问补充**：比较产品时先列可验证的机制。[Claude Code 文档](https://code.claude.com/docs/en/how-claude-code-works)说明了自动压缩，[Codex 的压缩实现](https://github.com/openai/codex/blob/main/codex-rs/core/src/compact.rs)可用于核对具体版本。不能只凭长会话表现推断它们使用同一种数据库或相同触发阈值。
+
 **差距在哪**：新手把 Code Agent 的上下文当成普通对话来处理。高手看到了代码上下文的三个独特挑战（网状依赖、精度要求、动态变化），并给出了结构化索引、分层加载、操作后刷新、规则注入四个工程解法。面试官考的是你对 Code Agent 这个垂直场景的深度理解。
 
 ---
 
 ### Q：Agent 的 Checkpoint 用什么数据库存？初始化 session 时如何优化加载 Checkpoint 的速度？
 
-> 来源：AI 工程师面试 【CVTE AI应用工程师一面追问：短期记忆为什么用 sqlite checkpointer / 长期记忆如何实现】【钉学科技 FDE 实习一面追问：字段、一致性与换模型恢复】；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：AI 工程师面试 【CVTE AI应用工程师一面追问：短期记忆为什么用 sqlite checkpointer / 长期记忆如何实现】【钉学科技 FDE 实习一面追问：字段、一致性与换模型恢复】；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[苏州博世 AI 工程师学员技术面](https://www.nowcoder.com/discuss/961947793298419712)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
 
 **新手答**：“用 Redis 存，读取快。”
 
@@ -1326,7 +1332,7 @@ flowchart LR
 
 ### Q：会话记忆具体是怎么实现的？滑动窗口设几轮？摘要压缩怎么触发？
 
-> 来源：高德 AI 应用开发实习一面【[字节二面（Trae）](https://www.nowcoder.com/discuss/924821959647440896)追问：上下文压缩怎么做？】【[抖音电商Agent全栈开发工程师一面](https://www.nowcoder.com/discuss/925066865183858688)追问：记忆压缩怎么做？进行到第十一轮时，应该给模型哪些信息？】【[美团 - Agent 开发岗（场景设计方向）](https://www.nowcoder.com/discuss/926273749555376128)追问：记忆压缩（减少上下文同时保留关键信息）的实现？】【[深圳tuitti视界之外实习一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)追问：这个摘要是怎样使用的？】；本轮追问：对日志的预处理、减少 Token 是怎么预处理的？会不会有关键的信息缺失？这是怎么解决的？（[本轮追问](https://www.nowcoder.com/discuss/926928449204129792)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/13bdf306b95f4cc9b6fafeec2e74ad70)；[本轮来源](https://www.nowcoder.com/feed/main/detail/26eac83de56c4e6daf6fa79a5addb01a)；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；本轮追问：你的 Coding Agent 没有用框架，那你是怎么实现上下文压缩、记忆处理的？（[上海联蔚数科agent面经](https://www.nowcoder.com/feed/main/detail/97ee6dec31b14d12a1f800b709e21a4c)）；本轮追问：压缩窗口使用什么指标和阈值？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)；[字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)；本轮追问：上下文压缩是同步做的还是异步做的？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；本轮追问：群聊和私聊会话的上下文有什么区别？长期记忆是如何处理的？上下文压缩策略是什么？（[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)）；本轮追问：你的 agent 基座在 memory 压缩、同步/异步、session 总结上是怎么做定制的？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；本轮追问：问题定位是单次执行，还是支持多轮对话？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)；[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[水滴AI全栈一面](https://www.nowcoder.com/feed/main/detail/ae70e9823b9f40cead0f8016b949b7c2)；[10.15 金蝶软件 软开（Ai）一面](https://www.nowcoder.com/discuss/939924708173037568)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[小红书日常一面](https://www.nowcoder.com/feed/main/detail/4ab62221668140c8bad86f75a4fb02d2)；[OPPO Agent 一面](https://www.nowcoder.com/feed/main/detail/1bee89abbd3d4e3fbf0fe535f0a8ff91)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：高德 AI 应用开发实习一面【[字节二面（Trae）](https://www.nowcoder.com/discuss/924821959647440896)追问：上下文压缩怎么做？】【[抖音电商Agent全栈开发工程师一面](https://www.nowcoder.com/discuss/925066865183858688)追问：记忆压缩怎么做？进行到第十一轮时，应该给模型哪些信息？】【[美团 - Agent 开发岗（场景设计方向）](https://www.nowcoder.com/discuss/926273749555376128)追问：记忆压缩（减少上下文同时保留关键信息）的实现？】【[深圳tuitti视界之外实习一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)追问：这个摘要是怎样使用的？】；本轮追问：对日志的预处理、减少 Token 是怎么预处理的？会不会有关键的信息缺失？这是怎么解决的？（[本轮追问](https://www.nowcoder.com/discuss/926928449204129792)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/13bdf306b95f4cc9b6fafeec2e74ad70)；[本轮来源](https://www.nowcoder.com/feed/main/detail/26eac83de56c4e6daf6fa79a5addb01a)；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；本轮追问：你的 Coding Agent 没有用框架，那你是怎么实现上下文压缩、记忆处理的？（[上海联蔚数科agent面经](https://www.nowcoder.com/feed/main/detail/97ee6dec31b14d12a1f800b709e21a4c)）；本轮追问：压缩窗口使用什么指标和阈值？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)；[字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)；本轮追问：上下文压缩是同步做的还是异步做的？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；本轮追问：群聊和私聊会话的上下文有什么区别？长期记忆是如何处理的？上下文压缩策略是什么？（[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)）；本轮追问：你的 agent 基座在 memory 压缩、同步/异步、session 总结上是怎么做定制的？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；本轮追问：问题定位是单次执行，还是支持多轮对话？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)；[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[水滴AI全栈一面](https://www.nowcoder.com/feed/main/detail/ae70e9823b9f40cead0f8016b949b7c2)；[10.15 金蝶软件 软开（Ai）一面](https://www.nowcoder.com/discuss/939924708173037568)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[小红书日常一面](https://www.nowcoder.com/feed/main/detail/4ab62221668140c8bad86f75a4fb02d2)；[OPPO Agent 一面](https://www.nowcoder.com/feed/main/detail/1bee89abbd3d4e3fbf0fe535f0a8ff91)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[苏州博世 AI 工程师学员技术面](https://www.nowcoder.com/discuss/961947793298419712)；[虾皮 SSC 日常实习二面](https://www.nowcoder.com/feed/main/detail/1bcca5bfb24a484c969b9a2ef6b92fd7)；[实在智能 Agent 开发二面](https://www.nowcoder.com/feed/main/detail/2d328870cf574f55af48171c297077d3)；[青炬智能科技技术面](https://www.nowcoder.com/feed/main/detail/aa552bb68ae14b2aa66da1f6e45a601b)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“存最近几轮对话就行。”
 
@@ -1387,13 +1393,62 @@ flowchart LR
 
 **追问补充**：记忆冲突时不能只按摘要相似度覆盖：为事实记录时间、来源和置信度，当前会话中用户明确的新设定优先于旧长期记忆；冲突项并存并标记待确认，涉及权限、金额等高风险信息时向用户确认。组装上下文时显式标注优先级，并用冲突样例回放验证新要求未被旧摘要覆盖。
 
+**追问补充**：二次压缩时，让摘要记住已经覆盖的消息序号，只处理新增区间，再合并更新事实。原话、硬约束和动作回执单独保存引用，避免每次都对上一版摘要重新改写。按剩余窗口能否容纳下一次工具结果和最终回答判断何时触发。
+
 **差距在哪**：新手只有一个简单的 Buffer，不知道溢出后怎么办。高手设计了双层架构（Buffer + Summary），明确了滑动窗口的轮次范围及其原因，定义了三种压缩触发条件，且区分了压缩时该保留和该丢弃的信息类型。面试官考的是你能不能把“存最近几轮”这个模糊概念，落地成一个有触发机制、有存储分层、有信息筛选策略的完整方案。
+
+---
+
+### Q：设计会话记忆系统时需要考虑哪些维度？
+
+> 来源：高德 AI 应用开发实习一面；本轮追问：对于像 ChatGPT 这种对话 Agent，如何设计会话表和消息表的字段？（[本轮追问](https://www.nowcoder.com/discuss/926917172448759808)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)；本轮追问：Agent 记忆在什么情况下增删改查（[乐言科技一面](https://www.nowcoder.com/feed/main/detail/70faa87a0e1046a68c864a2a7c4c6789)）；本轮追问：如果新开一个会话，直接复用旧会话恢复，会有什么问题？（[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)）；[小红书ai agent一面](https://www.nowcoder.com/discuss/940294942633504768)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)；[bilibili 数据平台部一面](https://www.nowcoder.com/feed/main/detail/74770f9698074de8a4e806910d9ddcc0)；[华为 AI 应用技术面](https://www.nowcoder.com/feed/main/detail/a7dc754c8dda42c6baba7b9d30b4c38c)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
+
+**新手答**：“考虑存多少轮。”
+
+**高手答**：
+
+只考虑容量是远远不够的。设计会话记忆系统需要从**五个核心维度**出发：
+
+| 维度 | 实现策略 | 常见陷阱 |
+|------|---------|---------|
+| **时效性** | 衰减函数：recency-weighted scoring，越近的记忆权重越高 | 有些信息永远不该衰减（用户名、过敏信息），需要设置“不衰减白名单” |
+| **相关性** | 注入上下文前做语义相似度过滤，只取和当前查询相关的记忆 | 不过滤就全塞进去，导致无关记忆干扰模型推理 |
+| **重要性** | 重要性评分器（规则 or LLM）：用户承诺（“我要退货”）、关键决策、纠错信息为高重要性；闲聊为低重要性 | 把所有记忆一视同仁，闲聊占满了上下文空间 |
+| **容量** | 固定 token 预算分配：系统指令 > 当前查询上下文 > 相关记忆 > 工具结果 | 记忆占了太多 token，挤压了当前任务的空间 |
+| **一致性** | 用户更新偏好时（“其实我想要红色的，不是蓝色的”），旧记忆必须被更新而非追加 | 只做追加不做更新，导致记忆自相矛盾，模型不知道该信哪条 |
+
+**五个维度之间的关系**：
+
+```mermaid
+flowchart TB
+    A["新记忆写入"] --> B["一致性检查\n是否和已有记忆矛盾？"]
+    B -->|"矛盾"| C["更新旧记忆"]
+    B -->|"不矛盾"| D["重要性评分"]
+    C --> D
+    D --> E["存储（容量管理）"]
+    E --> F["检索时：\n时效性加权 +\n相关性过滤"]
+    F --> G["注入上下文"]
+```
+
+**元原则**：记忆不是一份日志（log），而是一个**精心维护的知识库**。日志只管追加，知识库要管理增删改查和数据质量。很多系统把记忆当日志来做——只管往里写、不管清理和更新——最终记忆越来越多，质量越来越差，模型被噪声淹没。
+
+
+记忆的增加应限于经确认的偏好、承诺和长期事实；查询发生在生成前，按当前任务相关性检索；用户明确纠正或事实更新时修改并保留版本；用户要求删除、信息过期失效或触及隐私边界时删除，并通过审计记录验证结果。
+
+
+新会话不应直接复用旧会话的执行状态：会混入旧指令、工具结果和未完成任务，造成上下文污染、权限越界、状态过期及重复副作用。应新建 thread/session，仅按用户授权和相关性读取长期记忆；若确需续接，校验身份、版本和幂等点，并从明确 checkpoint 恢复，验证消息顺序与工具调用结果。
+
+**追问补充**：会话表可存 session_id、user_id、标题、状态、创建与更新时间、摘要及版本；消息表存 message_id、session_id、父消息、角色、内容或内容引用、工具调用与结果、序号、时间及状态，并以序号保证顺序。记忆链路通常是消息写入后抽取、去重和更新，生成前将查询向量化并结合权限、相关性和时效检索，重排后压缩注入上下文，生成结果再异步沉淀。
+
+**追问补充**：例如用户把预算从一千改成八百，事实记录应包含字段、值、适用范围、生效时间、证据消息和被替代的版本。下一轮带入有效值；追问修改历史时再取旧记录，不能把两个数字当作同时有效。
+
+**差距在哪**：新手只想到了容量这一个维度。高手从时效性、相关性、重要性、容量、一致性五个维度系统分析，每个维度都有具体的实现策略和常见陷阱。面试官考的是你对记忆系统的认知深度——它不是一个“存东西的地方”，而是一个需要多维度设计的知识管理系统。
 
 ---
 
 ### Q：Claude Code 的记忆架构是什么？上下文真的等于记忆吗？
 
-> 来源：字节 Agent 开发实习一面 【小红书数据库智能化一面追问：主流 Agent 与 Claude Code 的上下文管理策略】【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：你读过哪些 Claude Code 源码，了解它的上下文管理机制吗？】；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[滴滴 java 一面 10.15](https://www.nowcoder.com/feed/main/detail/5b57de7f52e94f3f8985ee51f1f78a43)；[小米 技术一面](https://www.nowcoder.com/feed/main/detail/0ab2c08a8f934009b7ff0a958eea0954)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[上海某中厂Agent开发一面凉经](https://www.nowcoder.com/feed/main/detail/0fabdc17ea3e43e881d516745c148327)
+> 来源：字节 Agent 开发实习一面 【小红书数据库智能化一面追问：主流 Agent 与 Claude Code 的上下文管理策略】【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：你读过哪些 Claude Code 源码，了解它的上下文管理机制吗？】；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[滴滴 java 一面 10.15](https://www.nowcoder.com/feed/main/detail/5b57de7f52e94f3f8985ee51f1f78a43)；[小米 技术一面](https://www.nowcoder.com/feed/main/detail/0ab2c08a8f934009b7ff0a958eea0954)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[上海某中厂Agent开发一面凉经](https://www.nowcoder.com/feed/main/detail/0fabdc17ea3e43e881d516745c148327)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“上下文就是记忆，对话历史就是全部。”
 
@@ -1459,54 +1514,9 @@ flowchart TB
 
 ---
 
-### Q：设计会话记忆系统时需要考虑哪些维度？
-
-> 来源：高德 AI 应用开发实习一面；本轮追问：对于像 ChatGPT 这种对话 Agent，如何设计会话表和消息表的字段？（[本轮追问](https://www.nowcoder.com/discuss/926917172448759808)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)；本轮追问：Agent 记忆在什么情况下增删改查（[乐言科技一面](https://www.nowcoder.com/feed/main/detail/70faa87a0e1046a68c864a2a7c4c6789)）；本轮追问：如果新开一个会话，直接复用旧会话恢复，会有什么问题？（[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)）；[小红书ai agent一面](https://www.nowcoder.com/discuss/940294942633504768)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)
-
-**新手答**：“考虑存多少轮。”
-
-**高手答**：
-
-只考虑容量是远远不够的。设计会话记忆系统需要从**五个核心维度**出发：
-
-| 维度 | 实现策略 | 常见陷阱 |
-|------|---------|---------|
-| **时效性** | 衰减函数：recency-weighted scoring，越近的记忆权重越高 | 有些信息永远不该衰减（用户名、过敏信息），需要设置“不衰减白名单” |
-| **相关性** | 注入上下文前做语义相似度过滤，只取和当前查询相关的记忆 | 不过滤就全塞进去，导致无关记忆干扰模型推理 |
-| **重要性** | 重要性评分器（规则 or LLM）：用户承诺（“我要退货”）、关键决策、纠错信息为高重要性；闲聊为低重要性 | 把所有记忆一视同仁，闲聊占满了上下文空间 |
-| **容量** | 固定 token 预算分配：系统指令 > 当前查询上下文 > 相关记忆 > 工具结果 | 记忆占了太多 token，挤压了当前任务的空间 |
-| **一致性** | 用户更新偏好时（“其实我想要红色的，不是蓝色的”），旧记忆必须被更新而非追加 | 只做追加不做更新，导致记忆自相矛盾，模型不知道该信哪条 |
-
-**五个维度之间的关系**：
-
-```mermaid
-flowchart TB
-    A["新记忆写入"] --> B["一致性检查\n是否和已有记忆矛盾？"]
-    B -->|"矛盾"| C["更新旧记忆"]
-    B -->|"不矛盾"| D["重要性评分"]
-    C --> D
-    D --> E["存储（容量管理）"]
-    E --> F["检索时：\n时效性加权 +\n相关性过滤"]
-    F --> G["注入上下文"]
-```
-
-**元原则**：记忆不是一份日志（log），而是一个**精心维护的知识库**。日志只管追加，知识库要管理增删改查和数据质量。很多系统把记忆当日志来做——只管往里写、不管清理和更新——最终记忆越来越多，质量越来越差，模型被噪声淹没。
-
-
-记忆的增加应限于经确认的偏好、承诺和长期事实；查询发生在生成前，按当前任务相关性检索；用户明确纠正或事实更新时修改并保留版本；用户要求删除、信息过期失效或触及隐私边界时删除，并通过审计记录验证结果。
-
-
-新会话不应直接复用旧会话的执行状态：会混入旧指令、工具结果和未完成任务，造成上下文污染、权限越界、状态过期及重复副作用。应新建 thread/session，仅按用户授权和相关性读取长期记忆；若确需续接，校验身份、版本和幂等点，并从明确 checkpoint 恢复，验证消息顺序与工具调用结果。
-
-**追问补充**：会话表可存 session_id、user_id、标题、状态、创建与更新时间、摘要及版本；消息表存 message_id、session_id、父消息、角色、内容或内容引用、工具调用与结果、序号、时间及状态，并以序号保证顺序。记忆链路通常是消息写入后抽取、去重和更新，生成前将查询向量化并结合权限、相关性和时效检索，重排后压缩注入上下文，生成结果再异步沉淀。
-
-**差距在哪**：新手只想到了容量这一个维度。高手从时效性、相关性、重要性、容量、一致性五个维度系统分析，每个维度都有具体的实现策略和常见陷阱。面试官考的是你对记忆系统的认知深度——它不是一个“存东西的地方”，而是一个需要多维度设计的知识管理系统。
-
----
-
 ### Q：什么是上下文缓存（Prompt Caching）？它在 Agent 系统中有什么价值？
 
-> 来源：蚂蚁 AI应用开发 二面【阿里 Agent Infra 一面题库同题：上下文预计算与 Prefix Cache】【[全栈实习一面，20分钟居然问这么细😂](https://www.nowcoder.com/feed/main/detail/4af1e257116e4e36970c6e0d8bf2f70e)追问：你的项目有没有做前上下文缓存、前缀缓存？】；本轮追问：稳定前缀冻结命中 cache 与按问题装配工具子集会不会打架？（[本轮追问](https://www.nowcoder.com/discuss/928253581973553152)）；本轮追问：摘要会影响 KV/Prefix Cache 命中吗？怎样降低影响？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：上下文压缩后怎么保证缓存命中？（[拼多多 agent 一面凉经](https://www.nowcoder.com/feed/main/detail/4dd4b979b1f74625aaef3e7b975142ba)）；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)
+> 来源：蚂蚁 AI应用开发 二面【阿里 Agent Infra 一面题库同题：上下文预计算与 Prefix Cache】【[全栈实习一面，20分钟居然问这么细😂](https://www.nowcoder.com/feed/main/detail/4af1e257116e4e36970c6e0d8bf2f70e)追问：你的项目有没有做前上下文缓存、前缀缓存？】；本轮追问：稳定前缀冻结命中 cache 与按问题装配工具子集会不会打架？（[本轮追问](https://www.nowcoder.com/discuss/928253581973553152)）；本轮追问：摘要会影响 KV/Prefix Cache 命中吗？怎样降低影响？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：上下文压缩后怎么保证缓存命中？（[拼多多 agent 一面凉经](https://www.nowcoder.com/feed/main/detail/4dd4b979b1f74625aaef3e7b975142ba)）；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 **新手答**：“就是把常用的 Prompt 缓存起来，下次直接用。”
 
@@ -1540,7 +1550,7 @@ Agent 的典型调用模式是：每轮对话都带上完整的 System Prompt + 
 
 ### Q：有没有了解过最前沿的记忆设计？
 
-> 来源：字节 Agent 开发实习一面 【CVTE AI应用工程师一面追问：openclaw 的记忆机制怎么实现的？有借鉴吗】
+> 来源：字节 Agent 开发实习一面 【CVTE AI应用工程师一面追问：openclaw 的记忆机制怎么实现的？有借鉴吗】；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 **新手答**：“用向量数据库存历史对话。”
 
@@ -1836,6 +1846,86 @@ user_profile_vectors:
 
 ---
 
+### Q：如果让你设计一个三层记忆机制，你会如何设计？从整体架构和具体压缩方法进行描述。
+
+> 来源：快手 AI应用开发 一面；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[B-up 多模态 Agent 实习一面](https://www.nowcoder.com/feed/main/detail/92181e7f3e35406a90809e52ea8b3004)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)
+
+**新手答**：“短期记忆、长期记忆、向量数据库，三层。”
+
+**高手答**：
+
+三层记忆的设计核心不是“分几层存”，而是**每层的信息密度、访问模式和压缩触发机制**的协同设计：
+
+**整体架构**：
+
+```mermaid
+flowchart TB
+    subgraph L1["第一层：工作记忆（Working Memory）"]
+        W["最近 3-5 轮原始对话\n零压缩，保留完整细节"]
+    end
+    subgraph L2["第二层：短期记忆（Session Memory）"]
+        S["会话级结构化摘要\n中度压缩，保留决策和约束"]
+    end
+    subgraph L3["第三层：长期记忆（Persistent Memory）"]
+        P["跨会话向量化知识库\n高度压缩，只保留事实和偏好"]
+    end
+
+    W -->|"窗口满时触发"| S
+    S -->|"会话结束时触发"| P
+    P -->|"语义检索召回"| W
+```
+
+**三层详细设计**：
+
+| 层级 | 内容 | 存储 | 压缩方法 | 触发时机 |
+|------|------|------|---------|---------|
+| 工作记忆 | 最近 3-5 轮原始消息 | 内存/Redis | 无压缩 | 每轮对话自动滚动 |
+| 短期记忆 | 超出窗口的对话 → 结构化摘要 | 数据库（JSON） | LLM 提取关键决策 + 约束条件 + 未解决问题 | 工作记忆窗口满时 |
+| 长期记忆 | 用户偏好、事实性知识、历史决策模式 | 向量数据库 + KV | 实体提取 → embedding → upsert | 会话结束时异步提取 |
+
+**压缩方法的具体实现**：
+
+**工作记忆 → 短期记忆**（结构化压缩）：
+
+```text
+压缩 Prompt：
+  "从以下对话中提取：
+   1. 用户的关键约束（预算、时间、偏好）
+   2. 已确认的决策
+   3. 未解决的问题
+   输出 JSON 格式。"
+
+输入：5 轮原始对话（~2000 token）
+输出：结构化摘要（~200 token）
+压缩率：~10:1
+```
+
+**短期记忆 → 长期记忆**（语义提取）：
+
+```text
+提取 Prompt：
+  "从以下会话摘要中提取可跨会话复用的信息：
+   - 用户偏好（永久有效）
+   - 事实性信息（身份、联系方式）
+   - 行为模式（购买习惯、沟通风格）"
+
+提取结果 → embedding → 向量库 upsert（按 user_id 分区）
+```
+
+**检索融合**：每轮对话组装上下文时，三层信息按优先级融合注入：
+
+```text
+上下文 = System Prompt
+       + 长期记忆检索结果（相关偏好和事实）
+       + 短期记忆摘要（当前会话进展）
+       + 工作记忆原始对话（最近几轮）
+       + 当前用户输入
+```
+
+**差距在哪**：新手只列了三层名字没有设计细节。高手对每层的内容、存储、压缩方法、触发时机都给出了具体方案，且设计了层间的数据流转和融合机制。面试官考的是你能不能把“三层记忆”从概念落地为一个可实现的工程方案。
+
+---
+
 ### Q：用户对话中频繁切换话题，会话记忆该怎么设计？
 
 > 来源：高德 AI 应用开发实习一面
@@ -1988,86 +2078,6 @@ Lost in the Middle 是指模型处理长上下文时，**对中间位置信息�
 
 ---
 
-### Q：如果让你设计一个三层记忆机制，你会如何设计？从整体架构和具体压缩方法进行描述。
-
-> 来源：快手 AI应用开发 一面；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)
-
-**新手答**：“短期记忆、长期记忆、向量数据库，三层。”
-
-**高手答**：
-
-三层记忆的设计核心不是“分几层存”，而是**每层的信息密度、访问模式和压缩触发机制**的协同设计：
-
-**整体架构**：
-
-```mermaid
-flowchart TB
-    subgraph L1["第一层：工作记忆（Working Memory）"]
-        W["最近 3-5 轮原始对话\n零压缩，保留完整细节"]
-    end
-    subgraph L2["第二层：短期记忆（Session Memory）"]
-        S["会话级结构化摘要\n中度压缩，保留决策和约束"]
-    end
-    subgraph L3["第三层：长期记忆（Persistent Memory）"]
-        P["跨会话向量化知识库\n高度压缩，只保留事实和偏好"]
-    end
-
-    W -->|"窗口满时触发"| S
-    S -->|"会话结束时触发"| P
-    P -->|"语义检索召回"| W
-```
-
-**三层详细设计**：
-
-| 层级 | 内容 | 存储 | 压缩方法 | 触发时机 |
-|------|------|------|---------|---------|
-| 工作记忆 | 最近 3-5 轮原始消息 | 内存/Redis | 无压缩 | 每轮对话自动滚动 |
-| 短期记忆 | 超出窗口的对话 → 结构化摘要 | 数据库（JSON） | LLM 提取关键决策 + 约束条件 + 未解决问题 | 工作记忆窗口满时 |
-| 长期记忆 | 用户偏好、事实性知识、历史决策模式 | 向量数据库 + KV | 实体提取 → embedding → upsert | 会话结束时异步提取 |
-
-**压缩方法的具体实现**：
-
-**工作记忆 → 短期记忆**（结构化压缩）：
-
-```text
-压缩 Prompt：
-  "从以下对话中提取：
-   1. 用户的关键约束（预算、时间、偏好）
-   2. 已确认的决策
-   3. 未解决的问题
-   输出 JSON 格式。"
-
-输入：5 轮原始对话（~2000 token）
-输出：结构化摘要（~200 token）
-压缩率：~10:1
-```
-
-**短期记忆 → 长期记忆**（语义提取）：
-
-```text
-提取 Prompt：
-  "从以下会话摘要中提取可跨会话复用的信息：
-   - 用户偏好（永久有效）
-   - 事实性信息（身份、联系方式）
-   - 行为模式（购买习惯、沟通风格）"
-
-提取结果 → embedding → 向量库 upsert（按 user_id 分区）
-```
-
-**检索融合**：每轮对话组装上下文时，三层信息按优先级融合注入：
-
-```text
-上下文 = System Prompt
-       + 长期记忆检索结果（相关偏好和事实）
-       + 短期记忆摘要（当前会话进展）
-       + 工作记忆原始对话（最近几轮）
-       + 当前用户输入
-```
-
-**差距在哪**：新手只列了三层名字没有设计细节。高手对每层的内容、存储、压缩方法、触发时机都给出了具体方案，且设计了层间的数据流转和融合机制。面试官考的是你能不能把“三层记忆”从概念落地为一个可实现的工程方案。
-
----
-
 ## Q：压缩过程中会丢失工具调用历史，导致模型重复调用工具，怎么解决？
 
 > 来源：美团Agent开发（智能客服方向）二面；本轮追问：AI重复造轮子怎么约束？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；本轮追问：同一个问题，多次运行会不会出现工具调用先后顺序不一样？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)）；本轮追问：在长任务中，如何通过 Plan 避免 Agent 盲目调用工具和丢失全局方向？（[9.21 蚂蚁二面](https://www.nowcoder.com/feed/main/detail/52b419448b854e24bbdf41ca9e6ffe06)）；本轮追问：如果进行了 10 轮工具调用，每轮结果都很大，是否全部保存到数据库？会原样保存、压缩、摘要还是丢弃？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；本轮追问：RL 中怎么解决轨迹 compact 问题？（[淘天集团 Agent算法 一面](https://www.nowcoder.com/discuss/931957859154132992)）；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
@@ -2117,7 +2127,7 @@ flowchart TB
 
 ## Q：短期记忆压缩后，过了很长时间又需要当时完整信息怎么办？
 
-> 来源：AI初创Agent开发实习【[深圳tuitti视界之外实习一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)追问：当需要替换执行结果时，怎样还原之前的上下文，以便基于更完整的信息作出判断？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：会话记忆管理使用了滑动窗口 + 压缩，压缩过程会不会丢失记忆，该如何解决该问题？】；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)
+> 来源：AI初创Agent开发实习【[深圳tuitti视界之外实习一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)追问：当需要替换执行结果时，怎样还原之前的上下文，以便基于更完整的信息作出判断？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：会话记忆管理使用了滑动窗口 + 压缩，压缩过程会不会丢失记忆，该如何解决该问题？】；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
 
 **新手答**：“那就别压缩呗，全保留。”
 
@@ -2306,7 +2316,7 @@ flowchart TB
 
 ## Q：上下文预算不足时，如何按任务依赖压缩，而不是按时间删除旧消息？
 
-> 来源：腾讯互娱全栈开发（AI）二面（2026-08-13） / [字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)【[百度后端一面](https://www.nowcoder.com/discuss/924730985210458112)追问：上下文压缩时会对所有内容一视同仁，还是会侧重不同内容？；具体应该如何压缩上下文？】；[本轮来源](https://www.nowcoder.com/discuss/927381090602348544)；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)；本轮追问：你了解的 Claude Code 上下文压缩机制是什么？（[字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)）；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；本轮追问：Tool Result 如何淘汰或压缩？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)；[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)；[拼多多 agent 一面凉经](https://www.nowcoder.com/feed/main/detail/4dd4b979b1f74625aaef3e7b975142ba)；本轮追问：压缩后，上下文里面主要包含些什么？按照什么顺序排序？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；本轮追问：什么时候检测并触发压缩，大 Tool Result 的阈值是什么？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：压缩机制是自己设计的，还是用 LangGraph 自带的？（[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)）；[乐堡AI应用开发岗四面面经，面试官非常nice！](https://www.nowcoder.com/discuss/939480702876123136)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[字节Agent全三轮面经](https://www.nowcoder.com/feed/main/detail/b4fb3bee56134c3d9bcde6a3166a1711)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)；[阿里 AI 应用开发二面](https://www.nowcoder.com/discuss/945984937780350976)；[都学网 技术面试](https://www.nowcoder.com/feed/main/detail/6365999695014b7988cb34426691da68)
+> 来源：腾讯互娱全栈开发（AI）二面（2026-08-13） / [字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)【[百度后端一面](https://www.nowcoder.com/discuss/924730985210458112)追问：上下文压缩时会对所有内容一视同仁，还是会侧重不同内容？；具体应该如何压缩上下文？】；[本轮来源](https://www.nowcoder.com/discuss/927381090602348544)；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)；本轮追问：你了解的 Claude Code 上下文压缩机制是什么？（[字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)）；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；本轮追问：Tool Result 如何淘汰或压缩？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)；[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)；[拼多多 agent 一面凉经](https://www.nowcoder.com/feed/main/detail/4dd4b979b1f74625aaef3e7b975142ba)；本轮追问：压缩后，上下文里面主要包含些什么？按照什么顺序排序？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；本轮追问：什么时候检测并触发压缩，大 Tool Result 的阈值是什么？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：压缩机制是自己设计的，还是用 LangGraph 自带的？（[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)）；[乐堡AI应用开发岗四面面经，面试官非常nice！](https://www.nowcoder.com/discuss/939480702876123136)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[字节Agent全三轮面经](https://www.nowcoder.com/feed/main/detail/b4fb3bee56134c3d9bcde6a3166a1711)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)；[阿里 AI 应用开发二面](https://www.nowcoder.com/discuss/945984937780350976)；[都学网 技术面试](https://www.nowcoder.com/feed/main/detail/6365999695014b7988cb34426691da68)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)；[青炬智能科技技术面](https://www.nowcoder.com/feed/main/detail/aa552bb68ae14b2aa66da1f6e45a601b)；[米哈游 Agent 方向一面](https://www.nowcoder.com/feed/main/detail/925738d51a77467d9f546aec46de588a)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 **新手答**：“保留最近几轮，把更早内容做摘要。”
 
@@ -2324,13 +2334,15 @@ flowchart TB
 
 **追问补充**：L0~L3应先定义为可验证的压缩层级，例如L0保留规则与权限，L1保留目标、约束和待办，L2保留决策及证据指针，L3仅保留可恢复摘要；不要据此断言产品内部实现。任务边界切换时冻结旧任务状态，保留共享约束和来源，再重建新任务依赖与工作集。
 
+**追问补充**：窗口使用率达到九成不必机械地删最早消息。先为下一次生成、工具回执和系统规则留预算。若压缩一次还不够，把可重取的证据换成引用，必要时拆成子任务，禁止无上限地反复总结。
+
 **差距在哪**：新手按消息年龄压缩，高手按任务因果关系管理工作集。
 
 ---
 
 ## Q：云端 Coding Agent 的容器迁移或重启时，如何恢复会话上下文、工作区和进行中的任务？
 
-> 来源：[腾讯 WXG 微信读书一面](https://www.nowcoder.com/feed/main/detail/3ffc762437274543b6a8f5e2ea6fb535)（2026-08-24）【[小米 - AI Agent 开发（三面综合）](https://www.nowcoder.com/discuss/925163737139429376)追问：如何设计 Agent 的状态持久化？容器重启后如何恢复会话？】【[拼多多 - AI Agent 开发（工程化 + 数据库方向）](https://www.nowcoder.com/discuss/925527160763187200)追问：长流程任务的“断点恢复”能力你是怎么做的？服务重启后如何加载未完成状态？】【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计断点续传，使服务重启后能够恢复任务？】【[阿里巴巴（阿里云）- Agent Infra](https://www.nowcoder.com/discuss/926273487512113152)追问：如何实现状态持久化，使容器重启后会话恢复？】；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；本轮追问：断点恢复怎么做的？服务重启后状态怎么加载？状态不一致怎么办？（[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)）；[面完字节Agent，我人都傻了](https://www.nowcoder.com/discuss/929492609167290368)；本轮追问：Reconcile 的恢复是怎么做的？（[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)）；[深度赋智 Agent 算法 / 开发二面](https://www.nowcoder.com/discuss/948319558106968064)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)
+> 来源：[腾讯 WXG 微信读书一面](https://www.nowcoder.com/feed/main/detail/3ffc762437274543b6a8f5e2ea6fb535)（2026-08-24）【[小米 - AI Agent 开发（三面综合）](https://www.nowcoder.com/discuss/925163737139429376)追问：如何设计 Agent 的状态持久化？容器重启后如何恢复会话？】【[拼多多 - AI Agent 开发（工程化 + 数据库方向）](https://www.nowcoder.com/discuss/925527160763187200)追问：长流程任务的“断点恢复”能力你是怎么做的？服务重启后如何加载未完成状态？】【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计断点续传，使服务重启后能够恢复任务？】【[阿里巴巴（阿里云）- Agent Infra](https://www.nowcoder.com/discuss/926273487512113152)追问：如何实现状态持久化，使容器重启后会话恢复？】；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；本轮追问：断点恢复怎么做的？服务重启后状态怎么加载？状态不一致怎么办？（[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)）；[面完字节Agent，我人都傻了](https://www.nowcoder.com/discuss/929492609167290368)；本轮追问：Reconcile 的恢复是怎么做的？（[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)）；[深度赋智 Agent 算法 / 开发二面](https://www.nowcoder.com/discuss/948319558106968064)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“把聊天记录和代码目录挂载到持久卷，容器启动后继续运行。”
 
@@ -2348,6 +2360,33 @@ Reconcile 应由控制面周期性或事件触发执行：对比 checkpoint、�
 **追问补充**：Agent Run 本身应持久化在外部控制面：任务元数据、checkpoint、事件日志和工具调用记录写入数据库或可靠日志，产物写对象存储，工作区快照另行保存。恢复时从最近 checkpoint 加载状态，并按事件序号重放未确认事件；对外部副作用先用幂等键查询终态，确认未执行才重试，避免重复执行。
 
 **差距在哪**：新手只有“持久卷 + 聊天记录”。高手区分会话、工作区和执行状态，用 checkpoint、租约、fencing、幂等和恢复校验保证一致性。面试官考的是有状态 Agent 在无状态容器基础设施上如何做到可恢复且不重复产生副作用。
+
+---
+
+## Q：跨会话记忆如何从对话中提取？哪些信息值得写入长期记忆？
+
+> 来源：小红书 Agent 岗一面【[〔社招〕〔面经〕9月初XX科技(中厂) AI全栈工程师（Agent应用）一面 挂](https://www.nowcoder.com/discuss/926232883432296448)追问：从对话 session 里沉淀“真正有价值的知识”，而不是“改字号/美化”这类操作噪声？】【[万仞二面CEO](https://www.nowcoder.com/feed/main/detail/641608e014b147c7b8aaa3c2e4387f2c)追问：怎么让短期记忆变成长期记忆？】；[本轮来源](https://www.nowcoder.com/discuss/927223254320676864)；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[10.8 pdd秋招 agent 一面](https://www.nowcoder.com/feed/main/detail/b7c5a262265f41e6ab95c008f7dd31de)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
+
+**新手答**：“每轮让 LLM 总结一下，然后存进向量数据库。”
+
+**高手答**：
+
+跨会话记忆写入应是独立管线，而不是把整段聊天原样长期保存：
+
+```text
+会话事件 → 候选提取 → 类型分类 → 价值/风险判定
+        → 去重与冲突检测 → 用户确认（必要时）→ 结构化写入
+```
+
+候选信息通常分为：稳定用户事实、长期偏好与沟通风格、持续项目约定、明确纠正、可复用环境事实。临时任务进度、一次性验证码、模型猜测、敏感数据和容易重新获取的信息默认不写入。
+
+LLM 负责从自然语言中提取候选和证据片段，输出受 JSON Schema 约束的字段，如 `type/content/evidence/confidence/scope/ttl`；系统规则再做硬过滤。写入前按实体键和语义相似度去重，发现“喜欢辣”和“不吃辣”这类冲突时保留时间与来源，不直接覆盖。高敏感或低置信度记忆要求用户确认，且应支持查看、纠正和删除。
+
+检索时还要基于当前任务做相关性、时效性、可信度和权限过滤。能被存下来不代表每轮都应注入上下文。
+
+**追问补充**：新会话应以稳定的 user_id、project_id 或授权的 memory_scope 检索旧会话沉淀，而不是直接拼接整个历史：先按当前问题召回结构化记忆，再做权限、时效和冲突校验，最后投影进 Context。若要继续未完成任务，则恢复持久化 State，并校验版本、租户和结果有效期。
+
+**差距在哪**：新手只有“LLM 摘要 + 向量库”。高手说明了候选提取、规则门禁、证据、冲突、生命周期和可治理性。
 
 ---
 
@@ -2412,36 +2451,38 @@ flowchart TB
 
 ---
 
-## Q：跨会话记忆如何从对话中提取？哪些信息值得写入长期记忆？
+## Q：Agent 做上下文压缩后，如何验证没有破坏当前任务？
 
-> 来源：小红书 Agent 岗一面【[〔社招〕〔面经〕9月初XX科技(中厂) AI全栈工程师（Agent应用）一面 挂](https://www.nowcoder.com/discuss/926232883432296448)追问：从对话 session 里沉淀“真正有价值的知识”，而不是“改字号/美化”这类操作噪声？】【[万仞二面CEO](https://www.nowcoder.com/feed/main/detail/641608e014b147c7b8aaa3c2e4387f2c)追问：怎么让短期记忆变成长期记忆？】；[本轮来源](https://www.nowcoder.com/discuss/927223254320676864)；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；[9.21 货拉拉二面](https://www.nowcoder.com/feed/main/detail/ec5dba791f4f457490c373194d2f20c2)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[10.8 pdd秋招 agent 一面](https://www.nowcoder.com/feed/main/detail/b7c5a262265f41e6ab95c008f7dd31de)
+> 来源：Coding Agent 面经/本地 Coding Agent【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计上下文压缩策略，以及如何评估信息丢失？】【[拼多多 复活赛 一面](https://www.nowcoder.com/feed/main/detail/2109cf8eb0254507911fbf86bcbf51e4)追问：上下文压缩时怎么降低信息丢失的概率？】；本轮追问：Agent 上下文溢出怎么处理？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[StepFun（阶跃星辰） AI 评测算法 二面](https://www.nowcoder.com/discuss/950775887815770112)；[虾皮 SSC 日常实习二面](https://www.nowcoder.com/feed/main/detail/1bcca5bfb24a484c969b9a2ef6b92fd7)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
-**新手答**：“每轮让 LLM 总结一下，然后存进向量数据库。”
+**新手答**：“压缩后让模型检查一下摘要是否完整。”
 
 **高手答**：
 
-跨会话记忆写入应是独立管线，而不是把整段聊天原样长期保存：
+不能用同一个模型凭感觉评价自己的摘要，而要先定义任务不变量：用户硬约束、当前计划与完成状态、文件和符号引用、工具调用结果、未解决错误、权限边界。压缩前后分别抽取这些结构化字段并做一致性校验。
 
-```text
-会话事件 → 候选提取 → 类型分类 → 价值/风险判定
-        → 去重与冲突检测 → 用户确认（必要时）→ 结构化写入
-```
+验证分三层：
 
-候选信息通常分为：稳定用户事实、长期偏好与沟通风格、持续项目约定、明确纠正、可复用环境事实。临时任务进度、一次性验证码、模型猜测、敏感数据和容易重新获取的信息默认不写入。
+1. **结构校验**：必填约束、待办项、文件版本和 checkpoint 是否齐全。
+2. **语义校验**：用 NLI 或独立 Judge 检查摘要是否遗漏、矛盾或新增事实。
+3. **行为回放**：在隔离环境用压缩上下文执行下一步，比较工具选择、参数和测试结果。
 
-LLM 负责从自然语言中提取候选和证据片段，输出受 JSON Schema 约束的字段，如 `type/content/evidence/confidence/scope/ttl`；系统规则再做硬过滤。写入前按实体键和语义相似度去重，发现“喜欢辣”和“不吃辣”这类冲突时保留时间与来源，不直接覆盖。高敏感或低置信度记忆要求用户确认，且应支持查看、纠正和删除。
+原始历史不能立即删除，应保留可寻址的冷存储和 evidence id。校验失败时回退到上一版摘要，按缺失字段增量重压缩；高风险任务则宁可减少压缩比例，也不丢弃原始证据。
 
-检索时还要基于当前任务做相关性、时效性、可信度和权限过滤。能被存下来不代表每轮都应注入上下文。
 
-**追问补充**：新会话应以稳定的 user_id、project_id 或授权的 memory_scope 检索旧会话沉淀，而不是直接拼接整个历史：先按当前问题召回结构化记忆，再做权限、时效和冲突校验，最后投影进 Context。若要继续未完成任务，则恢复持久化 State，并校验版本、租户和结果有效期。
+上下文接近上限时应预留输出和工具调用预算，按优先级裁剪闲聊、旧观察和可重取内容，保留任务约束、当前计划、最新错误及证据引用；同时将完整历史写入外部存储，必要时分阶段执行并在溢出后从 checkpoint 恢复，而不是直接截断。
 
-**差距在哪**：新手只有“LLM 摘要 + 向量库”。高手说明了候选提取、规则门禁、证据、冲突、生命周期和可治理性。
+**追问补充**：可将压缩结果固定为结构化模板：任务目标与硬约束、当前计划/状态、已确认事实及 evidence id、文件/符号版本、工具结果、未解决错误、下一步与权限边界。所谓遗忘，不只看摘要像不像原文，而是检查必需字段缺失、约束矛盾或回放后工具选择、参数、测试结果改变；任一高风险不变量失败即回退。
+
+**追问补充**：现场阅读未知 Harness 的压缩源码时，先追踪摘要输入输出、各次重试和回退条件，再核对原文边界、否定约束、未完成工具调用及可恢复引用。若实现用桥接消息维持角色交替，应逐条验证实际协议，不根据函数名推断语义；不同仓库与版本需以对应源码和测试为准。
+
+**差距在哪**：新手只做主观摘要检查，高手把“没破坏任务”定义为可验证的不变量，并用结构、语义、行为三层验证。面试官考的是上下文压缩能否安全进入生产链路。
 
 ---
 
 ## Q：前 10 轮都变成了总结，之前的原始上下文就不需要了吗？
 
-> 来源：月之暗面/Agent开发岗【[深圳tuitti视界之外实习一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)追问：恢复时模型看到的只有摘要，还是也会看到之前的完整消息或上下文？】；本轮追问：从大上下文模型切到小上下文模型，历史 Context 怎么处理？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）
+> 来源：月之暗面/Agent开发岗【[深圳tuitti视界之外实习一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)追问：恢复时模型看到的只有摘要，还是也会看到之前的完整消息或上下文？】；本轮追问：从大上下文模型切到小上下文模型，历史 Context 怎么处理？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)
 
 **新手答**：“不需要了，已经总结过了。”
 
@@ -2491,35 +2532,6 @@ LLM 负责从自然语言中提取候选和证据片段，输出受 JSON Schema 
 
 ---
 
-## Q：Agent 做上下文压缩后，如何验证没有破坏当前任务？
-
-> 来源：Coding Agent 面经/本地 Coding Agent【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计上下文压缩策略，以及如何评估信息丢失？】【[拼多多 复活赛 一面](https://www.nowcoder.com/feed/main/detail/2109cf8eb0254507911fbf86bcbf51e4)追问：上下文压缩时怎么降低信息丢失的概率？】；本轮追问：Agent 上下文溢出怎么处理？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[StepFun（阶跃星辰） AI 评测算法 二面](https://www.nowcoder.com/discuss/950775887815770112)
-
-**新手答**：“压缩后让模型检查一下摘要是否完整。”
-
-**高手答**：
-
-不能用同一个模型凭感觉评价自己的摘要，而要先定义任务不变量：用户硬约束、当前计划与完成状态、文件和符号引用、工具调用结果、未解决错误、权限边界。压缩前后分别抽取这些结构化字段并做一致性校验。
-
-验证分三层：
-
-1. **结构校验**：必填约束、待办项、文件版本和 checkpoint 是否齐全。
-2. **语义校验**：用 NLI 或独立 Judge 检查摘要是否遗漏、矛盾或新增事实。
-3. **行为回放**：在隔离环境用压缩上下文执行下一步，比较工具选择、参数和测试结果。
-
-原始历史不能立即删除，应保留可寻址的冷存储和 evidence id。校验失败时回退到上一版摘要，按缺失字段增量重压缩；高风险任务则宁可减少压缩比例，也不丢弃原始证据。
-
-
-上下文接近上限时应预留输出和工具调用预算，按优先级裁剪闲聊、旧观察和可重取内容，保留任务约束、当前计划、最新错误及证据引用；同时将完整历史写入外部存储，必要时分阶段执行并在溢出后从 checkpoint 恢复，而不是直接截断。
-
-**追问补充**：可将压缩结果固定为结构化模板：任务目标与硬约束、当前计划/状态、已确认事实及 evidence id、文件/符号版本、工具结果、未解决错误、下一步与权限边界。所谓遗忘，不只看摘要像不像原文，而是检查必需字段缺失、约束矛盾或回放后工具选择、参数、测试结果改变；任一高风险不变量失败即回退。
-
-**追问补充**：现场阅读未知 Harness 的压缩源码时，先追踪摘要输入输出、各次重试和回退条件，再核对原文边界、否定约束、未完成工具调用及可恢复引用。若实现用桥接消息维持角色交替，应逐条验证实际协议，不根据函数名推断语义；不同仓库与版本需以对应源码和测试为准。
-
-**差距在哪**：新手只做主观摘要检查，高手把“没破坏任务”定义为可验证的不变量，并用结构、语义、行为三层验证。面试官考的是上下文压缩能否安全进入生产链路。
-
----
-
 ## Q：Codebase Memory 应该如何初始化、增量更新和失效？
 
 > 来源：[拼多多 Agent 开发岗一面](https://www.nowcoder.com/discuss/926273867092430848)；本轮追问：Memory 如何与多 Agent 架构结合？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)
@@ -2540,7 +2552,7 @@ LLM 负责从自然语言中提取候选和证据片段，输出受 JSON Schema 
 
 ## Q：为什么长视频通常需要切片和分阶段处理，而不是一次性输入大模型？
 
-> 来源：[阿里 Token Foundry AI应用研发二面面经](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)；本轮追问：面对海量监控视频，如何避免内存高占用或 OOM？多个长视频是串行还是并行处理，处理时间大约多久？（[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)）；本轮追问：长视频是否按分镜拆分生成后再拼接？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）
+> 来源：[阿里 Token Foundry AI应用研发二面面经](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)；本轮追问：面对海量监控视频，如何避免内存高占用或 OOM？多个长视频是串行还是并行处理，处理时间大约多久？（[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)）；本轮追问：长视频是否按分镜拆分生成后再拼接？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 **新手答**：视频太长会超出上下文和显存预算，处理成本高，且模型容易遗漏关键片段。
 
@@ -2555,6 +2567,36 @@ LLM 负责从自然语言中提取候选和证据片段，输出受 JSON Schema 
 
 ---
 
+
+## Q：大模型生成会话摘要时，如何避免摘要内容污染用户偏好？新结论推翻旧结论时怎么保留？
+
+> 来源：百度内容营销与广告日常实习一面（2026-08-12）；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
+
+**新手答**：“把历史对话交给模型总结，用户说了新偏好就覆盖旧偏好。”
+
+**高手答**：
+
+问题的根因是把**任务摘要**和**用户偏好**混在同一段自由文本里。摘要里的一次性要求可能被误写成长期偏好；模型自己的归纳也可能被当成用户事实。生产系统应分槽存储：
+
+```text
+session_summary：当前目标、已完成步骤、未解决问题
+explicit_preferences：用户明确表达的稳定偏好
+temporary_constraints：仅当前任务生效的约束
+facts_with_evidence：事实 + 来源 turn_id + 时间
+conflicts：新旧结论、作用域、裁决状态
+```
+
+写入时先做证据门禁：只有用户明确表达，或多次稳定出现且达到置信度阈值的行为，才形成偏好候选；模型摘要中推断出的内容不能直接升级为偏好。读取时按**当前轮明确指令 > 当前任务约束 > 已确认长期偏好 > 模型推断**排序。
+
+新结论推翻旧结论时不要物理覆盖，而是做版本化追加：旧记录标记 `superseded`，保留 `valid_from`、`valid_to`、`evidence_turn_id` 和被哪条新记录替代。这样当前推理只注入生效版本，审计和误判恢复仍能回看历史。若新旧说法作用域不同，例如“这次用 Java”与“平时偏好 Python”，则分别保存在 task 和 global scope，不视为冲突。
+
+摘要生成后再做三类校验：结构字段完整性、NLI 矛盾检测、关键任务回放。校验失败就回退上一版摘要并保留原始对话指针，不能让有损摘要成为唯一事实源。
+
+**追问补充**：切换模型本身不是用户偏好变化的证据：给每条摘要或候选偏好记录生成模型、提示版本和来源标记。模型生成的临时归纳在切换后只作低可信参考，必要时重算或忽略；仅保留能回溯到用户原话的确认偏好，并按作用域重新校验，避免把 A 的推断带入 B 的长期上下文。
+
+**差距在哪**：新手把摘要当成一段可反复覆盖的文本。高手将摘要、偏好、临时约束和事实分离，用证据、作用域和版本链解决污染与冲突。面试官考的是记忆系统能否审计、纠错和回滚。
+
+---
 
 ## Q：已进行 10 轮并做了总结，第 11 轮开始时，总结怎么处理？是重算前 11 轮还是叠加？
 
@@ -2687,36 +2729,6 @@ flowchart LR
 蒸馏可采用多模态流水线：文本侧提取高频词、句式、叙事结构和语气，视觉侧用视觉模型提取构图、色调、主体与字体等特征，再合并为带证据的风格卡。生成时按任务检索相关风格约束，并用人工或相似度评估校验，避免把单篇内容误当成稳定偏好。
 
 **差距在哪**：面试官在看你是否能把“风格”变成带证据、置信度、作用域和生命周期的数据，而不只是写一句宽泛 Prompt。
-
----
-
-## Q：大模型生成会话摘要时，如何避免摘要内容污染用户偏好？新结论推翻旧结论时怎么保留？
-
-> 来源：百度内容营销与广告日常实习一面（2026-08-12）；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)
-
-**新手答**：“把历史对话交给模型总结，用户说了新偏好就覆盖旧偏好。”
-
-**高手答**：
-
-问题的根因是把**任务摘要**和**用户偏好**混在同一段自由文本里。摘要里的一次性要求可能被误写成长期偏好；模型自己的归纳也可能被当成用户事实。生产系统应分槽存储：
-
-```text
-session_summary：当前目标、已完成步骤、未解决问题
-explicit_preferences：用户明确表达的稳定偏好
-temporary_constraints：仅当前任务生效的约束
-facts_with_evidence：事实 + 来源 turn_id + 时间
-conflicts：新旧结论、作用域、裁决状态
-```
-
-写入时先做证据门禁：只有用户明确表达，或多次稳定出现且达到置信度阈值的行为，才形成偏好候选；模型摘要中推断出的内容不能直接升级为偏好。读取时按**当前轮明确指令 > 当前任务约束 > 已确认长期偏好 > 模型推断**排序。
-
-新结论推翻旧结论时不要物理覆盖，而是做版本化追加：旧记录标记 `superseded`，保留 `valid_from`、`valid_to`、`evidence_turn_id` 和被哪条新记录替代。这样当前推理只注入生效版本，审计和误判恢复仍能回看历史。若新旧说法作用域不同，例如“这次用 Java”与“平时偏好 Python”，则分别保存在 task 和 global scope，不视为冲突。
-
-摘要生成后再做三类校验：结构字段完整性、NLI 矛盾检测、关键任务回放。校验失败就回退上一版摘要并保留原始对话指针，不能让有损摘要成为唯一事实源。
-
-**追问补充**：切换模型本身不是用户偏好变化的证据：给每条摘要或候选偏好记录生成模型、提示版本和来源标记。模型生成的临时归纳在切换后只作低可信参考，必要时重算或忽略；仅保留能回溯到用户原话的确认偏好，并按作用域重新校验，避免把 A 的推断带入 B 的长期上下文。
-
-**差距在哪**：新手把摘要当成一段可反复覆盖的文本。高手将摘要、偏好、临时约束和事实分离，用证据、作用域和版本链解决污染与冲突。面试官考的是记忆系统能否审计、纠错和回滚。
 
 ---
 

@@ -14,7 +14,7 @@ eyebrow: Agent 面试通关 / 07
 
 ## Q：如何评审 AI 生成的技术方案并进行重点提炼与技术取舍？
 
-> 来源：[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)
+> 来源：[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[快手 AI 应用开发一至三面](https://www.nowcoder.com/discuss/955480505846091776)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“先确认需求，再检查 AI 方案的可行性、风险和成本，最后用小实验验证关键结论。”
 
@@ -139,9 +139,33 @@ Demo 能跑通，只能说明“这个方向可能”。线上稳定，说明的
 
 ## AI 工具与框架
 
+### Q：平时用过哪些 AI Agent 工具？
+
+> 来源：腾讯 Agent 应用开发一面 / [杭州和为机电 AI 应用工程师面试](https://www.nowcoder.com/discuss/923620045412933632)；本轮追问：平时用什么AI编码工具？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；本轮追问：平时是否使用 AI Coding 或 AI 数据分析？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；本轮追问：你对 AI 工程了解多少？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5b7e7cb510914d3baa40af22ce602b4c)）；本轮追问：平时工作中一般会用到哪些 Agent 工具和模型？（[本轮追问](https://www.nowcoder.com/feed/main/detail/6a241d73effc4540a857a752d987a6f8)）；本轮追问：你平时开发用什么模型？（[本轮追问](https://www.nowcoder.com/feed/main/detail/fbd28b541e1b4f498a58e84efb7314cf)）；[快手直播推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/6c4d7f109682426cb0372c6de154bf0c)；[滴滴一、二面](https://www.nowcoder.com/discuss/958066244794564608)；[青炬智能科技技术面](https://www.nowcoder.com/feed/main/detail/aa552bb68ae14b2aa66da1f6e45a601b)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)；[知驿科技 Agent Memory 与协作算法实习面试](https://www.nowcoder.com/discuss/952322951062331392)
+
+**新手答**：“用过 ChatGPT。”
+
+**高手答**：
+
+AI Agent 工具按用途分三类：
+
+| 类别 | 代表工具 | 特点 |
+|------|---------|------|
+| 通用对话型 | ChatGPT、Claude、Kimi | 单轮/多轮问答，不主动执行操作 |
+| 开发框架型 | LangChain、LangGraph、Dify、Coze | 提供编排、工具调用、记忆等基础设施，开发者搭建 Agent |
+| AI Coding 型 | Cursor、Claude Code、GitHub Copilot | 直接辅助写代码，有项目上下文感知 |
+
+关键认知：这三类工具解决的问题不同——通用型解决“问答”，框架型解决“编排”，Coding 型解决“开发效率”。实际做 Agent 开发时，框架型和 Coding 型通常同时使用：用 Coding 工具写代码，用框架搭 Agent 流程。
+
+选工具的标准不是“哪个最热”，而是**你的任务需要什么级别的控制力**：简单任务用 Dify/Coze 拖拽搞定；需要自定义编排的用 LangGraph；需要最大灵活性的直接用 SDK + 自建。
+
+**差距在哪**：新手只列了名字。高手按用途做了分类，且说清了选型标准。面试官考的是你对 Agent 工具生态的全局认知。
+
+---
+
 ### Q：平时写的代码有多少是 AI 生成的？怎么保证质量？
 
-> 来源：腾讯 Agent 应用开发一面 / [杭州和为机电 AI 应用工程师面试](https://www.nowcoder.com/discuss/923620045412933632)【[抖音电商Agent全栈开发工程师一面](https://www.nowcoder.com/discuss/925066865183858688)追问：AI Coding 的占比大概是多少？】【[9.2百度AI测开2面](https://www.nowcoder.com/feed/main/detail/a4c9480945fa481c98949ffb66cd2e3a)追问：在你们日常的 Coding 工作中，大约有多少比例的代码是通过 AI Coding 或 Vibe Coding 生成的？】；本轮追问：你在 Skill 或项目中提交的代码大概是什么量级？都是 AI 写的吗？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[北京华宇信息 Agent 开发二面（部门经理与 HR）](https://www.nowcoder.com/feed/main/detail/e2786a129d554aefafbf2c9899165f9d)；[未注明公司 技术面试（实习转正）](https://www.nowcoder.com/discuss/946807142583930880)；[快手 Agent 开发二面](https://www.nowcoder.com/discuss/944882264687534080)
+> 来源：腾讯 Agent 应用开发一面 / [杭州和为机电 AI 应用工程师面试](https://www.nowcoder.com/discuss/923620045412933632)【[抖音电商Agent全栈开发工程师一面](https://www.nowcoder.com/discuss/925066865183858688)追问：AI Coding 的占比大概是多少？】【[9.2百度AI测开2面](https://www.nowcoder.com/feed/main/detail/a4c9480945fa481c98949ffb66cd2e3a)追问：在你们日常的 Coding 工作中，大约有多少比例的代码是通过 AI Coding 或 Vibe Coding 生成的？】；本轮追问：你在 Skill 或项目中提交的代码大概是什么量级？都是 AI 写的吗？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[北京华宇信息 Agent 开发二面（部门经理与 HR）](https://www.nowcoder.com/feed/main/detail/e2786a129d554aefafbf2c9899165f9d)；[未注明公司 技术面试（实习转正）](https://www.nowcoder.com/discuss/946807142583930880)；[快手 Agent 开发二面](https://www.nowcoder.com/discuss/944882264687534080)；[华为 AI 应用三面](https://www.nowcoder.com/feed/main/detail/6003e1c10fc14b82a8c4a759983784d2)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“大概 50%，然后自己改改。”
 
@@ -176,7 +200,7 @@ Demo 能跑通，只能说明“这个方向可能”。线上稳定，说明的
 
 ### Q：你熟悉的 Agent 框架，在架构设计上有什么优势？
 
-> 来源：腾讯 Agent 应用开发一面；本轮追问：如果不使用框架，原生实现Agent你写过吗？使用框架的优劣势？（[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)）；本轮追问：聊一个你熟悉的 AI 应用框架：解决什么问题、设计巧思、落地使用场景。（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；本轮追问：请聊一个你熟悉或自研的AI应用框架。它的核心是为了解决什么问题，在实现上有哪些技术设计上的巧思，你又在什么场景里真正用它落地过？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；本轮追问：Agent 框架有哪些？（[中兴未来领军计划AI算法一面](https://www.nowcoder.com/discuss/932316204088180736)）；[乐堡AI应用开发岗四面面经，面试官非常nice！](https://www.nowcoder.com/discuss/939480702876123136)；[传化智联一面](https://www.nowcoder.com/feed/main/detail/52fbdc53e752443e8d261246c7bcc491)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[10.15 阶跃星辰 开发者关系技术向实习一面](https://www.nowcoder.com/feed/main/detail/277091082aa9484a96a15d49af4b047a)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)
+> 来源：腾讯 Agent 应用开发一面；本轮追问：如果不使用框架，原生实现Agent你写过吗？使用框架的优劣势？（[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)）；本轮追问：聊一个你熟悉的 AI 应用框架：解决什么问题、设计巧思、落地使用场景。（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；本轮追问：请聊一个你熟悉或自研的AI应用框架。它的核心是为了解决什么问题，在实现上有哪些技术设计上的巧思，你又在什么场景里真正用它落地过？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；本轮追问：Agent 框架有哪些？（[中兴未来领军计划AI算法一面](https://www.nowcoder.com/discuss/932316204088180736)）；[乐堡AI应用开发岗四面面经，面试官非常nice！](https://www.nowcoder.com/discuss/939480702876123136)；[传化智联一面](https://www.nowcoder.com/feed/main/detail/52fbdc53e752443e8d261246c7bcc491)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[10.15 阶跃星辰 开发者关系技术向实习一面](https://www.nowcoder.com/feed/main/detail/277091082aa9484a96a15d49af4b047a)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[蚂蚁集团 Agent 应用一面](https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33)；[通联数据技术面](https://www.nowcoder.com/feed/main/detail/3c3aa9c2e44f4861a496c04b70cc4c21)
 
 **新手答**：“它用了 LLM，很智能。”
 
@@ -204,33 +228,9 @@ Demo 能跑通，只能说明“这个方向可能”。线上稳定，说明的
 
 ---
 
-### Q：平时用过哪些 AI Agent 工具？
-
-> 来源：腾讯 Agent 应用开发一面 / [杭州和为机电 AI 应用工程师面试](https://www.nowcoder.com/discuss/923620045412933632)；本轮追问：平时用什么AI编码工具？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；本轮追问：平时是否使用 AI Coding 或 AI 数据分析？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；本轮追问：你对 AI 工程了解多少？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5b7e7cb510914d3baa40af22ce602b4c)）；本轮追问：平时工作中一般会用到哪些 Agent 工具和模型？（[本轮追问](https://www.nowcoder.com/feed/main/detail/6a241d73effc4540a857a752d987a6f8)）；本轮追问：你平时开发用什么模型？（[本轮追问](https://www.nowcoder.com/feed/main/detail/fbd28b541e1b4f498a58e84efb7314cf)）
-
-**新手答**：“用过 ChatGPT。”
-
-**高手答**：
-
-AI Agent 工具按用途分三类：
-
-| 类别 | 代表工具 | 特点 |
-|------|---------|------|
-| 通用对话型 | ChatGPT、Claude、Kimi | 单轮/多轮问答，不主动执行操作 |
-| 开发框架型 | LangChain、LangGraph、Dify、Coze | 提供编排、工具调用、记忆等基础设施，开发者搭建 Agent |
-| AI Coding 型 | Cursor、Claude Code、GitHub Copilot | 直接辅助写代码，有项目上下文感知 |
-
-关键认知：这三类工具解决的问题不同——通用型解决“问答”，框架型解决“编排”，Coding 型解决“开发效率”。实际做 Agent 开发时，框架型和 Coding 型通常同时使用：用 Coding 工具写代码，用框架搭 Agent 流程。
-
-选工具的标准不是“哪个最热”，而是**你的任务需要什么级别的控制力**：简单任务用 Dify/Coze 拖拽搞定；需要自定义编排的用 LangGraph；需要最大灵活性的直接用 SDK + 自建。
-
-**差距在哪**：新手只列了名字。高手按用途做了分类，且说清了选型标准。面试官考的是你对 Agent 工具生态的全局认知。
-
----
-
 ### Q：用过哪些 Code Agent？优缺点？
 
-> 来源：腾讯 AI 应用开发 【淘天Agent开发追问：AI辅助编程工作流拆解 + 提示词策略与人工审核介入点】【字节火山引擎 Managed Agent 一面追问：如何用 Coding Agent 完成项目开发】 / [杭州和为机电 AI 应用工程师面试](https://www.nowcoder.com/discuss/923620045412933632) / [OPPO IT 开发一面](https://www.nowcoder.com/discuss/923561467092160512)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)
+> 来源：腾讯 AI 应用开发 【淘天Agent开发追问：AI辅助编程工作流拆解 + 提示词策略与人工审核介入点】【字节火山引擎 Managed Agent 一面追问：如何用 Coding Agent 完成项目开发】 / [杭州和为机电 AI 应用工程师面试](https://www.nowcoder.com/discuss/923620045412933632) / [OPPO IT 开发一面](https://www.nowcoder.com/discuss/923561467092160512)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
 
 **新手答**：“用过 Copilot，挺好用的。”
 
@@ -331,7 +331,7 @@ AI Agent 工具按用途分三类：
 
 ### Q：如何保证 AI 代码生成的质量与掌控性？
 
-> 来源：蚂蚁集团 Agent 开发一面 / [字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95) / [去哪儿 AI 全栈 AI 面](https://www.nowcoder.com/feed/main/detail/9cf516b3c2404100baeac52564e40709)【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：AI Coding 习惯及代码质量保证？】【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：如何确保 AI 生成代码逻辑可靠？；AI 编码工具（Cursor/Codex）如何协作及保证代码质量？】【[要务科技-面筋](https://www.nowcoder.com/discuss/926539013991796736)追问：如何让AI写业务代码？】【[作业帮一面 9.5](https://www.nowcoder.com/feed/main/detail/21ca46108ebf479fb8056c6e9f61d42f)追问：之后怎么保证代码质量？怎么验证？还有别的机制吗？】；本轮追问：如何与AI协作的（[本轮追问](https://www.nowcoder.com/feed/main/detail/022ab580ee68432daf536a939e86aefa)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/26eac83de56c4e6daf6fa79a5addb01a)；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f38a9773d134e6fa18e00870dd42c59)；本轮追问：从 0 设计一个通用的、规范驱动的 CLI/SDK 代码生成平台（支持 OpenAI、Arazzo 等多样输入规范，支持 Java、Python 多语言，保证用户手写代码不被覆盖，支持团队多人协作），讲讲你的系统分层设计。（[本轮追问](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)）；本轮追问：这里面有好几个环节，产物的生成怎么保证？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ca3fd84341004d72a1dc2c9b853fe25a)）；本轮追问：对于编程任务，如何评估 Agent 生成代码的质量？（[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)）；[科大讯飞 Agent开发 一面](https://www.nowcoder.com/feed/main/detail/ec89f399f5e24573a019238282a9b912)；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；[9.15快手二面AI应用](https://www.nowcoder.com/feed/main/detail/5356d768dc7a4c62a989ee425bef7b12)；本轮追问：模型生成的代码会全部人工 Review 吗，如何控制改动范围？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[【社招】腾讯三面面经](https://www.nowcoder.com/feed/main/detail/431b4ca35c7f43909219d31aebba5b56)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[美团ai全栈二面](https://www.nowcoder.com/feed/main/detail/064725eb6da14cda9efabb2a51a68681)；[恒生一面](https://www.nowcoder.com/feed/main/detail/25b6d9879377450988fe3589b8cfdd6f)；[9.30 binance AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/e2194645f6a44f68ab131372025297c1)；[网易互娱 AI应用开发 日常实习](https://www.nowcoder.com/feed/main/detail/683ffea1ead24f8d8539f6bab3b7b361)；[字节跳动ai-agent一面-10.9](https://www.nowcoder.com/feed/main/detail/508d61746d7542de84312ca845a1f087)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)
+> 来源：蚂蚁集团 Agent 开发一面 / [字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95) / [去哪儿 AI 全栈 AI 面](https://www.nowcoder.com/feed/main/detail/9cf516b3c2404100baeac52564e40709)【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：AI Coding 习惯及代码质量保证？】【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：如何确保 AI 生成代码逻辑可靠？；AI 编码工具（Cursor/Codex）如何协作及保证代码质量？】【[要务科技-面筋](https://www.nowcoder.com/discuss/926539013991796736)追问：如何让AI写业务代码？】【[作业帮一面 9.5](https://www.nowcoder.com/feed/main/detail/21ca46108ebf479fb8056c6e9f61d42f)追问：之后怎么保证代码质量？怎么验证？还有别的机制吗？】；本轮追问：如何与AI协作的（[本轮追问](https://www.nowcoder.com/feed/main/detail/022ab580ee68432daf536a939e86aefa)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/26eac83de56c4e6daf6fa79a5addb01a)；[本轮来源](https://www.nowcoder.com/feed/main/detail/2f38a9773d134e6fa18e00870dd42c59)；本轮追问：从 0 设计一个通用的、规范驱动的 CLI/SDK 代码生成平台（支持 OpenAI、Arazzo 等多样输入规范，支持 Java、Python 多语言，保证用户手写代码不被覆盖，支持团队多人协作），讲讲你的系统分层设计。（[本轮追问](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)）；本轮追问：这里面有好几个环节，产物的生成怎么保证？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ca3fd84341004d72a1dc2c9b853fe25a)）；本轮追问：对于编程任务，如何评估 Agent 生成代码的质量？（[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)）；[科大讯飞 Agent开发 一面](https://www.nowcoder.com/feed/main/detail/ec89f399f5e24573a019238282a9b912)；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；[9.15快手二面AI应用](https://www.nowcoder.com/feed/main/detail/5356d768dc7a4c62a989ee425bef7b12)；本轮追问：模型生成的代码会全部人工 Review 吗，如何控制改动范围？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[【社招】腾讯三面面经](https://www.nowcoder.com/feed/main/detail/431b4ca35c7f43909219d31aebba5b56)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[美团ai全栈二面](https://www.nowcoder.com/feed/main/detail/064725eb6da14cda9efabb2a51a68681)；[恒生一面](https://www.nowcoder.com/feed/main/detail/25b6d9879377450988fe3589b8cfdd6f)；[9.30 binance AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/e2194645f6a44f68ab131372025297c1)；[网易互娱 AI应用开发 日常实习](https://www.nowcoder.com/feed/main/detail/683ffea1ead24f8d8539f6bab3b7b361)；[字节跳动ai-agent一面-10.9](https://www.nowcoder.com/feed/main/detail/508d61746d7542de84312ca845a1f087)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[虾皮 SSC 日常实习二面](https://www.nowcoder.com/feed/main/detail/1bcca5bfb24a484c969b9a2ef6b92fd7)；[蔚森智能 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/9885ed76dc5f46b0aee12f98cb2ea8aa)；[SAP STAR 群面与技术面](https://www.nowcoder.com/feed/main/detail/4b7a23e1f124413ea45760aee0a081c2)；[未注明公司 AI 开发实习面试](https://www.nowcoder.com/feed/main/detail/75553ff2dea9406ab30a5bfc863da213)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)；[大疆一面](https://www.nowcoder.com/feed/main/detail/eb454eb1217b4506949ed563aab8be8e)；[腾讯 WXG Agent 开发一面](https://www.nowcoder.com/feed/main/detail/41d30b472f9047d19092caafc3016e3c)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[华为 AI 应用三面](https://www.nowcoder.com/feed/main/detail/6003e1c10fc14b82a8c4a759983784d2)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)；[启云方 AI 应用工程师二面](https://www.nowcoder.com/feed/main/detail/a46abe372e4445bc8c16c3b6def34e56)
 
 **新手答**：“生成后人工 review 一下。”
 
@@ -392,6 +392,8 @@ flowchart LR
 
 **追问补充**：持续修改还要维护模块边界和依赖基线：每次任务限定目录与接口，合入前检查测试、复杂度和安全扫描结果。发现重复逻辑、依赖蔓延或回归增多时，先设计重构并补回归测试，再分小步合并；保留版本、diff 和回滚路径，避免生成速度掩盖维护成本。
 
+**追问补充**：面试可拿一个真实改动说明分工：人先写验收样例和不可变约束，AI 提出小补丁，人复核接口变化与异常路径，再用独立测试验收。重点是能解释每处行为变化，并非机械重写每一行。
+
 **差距在哪**：新手只有事后 review 一道防线。高手在生成前（约束输入）、生成中（约束输出）、生成后（自动验证）三个阶段构建了九道防线。面试官考的是你对 AI 代码生成的质量体系有没有工程化的设计。
 
 ---
@@ -399,7 +401,7 @@ flowchart LR
 
 ### Q：如何解决大模型 API 服务的响应延迟问题？
 
-> 来源：字节 Agent 实习一面 【小红书数据库智能化二面追问：产品层面的等待体验优化】【小舒一面追问：异步调用与线程阻塞】 / [互联网金融 Agent 开发三面](https://www.nowcoder.com/feed/main/detail/88c55ee65af04ac98c218b9d17c47a71)【[9/4泰隆一面](https://www.nowcoder.com/feed/main/detail/738ff92bcd9049c5afc32d8f63226b79)追问：如何提高大模型响应速度？】；本轮追问：座舱场景对延迟要求极高，怎么优化Agent的响应速度？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；本轮追问：多 Agent 编排的“响应慢”问题如何解决（[赛诺贝斯 面经 一面过 笔试过 hc无](https://www.nowcoder.com/discuss/930126120177926144)）；本轮追问：为了降低TTFT替换了豆包1.8 flash模型，还做了KV缓存优化，在平衡响应速度、回答准确性、调用成本这三者的时候，你们最终做了哪些关键取舍？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[10.8 pdd秋招 agent 一面](https://www.nowcoder.com/feed/main/detail/b7c5a262265f41e6ab95c008f7dd31de)
+> 来源：字节 Agent 实习一面 【小红书数据库智能化二面追问：产品层面的等待体验优化】【小舒一面追问：异步调用与线程阻塞】 / [互联网金融 Agent 开发三面](https://www.nowcoder.com/feed/main/detail/88c55ee65af04ac98c218b9d17c47a71)【[9/4泰隆一面](https://www.nowcoder.com/feed/main/detail/738ff92bcd9049c5afc32d8f63226b79)追问：如何提高大模型响应速度？】；本轮追问：座舱场景对延迟要求极高，怎么优化Agent的响应速度？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；本轮追问：多 Agent 编排的“响应慢”问题如何解决（[赛诺贝斯 面经 一面过 笔试过 hc无](https://www.nowcoder.com/discuss/930126120177926144)）；本轮追问：为了降低TTFT替换了豆包1.8 flash模型，还做了KV缓存优化，在平衡响应速度、回答准确性、调用成本这三者的时候，你们最终做了哪些关键取舍？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[10.8 pdd秋招 agent 一面](https://www.nowcoder.com/feed/main/detail/b7c5a262265f41e6ab95c008f7dd31de)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
 
 **新手答**：“用更快的模型。”
 
@@ -449,6 +451,8 @@ API 服务延迟分两部分：**首 token 延迟（TTFT）** 和**生成吞吐�
 
 
 取舍应以离线质量集和线上 P95 TTFT、回答准确率、单请求成本共同决策：简单问答路由 Flash，复杂推理保留更强模型；KV 缓存只复用稳定前缀，用户上下文或权限变化时失效，并保留超时和质量降级兜底。
+
+**追问补充**：首个可见文本的等待时间和后续输出速率要分开量。记录提交、进入推理、首个可见片段与最后片段的时间；排队慢与解码慢需要不同的优化方案。
 
 **差距在哪**：新手只想到换模型。高手从流式输出、模型分级、服务架构、缓存、产品交互和任务执行六个层面做了系统优化，且区分了 TTFT、TPS、并发吞吐与用户感知等待。面试官考的是你对大模型服务工程化的理解——延迟优化不只是“模型更快”，而是一个全栈工程问题。
 
@@ -1010,88 +1014,9 @@ flowchart TB
 
 ## 性能与延迟优化
 
-### Q：AI 应用中 SSE 流式数据怎么处理？数据格式是什么？
-
-> 来源：百度实习 AI 应用开发一面【[字节agent一面](https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1)追问：SSE 在项目里用来做什么？推送的数据格式是什么样？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：有流式输出吗？具体的流式响应是怎么处理的？】；本轮追问：这种流式协议是不是比较适合音频、视频这种流式数据？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)）；本轮追问：SSE底层实现原理是什么？（[字节数据中台Agent全栈面经](https://www.nowcoder.com/feed/main/detail/fe77496948f74b4091ab4bb6e8156c8b)）；[字节跳动 前端三面](https://www.nowcoder.com/feed/main/detail/77f67869d54e4487af5b4b40ae26435f)
-
-**新手答**：“就是后端一直发数据，前端一直收。”
-
-**高手答**：
-
-SSE（Server-Sent Events）是 AI 应用做流式输出的主流方案——模型逐 token 生成，后端逐 token 推送，用户不需要等全部生成完就能看到内容。
-
-**SSE 数据格式**：
-
-SSE 是纯文本协议，每条消息由字段组成，消息之间用空行分隔：
-
-```text
-event: message
-data: {“content”: “你”, “role”: “assistant”}
-
-event: message
-data: {“content”: “好”, “role”: “assistant”}
-
-event: done
-data: [DONE]
-```
-
-| 字段 | 作用 | 示例 |
-|------|------|------|
-| `data:` | 消息体（必须），多行 data 会自动拼接 | `data: {“token”: “hello”}` |
-| `event:` | 事件类型（可选），客户端按类型监听 | `event: tool_call` |
-| `id:` | 消息 ID（可选），断线重连时用 | `id: 42` |
-| `retry:` | 重连间隔毫秒（可选） | `retry: 3000` |
-
-Content-Type 必须是 `text/event-stream`，连接是**单向的**（服务端 → 客户端）。
-
-**前端处理**：
-
-```text
-核心 API：EventSource（原生）或 fetch + ReadableStream（更灵活）
-
-EventSource 方式：
-  - 自动重连、自动解析 SSE 格式
-  - 缺点：只支持 GET，不能带自定义 header
-
-fetch 方式（主流）：
-  - fetch(url, {method: 'POST', body: ...})
-  - 拿到 response.body（ReadableStream）
-  - 用 TextDecoder 逐 chunk 解码
-  - 手动按 \n\n 分割 SSE 消息
-  - 优点：支持 POST、自定义 header、更灵活的错误处理
-```
-
-**工程上要处理的边界情况**：
-
-1. **断线重连**：网络波动导致连接断开，需要用 `Last-Event-ID` 从断点续传，而非从头开始
-2. **消息拼接**：一个 SSE chunk 可能包含不完整的消息（TCP 拆包），需要在客户端做缓冲区拼接
-3. **背压处理**：模型生成速度可能超过前端渲染速度，需要控制 DOM 更新频率（requestAnimationFrame 或节流）
-4. **超时处理**：长时间无数据推送时，客户端需要区分“模型还在思考”和“连接已断”
-5. **优雅关闭**：用户中途取消生成时，前端 abort 请求，后端需要同步停止推理以节省算力
-
-**SSE vs WebSocket**：
-
-| 维度 | SSE | WebSocket |
-|------|-----|-----------|
-| 方向 | 单向（服务端→客户端） | 双向 |
-| 协议 | HTTP | 独立协议（ws://） |
-| 重连 | 内置自动重连 | 需手动实现 |
-| 适用场景 | LLM 流式输出、通知推送 | 实时聊天、协同编辑 |
-| 基础设施兼容性 | 好（走 HTTP，CDN/代理友好） | 需要额外配置代理 |
-
-AI 应用中，模型输出是单向流，SSE 足够且更简单。只有需要客户端实时发送大量数据（如语音流）时才需要 WebSocket。
-
-
-其底层是长连接 HTTP 响应：服务端返回 text/event-stream 后不结束响应，持续写入事件字节流；HTTP/1.1 常借助分块传输，HTTP/2 则复用流，浏览器按空行解析事件并触发回调。代理若缓冲响应会破坏实时性，通常需关闭缓冲并发送心跳保活。
-
-**差距在哪**：新手对 SSE 的理解停留在“后端发前端收”。高手说清了 SSE 的数据格式规范、两种前端处理方式的取舍、五个工程边界情况、以及和 WebSocket 的选型对比。面试官考的是你对流式通信的工程化理解——AI 应用开发绕不开 SSE。
-
----
-
-
 ### Q：开发 Agent 的时候，你用的是什么开发流程？为什么选这个流程？
 
-> 来源：字节 Agent 开发实习一面 / [阿里云 SOC Agent Infra 一面](https://www.nowcoder.com/feed/main/detail/1bde9ba913d74ca6847962f679865f7e)；[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)
+> 来源：字节 Agent 开发实习一面 / [阿里云 SOC Agent Infra 一面](https://www.nowcoder.com/feed/main/detail/1bde9ba913d74ca6847962f679865f7e)；[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)；[华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e)
 
 **新手答**：“想到什么做什么，边做边调。”
 
@@ -1172,9 +1097,88 @@ Skill 应贯穿这条流程，而不是上线前临时写一份说明：开发�
 
 ---
 
+### Q：AI 应用中 SSE 流式数据怎么处理？数据格式是什么？
+
+> 来源：百度实习 AI 应用开发一面【[字节agent一面](https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1)追问：SSE 在项目里用来做什么？推送的数据格式是什么样？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：有流式输出吗？具体的流式响应是怎么处理的？】；本轮追问：这种流式协议是不是比较适合音频、视频这种流式数据？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)）；本轮追问：SSE底层实现原理是什么？（[字节数据中台Agent全栈面经](https://www.nowcoder.com/feed/main/detail/fe77496948f74b4091ab4bb6e8156c8b)）；[字节跳动 前端三面](https://www.nowcoder.com/feed/main/detail/77f67869d54e4487af5b4b40ae26435f)
+
+**新手答**：“就是后端一直发数据，前端一直收。”
+
+**高手答**：
+
+SSE（Server-Sent Events）是 AI 应用做流式输出的主流方案——模型逐 token 生成，后端逐 token 推送，用户不需要等全部生成完就能看到内容。
+
+**SSE 数据格式**：
+
+SSE 是纯文本协议，每条消息由字段组成，消息之间用空行分隔：
+
+```text
+event: message
+data: {“content”: “你”, “role”: “assistant”}
+
+event: message
+data: {“content”: “好”, “role”: “assistant”}
+
+event: done
+data: [DONE]
+```
+
+| 字段 | 作用 | 示例 |
+|------|------|------|
+| `data:` | 消息体（必须），多行 data 会自动拼接 | `data: {“token”: “hello”}` |
+| `event:` | 事件类型（可选），客户端按类型监听 | `event: tool_call` |
+| `id:` | 消息 ID（可选），断线重连时用 | `id: 42` |
+| `retry:` | 重连间隔毫秒（可选） | `retry: 3000` |
+
+Content-Type 必须是 `text/event-stream`，连接是**单向的**（服务端 → 客户端）。
+
+**前端处理**：
+
+```text
+核心 API：EventSource（原生）或 fetch + ReadableStream（更灵活）
+
+EventSource 方式：
+  - 自动重连、自动解析 SSE 格式
+  - 缺点：只支持 GET，不能带自定义 header
+
+fetch 方式（主流）：
+  - fetch(url, {method: 'POST', body: ...})
+  - 拿到 response.body（ReadableStream）
+  - 用 TextDecoder 逐 chunk 解码
+  - 手动按 \n\n 分割 SSE 消息
+  - 优点：支持 POST、自定义 header、更灵活的错误处理
+```
+
+**工程上要处理的边界情况**：
+
+1. **断线重连**：网络波动导致连接断开，需要用 `Last-Event-ID` 从断点续传，而非从头开始
+2. **消息拼接**：一个 SSE chunk 可能包含不完整的消息（TCP 拆包），需要在客户端做缓冲区拼接
+3. **背压处理**：模型生成速度可能超过前端渲染速度，需要控制 DOM 更新频率（requestAnimationFrame 或节流）
+4. **超时处理**：长时间无数据推送时，客户端需要区分“模型还在思考”和“连接已断”
+5. **优雅关闭**：用户中途取消生成时，前端 abort 请求，后端需要同步停止推理以节省算力
+
+**SSE vs WebSocket**：
+
+| 维度 | SSE | WebSocket |
+|------|-----|-----------|
+| 方向 | 单向（服务端→客户端） | 双向 |
+| 协议 | HTTP | 独立协议（ws://） |
+| 重连 | 内置自动重连 | 需手动实现 |
+| 适用场景 | LLM 流式输出、通知推送 | 实时聊天、协同编辑 |
+| 基础设施兼容性 | 好（走 HTTP，CDN/代理友好） | 需要额外配置代理 |
+
+AI 应用中，模型输出是单向流，SSE 足够且更简单。只有需要客户端实时发送大量数据（如语音流）时才需要 WebSocket。
+
+
+其底层是长连接 HTTP 响应：服务端返回 text/event-stream 后不结束响应，持续写入事件字节流；HTTP/1.1 常借助分块传输，HTTP/2 则复用流，浏览器按空行解析事件并触发回调。代理若缓冲响应会破坏实时性，通常需关闭缓冲并发送心跳保活。
+
+**差距在哪**：新手对 SSE 的理解停留在“后端发前端收”。高手说清了 SSE 的数据格式规范、两种前端处理方式的取舍、五个工程边界情况、以及和 WebSocket 的选型对比。面试官考的是你对流式通信的工程化理解——AI 应用开发绕不开 SSE。
+
+---
+
+
 ### Q：针对包含 3 个以上工具调用且高频请求的任务，通过什么方式可以压低系统整体的端到端延迟？
 
-> 来源：淘天 AI Agent 一面【[字节跳动9.3 Agent开发一面面经](https://www.nowcoder.com/discuss/925342611194286080)追问：如何解决上述长程任务运行延迟问题？】；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)
+> 来源：淘天 AI Agent 一面【[字节跳动9.3 Agent开发一面面经](https://www.nowcoder.com/discuss/925342611194286080)追问：如何解决上述长程任务运行延迟问题？】；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[蚂蚁集团 Agent 应用一面](https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33)
 
 **新手答**：“用更快的模型。”
 
@@ -1438,7 +1442,7 @@ Checkpoint 数据结构：
 
 ### Q：用 AI Coding 工具写代码达不到预期怎么办？
 
-> 来源：CVTE/AI应用工程师一面；本轮追问：如何让AI写业务代码？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)；本轮追问：AI Coding 有哪些局限性？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[北京华宇信息 Agent 开发二面（部门经理与 HR）](https://www.nowcoder.com/feed/main/detail/e2786a129d554aefafbf2c9899165f9d)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[小红书 PE AI 与全栈一面](https://www.nowcoder.com/feed/main/detail/eb319df6903245df94f787a97205c73c)
+> 来源：CVTE/AI应用工程师一面；本轮追问：如何让AI写业务代码？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)；本轮追问：AI Coding 有哪些局限性？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[北京华宇信息 Agent 开发二面（部门经理与 HR）](https://www.nowcoder.com/feed/main/detail/e2786a129d554aefafbf2c9899165f9d)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[小红书 PE AI 与全栈一面](https://www.nowcoder.com/feed/main/detail/eb319df6903245df94f787a97205c73c)；[虾皮 SSC 日常实习二面](https://www.nowcoder.com/feed/main/detail/1bcca5bfb24a484c969b9a2ef6b92fd7)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“多试几次，换个写法描述需求，或者自己手写。”
 
@@ -1528,6 +1532,68 @@ flowchart TD
 **追问补充**：线上成功率下降且离线不变时，先按版本、流量和配置确认是否真实回归：核对模型、提示词、工具及路由灰度、错误率和超时；再用线上原始请求回放，逐步对比规划、检索、工具调用和最终判定，定位首个分叉；最后检查数据分布、标签回收窗口与业务口径，并以分桶成功率和 trace 抽样复核。
 
 **差距在哪**：新手只能模糊地说“数据有问题”。高手从数据、标签、Serving 三个维度列出 8+ 具体原因，按影响幅度排序，并给出每个原因对应的排查方法。面试官考的不只是你知不知道这些原因，更是你能不能**按优先级系统排查**——工业界的 debug 不是靠灵感，是靠方法论。
+
+---
+
+### Q：使用 LangGraph 开发 Agent，遇到最大的困难是什么？
+
+> 来源：bilibili AI研发实习一面；本轮追问：你是否实际使用过 LangChain 或 LangGraph？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：简述主流Agent的核心组成架构。LangGraph在落地应用中的短板是什么？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)；[通联数据技术面](https://www.nowcoder.com/feed/main/detail/3c3aa9c2e44f4861a496c04b70cc4c21)
+
+**新手答**：“文档看不太懂。”
+
+**高手答**：
+
+LangGraph 的核心价值是把 Agent 的执行逻辑建模为**有状态的图（Graph）**，但这也带来了几个实际开发中非常痛的问题：
+
+**困难一：状态设计是最大的架构决策**
+
+LangGraph 中所有节点共享一个 State 对象，State 的字段设计直接决定了整个 Agent 的行为。设计不好的 State 会导致：
+- 字段太少 → 节点之间信息传递不够，每个节点都要重新推理
+- 字段太多 → 状态膨胀，调试困难，且不相关的字段可能干扰模型判断
+- 类型不对 → 并发节点写同一个字段时覆盖（忘了用 Reducer）
+
+```python
+# 常见的 State 设计错误
+class BadState(TypedDict):
+    messages: list  # ❌ 并发节点同时 append 会互相覆盖
+
+class GoodState(TypedDict):
+    messages: Annotated[list, operator.add]  # ✅ Reducer 自动合并
+```
+
+**困难二：调试极其困难**
+
+传统代码用断点就能调试。LangGraph 的执行是“图遍历 + 模型推理”的混合，出了问题很难定位：
+- 不知道是模型推理错了，还是图的边条件判断错了，还是 State 传递有问题
+- 节点之间的数据流是隐式的（通过 State），不像函数调用那样有明确的参数传递
+- 解法：用 LangSmith 做执行链追踪，每个节点的输入输出都可视化；对关键节点加日志断点
+
+**困难三：并发和状态合并**
+
+LangGraph 支持 Fan-out 并行，但并发节点写回同一个 State 字段时必须用 Reducer 函数处理合并。这个机制初学时很容易忽略——结果是多个并发节点的输出互相覆盖，只剩最后一个。
+
+**困难四：图的复杂度失控**
+
+项目初期图很简单（3-5 个节点），但随着功能增加，边和条件判断快速膨胀。超过 10 个节点的图已经很难在脑子里追踪执行路径了。
+- 解法：用 subgraph 做模块化——把相关节点封装成子图，主图只编排子图之间的关系
+- 给每个条件边起有意义的名字，画出来能读懂
+
+**困难五：Checkpoint 和恢复**
+
+LangGraph 的 checkpointer 机制允许在任意节点暂停和恢复，但实际使用中 checkpoint 的序列化和反序列化经常出问题——特别是 State 中包含不可序列化的对象（如数据库连接、模型实例）时。
+
+| 困难 | 根因 | 解法 |
+|------|------|------|
+| 状态设计难 | State 是全局共享的，字段设计影响所有节点 | 先画数据流图，再定义 State；并发字段必须加 Reducer |
+| 调试难 | 执行链路是图遍历+模型推理的混合 | 用 LangSmith 可视化执行链；关键节点加日志 |
+| 并发合并 | Reducer 机制不直观 | 任何可能被并发写入的字段都显式定义 Reducer |
+| 复杂度失控 | 节点和边增长后图不可读 | 用 subgraph 模块化；控制单图节点数 < 10 |
+| Checkpoint 序列化 | State 包含不可序列化对象 | State 中只放可序列化数据，非序列化对象放工厂函数 |
+
+
+主流 Agent 通常由模型、状态与记忆、规划/决策、工具调用、执行与观察、反馈循环及安全护栏组成。LangGraph 的短板是图和状态管理带来较高开发维护成本，流程复杂后可读性、调试、持久化和跨版本迁移都较难；应通过节点级日志、状态快照和故障注入验证链路。
+
+**差距在哪**：新手只说“文档看不懂”——这是学习阶段的问题不是工程问题。高手点出了状态设计、调试、并发合并、复杂度控制、Checkpoint 五个实际工程难点，每个都有具体的根因和解法。面试官考的是你对 Agent 开发框架的实战理解深度——踩过的坑越具体，越说明你真正用过。
 
 ---
 
@@ -1633,68 +1699,6 @@ flowchart TD
 **追问补充**：Kafka 推送失败不应只等重新上线：事件需持久化并依靠生产重试、发送确认和补偿任务恢复，消费侧记录偏移并幂等处理，异常消息进入死信队列。轮询可用状态索引、按时间窗口分片、批量领取加租约，配合退避和自适应间隔，减少空扫与重复抢占。
 
 **差距在哪**：新手认为异步就等于更快。高手区分了 Kafka 适用和不适用的场景，且给出了扫表和消息驱动在不同规模下的选型依据。面试官考的是你对异步架构 trade-off 的理解——不是「用不用」，而是「什么时候用」。
-
----
-
-### Q：使用 LangGraph 开发 Agent，遇到最大的困难是什么？
-
-> 来源：bilibili AI研发实习一面；本轮追问：你是否实际使用过 LangChain 或 LangGraph？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：简述主流Agent的核心组成架构。LangGraph在落地应用中的短板是什么？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)
-
-**新手答**：“文档看不太懂。”
-
-**高手答**：
-
-LangGraph 的核心价值是把 Agent 的执行逻辑建模为**有状态的图（Graph）**，但这也带来了几个实际开发中非常痛的问题：
-
-**困难一：状态设计是最大的架构决策**
-
-LangGraph 中所有节点共享一个 State 对象，State 的字段设计直接决定了整个 Agent 的行为。设计不好的 State 会导致：
-- 字段太少 → 节点之间信息传递不够，每个节点都要重新推理
-- 字段太多 → 状态膨胀，调试困难，且不相关的字段可能干扰模型判断
-- 类型不对 → 并发节点写同一个字段时覆盖（忘了用 Reducer）
-
-```python
-# 常见的 State 设计错误
-class BadState(TypedDict):
-    messages: list  # ❌ 并发节点同时 append 会互相覆盖
-
-class GoodState(TypedDict):
-    messages: Annotated[list, operator.add]  # ✅ Reducer 自动合并
-```
-
-**困难二：调试极其困难**
-
-传统代码用断点就能调试。LangGraph 的执行是“图遍历 + 模型推理”的混合，出了问题很难定位：
-- 不知道是模型推理错了，还是图的边条件判断错了，还是 State 传递有问题
-- 节点之间的数据流是隐式的（通过 State），不像函数调用那样有明确的参数传递
-- 解法：用 LangSmith 做执行链追踪，每个节点的输入输出都可视化；对关键节点加日志断点
-
-**困难三：并发和状态合并**
-
-LangGraph 支持 Fan-out 并行，但并发节点写回同一个 State 字段时必须用 Reducer 函数处理合并。这个机制初学时很容易忽略——结果是多个并发节点的输出互相覆盖，只剩最后一个。
-
-**困难四：图的复杂度失控**
-
-项目初期图很简单（3-5 个节点），但随着功能增加，边和条件判断快速膨胀。超过 10 个节点的图已经很难在脑子里追踪执行路径了。
-- 解法：用 subgraph 做模块化——把相关节点封装成子图，主图只编排子图之间的关系
-- 给每个条件边起有意义的名字，画出来能读懂
-
-**困难五：Checkpoint 和恢复**
-
-LangGraph 的 checkpointer 机制允许在任意节点暂停和恢复，但实际使用中 checkpoint 的序列化和反序列化经常出问题——特别是 State 中包含不可序列化的对象（如数据库连接、模型实例）时。
-
-| 困难 | 根因 | 解法 |
-|------|------|------|
-| 状态设计难 | State 是全局共享的，字段设计影响所有节点 | 先画数据流图，再定义 State；并发字段必须加 Reducer |
-| 调试难 | 执行链路是图遍历+模型推理的混合 | 用 LangSmith 可视化执行链；关键节点加日志 |
-| 并发合并 | Reducer 机制不直观 | 任何可能被并发写入的字段都显式定义 Reducer |
-| 复杂度失控 | 节点和边增长后图不可读 | 用 subgraph 模块化；控制单图节点数 < 10 |
-| Checkpoint 序列化 | State 包含不可序列化对象 | State 中只放可序列化数据，非序列化对象放工厂函数 |
-
-
-主流 Agent 通常由模型、状态与记忆、规划/决策、工具调用、执行与观察、反馈循环及安全护栏组成。LangGraph 的短板是图和状态管理带来较高开发维护成本，流程复杂后可读性、调试、持久化和跨版本迁移都较难；应通过节点级日志、状态快照和故障注入验证链路。
-
-**差距在哪**：新手只说“文档看不懂”——这是学习阶段的问题不是工程问题。高手点出了状态设计、调试、并发合并、复杂度控制、Checkpoint 五个实际工程难点，每个都有具体的根因和解法。面试官考的是你对 Agent 开发框架的实战理解深度——踩过的坑越具体，越说明你真正用过。
 
 ---
 
@@ -1948,7 +1952,7 @@ ProcessPoolExecutor     → CPU 密集（本地模型推理）
 
 ## Q：Agent 系统可观测性设计——怎样的结构才能更好地追踪整个 Trace？
 
-> 来源：美团Agent开发（智能客服方向）二面 【懂车帝 Agent 开发一面追问：Trace、日志、指标和配置版本联合归因】【阿里 Agent Infra 一面题库追问：Agent Trace 字段与成功率突降排查】 / [阿里千问 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/463438ee0d9e403b98e8578a05ba4e3f) / [百度 Agent 二面](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)【[阿里巴巴（阿里云）- Agent Infra](https://www.nowcoder.com/discuss/926273487512113152)追问：如何设计 Agent 全链路追踪（Trace）和可观测性（Metrics）？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：用户的一次请求在最终的 Trace 展示上是什么形式？Trace 具体怎么用，会做分析吗？】【[格物致信（一面过，二面线下拒）](https://www.nowcoder.com/feed/main/detail/f68f0d54184944c391e0d7b6d1bb82c8)追问：Agent很容易变成黑盒，任务失败你如何做可观测性？】；本轮追问：怎么控制agent的，是否有观测的方式？（[本轮追问](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)）；[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)；[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)；本轮追问：全链路观测的数据用什么存储？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[同花顺一面 10.9](https://www.nowcoder.com/feed/main/detail/9bcb709926ff4fbdb522179049d5b6da)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)
+> 来源：美团Agent开发（智能客服方向）二面 【懂车帝 Agent 开发一面追问：Trace、日志、指标和配置版本联合归因】【阿里 Agent Infra 一面题库追问：Agent Trace 字段与成功率突降排查】 / [阿里千问 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/463438ee0d9e403b98e8578a05ba4e3f) / [百度 Agent 二面](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)【[阿里巴巴（阿里云）- Agent Infra](https://www.nowcoder.com/discuss/926273487512113152)追问：如何设计 Agent 全链路追踪（Trace）和可观测性（Metrics）？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：用户的一次请求在最终的 Trace 展示上是什么形式？Trace 具体怎么用，会做分析吗？】【[格物致信（一面过，二面线下拒）](https://www.nowcoder.com/feed/main/detail/f68f0d54184944c391e0d7b6d1bb82c8)追问：Agent很容易变成黑盒，任务失败你如何做可观测性？】；本轮追问：怎么控制agent的，是否有观测的方式？（[本轮追问](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)）；[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)；[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)；本轮追问：全链路观测的数据用什么存储？（[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[同花顺一面 10.9](https://www.nowcoder.com/feed/main/detail/9bcb709926ff4fbdb522179049d5b6da)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)；[SAP STAR 群面与技术面](https://www.nowcoder.com/feed/main/detail/4b7a23e1f124413ea45760aee0a081c2)
 
 **新手答**：“每一步打个日志就行。”
 
@@ -1981,9 +1985,33 @@ Agent 的可观测性和传统微服务 tracing 有本质区别——它是非�
 
 ---
 
+## Q：SSE 流式输出中断后如何保证之前的输出不丢失？
+
+> 来源：某教育agent开发【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计 SSE 流式输出网关，处理断线重连和消息重放？】【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：如何设计 SSE 流式网关，处理断线重连和消息重放？】；本轮追问：SSE 如何处理断连？心跳保活怎么做？（[本轮追问](https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1)）；本轮追问：SSE 是基于什么协议的？断线重连怎么做？（[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)）；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
+
+**新手答**：“断了就重新生成呗。”
+
+**高手答**：
+
+SSE 流式断连是 Agent 应用的常见问题（用户关闭浏览器、网络波动等），解决方案分层：
+1. **服务端持久化**：每个 SSE 事件带递增 event_id，服务端将已发送内容写入 Redis/DB（key = task_id）
+2. **断点续传**：客户端重连时携带 Last-Event-ID，服务端从该位置继续推送
+3. **异步任务分离**：将 LLM 生成与 SSE 推送解耦——生成结果写入消息队列，SSE 连接只负责消费和推送。即使连接断开，生成不中断
+4. **轮询兜底**：如果 SSE 重连失败，降级为轮询接口拉取 task_id 对应的已生成内容
+5. **前端状态恢复**：客户端本地缓存已收到的 chunk，重连后只接收增量
+
+
+SSE 基于 HTTP 长连接，响应类型为 text/event-stream，特点是服务端到客户端的单向推送。客户端可按 Retry-After 或退避策略自动重连，并携带 Last-Event-ID；服务端据此补发未确认事件，心跳注释用于避免连接被中间设备回收。
+
+**追问补充**：要保证文本和卡片有序可靠，应按任务维护单调序号或版本号，并将事件写入同一有序日志；卡片更新尽量采用带版本的完整快照或可重放增量。客户端按序缓存、去重和补发，缺号时重连拉取，确认后再推进消费，避免重复应用或旧版本覆盖新版本。
+
+**差距在哪**：关键是“生成过程和推送过程解耦”的架构思想，不要让连接状态影响计算状态。
+
+---
+
 ## Q：产品的用户量、每日 token 消耗和底层模型选型怎么估算？
 
-> 来源：快手AI应用开发一面；本轮追问：项目底层模型如何选择？选型的考量是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/11e40634018b47a7974bf5c96605024c)）；本轮追问：估算此时此刻上空有多少架飞机，并说明完整推导过程。（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；本轮追问：token的计费规则是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/cd9443129c2a4b05ad4e6b630bf46ad6)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)；[微店 AI 全栈二面](https://www.nowcoder.com/discuss/942826597550247936)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)
+> 来源：快手AI应用开发一面；本轮追问：项目底层模型如何选择？选型的考量是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/11e40634018b47a7974bf5c96605024c)）；本轮追问：估算此时此刻上空有多少架飞机，并说明完整推导过程。（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；本轮追问：token的计费规则是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/cd9443129c2a4b05ad4e6b630bf46ad6)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)；[微店 AI 全栈二面](https://www.nowcoder.com/discuss/942826597550247936)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 **新手答**：“看产品有多少用户，乘以每次对话的 token 数就行了。”
 
@@ -2029,37 +2057,15 @@ graph LR
 
 **追问补充**：模型选型还要区分阶段：规划、复杂拆解和高风险判断可用更强模型，执行期的分类、工具调用和格式化优先用低成本模型，并保留失败升级路径。增长规划需按DAU、触发率、任务步骤和峰值并发做情景估算，同时记录用户数据写入频率、单用户日均增量、保留周期及存储增长。 各阶段是否适合更小模型须用同一任务回放验证，不能按模型大小预设准确率或端到端成本。
 
+**追问补充**：语音识别、图像识别与整理文本可能使用不同计费单位。先按供应商账单分别统计音频时长、图片数和输入输出 Token；转写文本送入模型后才按该次请求的用量另记，避免漏算或重复计费。
+
 **差距在哪**：新手只能报一个“大概多少 token”。高手能展示完整估算链路：DAU → 触发率 → 轮数 → token → 分层模型路由 → 降级策略 → 成本。面试官考的不是精确数字，而是你的**工程化容量规划能力**——能否从业务指标推导到资源需求。
-
----
-
-## Q：SSE 流式输出中断后如何保证之前的输出不丢失？
-
-> 来源：某教育agent开发【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计 SSE 流式输出网关，处理断线重连和消息重放？】【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：如何设计 SSE 流式网关，处理断线重连和消息重放？】；本轮追问：SSE 如何处理断连？心跳保活怎么做？（[本轮追问](https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1)）；本轮追问：SSE 是基于什么协议的？断线重连怎么做？（[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)）；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)
-
-**新手答**：“断了就重新生成呗。”
-
-**高手答**：
-
-SSE 流式断连是 Agent 应用的常见问题（用户关闭浏览器、网络波动等），解决方案分层：
-1. **服务端持久化**：每个 SSE 事件带递增 event_id，服务端将已发送内容写入 Redis/DB（key = task_id）
-2. **断点续传**：客户端重连时携带 Last-Event-ID，服务端从该位置继续推送
-3. **异步任务分离**：将 LLM 生成与 SSE 推送解耦——生成结果写入消息队列，SSE 连接只负责消费和推送。即使连接断开，生成不中断
-4. **轮询兜底**：如果 SSE 重连失败，降级为轮询接口拉取 task_id 对应的已生成内容
-5. **前端状态恢复**：客户端本地缓存已收到的 chunk，重连后只接收增量
-
-
-SSE 基于 HTTP 长连接，响应类型为 text/event-stream，特点是服务端到客户端的单向推送。客户端可按 Retry-After 或退避策略自动重连，并携带 Last-Event-ID；服务端据此补发未确认事件，心跳注释用于避免连接被中间设备回收。
-
-**追问补充**：要保证文本和卡片有序可靠，应按任务维护单调序号或版本号，并将事件写入同一有序日志；卡片更新尽量采用带版本的完整快照或可重放增量。客户端按序缓存、去重和补发，缺号时重连拉取，确认后再推进消费，避免重复应用或旧版本覆盖新版本。
-
-**差距在哪**：关键是“生成过程和推送过程解耦”的架构思想，不要让连接状态影响计算状态。
 
 ---
 
 ## Q：Agent 如何做版本管理与灰度？
 
-> 来源：Agent面经八股系列 / [蚂蚁 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/39451cad5d2245b491d16778f2a9ca01)；本轮追问：你怎么做Agent的版本管理和OTA升级？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；[南方基金 AI应用大模型方向 笔面试梳理](https://www.nowcoder.com/feed/main/detail/0d707380326e4d8cbd3fa310c3f6f441)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)
+> 来源：Agent面经八股系列 / [蚂蚁 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/39451cad5d2245b491d16778f2a9ca01)；本轮追问：你怎么做Agent的版本管理和OTA升级？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；[南方基金 AI应用大模型方向 笔面试梳理](https://www.nowcoder.com/feed/main/detail/0d707380326e4d8cbd3fa310c3f6f441)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“把 Prompt 存到数据库，每次改了就更新版本号。”
 
@@ -2077,6 +2083,29 @@ OTA 不只是替换 Prompt：将 Prompt、工具 Schema、模型及运行时打�
 **追问补充**：双跑只适合只读、可重复或影子执行环节；支付不能让新旧版本都真实扣款，应由一个版本负责提交，另一版本仅生成并比对决策。额度、库存等资源也不能双重预占，影子流程使用快照或模拟扣减，最终由单一事务和幂等键完成校验与落账。
 
 **差距在哪**：面试官要看你是否理解“Agent 不是一个函数而是一个系统”——Prompt 改了、工具改了、模型换了都算版本变更，需要联动管理。
+
+---
+
+## Q：怎么设计一个大模型网关系统？
+
+> 来源：猎豹移动Agent全栈开发 / [阿里淘天一面](https://www.nowcoder.com/feed/main/detail/a32b3c75644e4994933a38e1dfb16bc1)；本轮追问：你简历中写到网关路由，网关的主要作用是什么？ / 你觉得网关最主要的功能是什么？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[字节跳动飞书一面](https://www.nowcoder.com/feed/main/detail/aa8cc4a7185b48d49ba092932aaa782a)
+
+**新手答**：“做个 API 代理，转发请求到不同模型就行。”
+
+**高手答**：
+
+大模型网关是 Agent 系统的基础设施层，核心职责：
+1. **统一接口**：屏蔽不同模型厂商 API 差异（OpenAI/Anthropic/本地模型），对上层提供一致的 chat/completion 接口
+2. **路由策略**：根据任务类型/成本/延迟要求，智能选择模型（复杂推理→大模型，简单分类→小模型）
+3. **限流与配额**：按 team/user/app 维度的 token 预算控制、QPS 限流、优先级队列
+4. **缓存层**：语义缓存（相似 prompt 复用历史结果）+ 精确缓存（相同 prompt hash）
+5. **可观测性**：记录每次调用的 token 消耗、延迟、模型版本、是否降级
+6. **降级与容灾**：主模型超时/报错时自动 fallback 到备用模型，保证服务可用性
+7. **安全审计**：敏感词过滤、PII 脱敏、Prompt 注入检测
+
+错误契约也要统一。请求尚未进入流时，用 HTTP 状态表达认证、限流、参数、上游不可用等失败；流已经返回 `200` 后，后续错误只能作为带 `code`、`retriable`、`provider` 和 `request_id` 的结构化流事件发送，并以明确的终止事件收尾。网关把供应商错误归一化，但保留原始错误码用于排障；只有超时、限流或确认无副作用的瞬时故障可重试，不能把所有错误都包装成成功响应。
+
+**差距在哪**：面试官期望你把网关当成一个完整的中间件来设计，而不是简单的 HTTP 代理。
 
 ---
 
@@ -2140,29 +2169,6 @@ graph TD
 
 ---
 
-## Q：怎么设计一个大模型网关系统？
-
-> 来源：猎豹移动Agent全栈开发 / [阿里淘天一面](https://www.nowcoder.com/feed/main/detail/a32b3c75644e4994933a38e1dfb16bc1)；本轮追问：你简历中写到网关路由，网关的主要作用是什么？ / 你觉得网关最主要的功能是什么？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)
-
-**新手答**：“做个 API 代理，转发请求到不同模型就行。”
-
-**高手答**：
-
-大模型网关是 Agent 系统的基础设施层，核心职责：
-1. **统一接口**：屏蔽不同模型厂商 API 差异（OpenAI/Anthropic/本地模型），对上层提供一致的 chat/completion 接口
-2. **路由策略**：根据任务类型/成本/延迟要求，智能选择模型（复杂推理→大模型，简单分类→小模型）
-3. **限流与配额**：按 team/user/app 维度的 token 预算控制、QPS 限流、优先级队列
-4. **缓存层**：语义缓存（相似 prompt 复用历史结果）+ 精确缓存（相同 prompt hash）
-5. **可观测性**：记录每次调用的 token 消耗、延迟、模型版本、是否降级
-6. **降级与容灾**：主模型超时/报错时自动 fallback 到备用模型，保证服务可用性
-7. **安全审计**：敏感词过滤、PII 脱敏、Prompt 注入检测
-
-错误契约也要统一。请求尚未进入流时，用 HTTP 状态表达认证、限流、参数、上游不可用等失败；流已经返回 `200` 后，后续错误只能作为带 `code`、`retriable`、`provider` 和 `request_id` 的结构化流事件发送，并以明确的终止事件收尾。网关把供应商错误归一化，但保留原始错误码用于排障；只有超时、限流或确认无副作用的瞬时故障可重试，不能把所有错误都包装成成功响应。
-
-**差距在哪**：面试官期望你把网关当成一个完整的中间件来设计，而不是简单的 HTTP 代理。
-
----
-
 ## Q：高并发场景下，如何设计 Agent 服务的弹性伸缩策略？
 
 > 来源：阿里淘天智能体开发；本轮追问：如果这个 AI 应用出现高并发，你会怎么处理？（[小红书 Product Engineer（AI与全栈方向）-社区工程 一面面经](https://www.nowcoder.com/feed/main/detail/70ad5ead2f784676b0b399eab877d3d4)）；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)
@@ -2218,7 +2224,7 @@ Agent 服务的伸缩和普通 Web 服务有本质不同——单次请求可能
 
 ### Q：流式返回时，如何插入非文本事件（工具调用标记、思考过程、错误提示、分段标识），且不影响前端渲染？
 
-> 来源：牛客Agent面经汇总（含答题思路）；[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)
+> 来源：牛客Agent面经汇总（含答题思路）；[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)；[字节跳动飞书一面](https://www.nowcoder.com/feed/main/detail/aa8cc4a7185b48d49ba092932aaa782a)
 
 **新手答**：“把工具调用信息也当文本发回去就行了。”
 
@@ -2264,6 +2270,8 @@ data: {"code": "TOOL_TIMEOUT", "message": "搜索服务超时，已使用缓存�
 3. **文本和非文本事件交错**：前端维护一个渲染队列，按序号严格顺序渲染
 4. **错误事件分级**：warning 级不中断流，error 级中断当前段落
 
+**追问补充**：将草稿、工具请求、执行进度和终态答案分成独立事件。聊天渠道只渲染允许展示的进度和最终内容，不能把上游每个文本片段直接追加到用户消息里。
+
 **差距在哪**：面试官考的是“你做过面向用户的 Agent 产品吗”。只会拼接文本字符串说明你没处理过工具调用的中间态展示。能设计出分层事件协议 + 前端分类渲染，说明你理解 Agent 和纯 ChatBot 在交互设计上的本质区别。
 
 ---
@@ -2273,7 +2281,7 @@ data: {"code": "TOOL_TIMEOUT", "message": "搜索服务超时，已使用缓存�
 
 ### Q：SSE 和 WebSocket、单次调用的区别是什么？Agent 场景该怎么选？
 
-> 来源：成都agent面试（社招）【阿里 Agent Infra 一面题库同题】 / [阿里淘天一面](https://www.nowcoder.com/feed/main/detail/a32b3c75644e4994933a38e1dfb16bc1)
+> 来源：成都agent面试（社招）【阿里 Agent Infra 一面题库同题】 / [阿里淘天一面](https://www.nowcoder.com/feed/main/detail/a32b3c75644e4994933a38e1dfb16bc1)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“WebSocket 双向通信，SSE 单向推送，单次就是普通 HTTP。”
 
@@ -2311,7 +2319,7 @@ SSE 重连能可靠重放的是**已持久化事件**，不是要求模型从相
 
 ### Q：AgentState 的作用是什么？为什么不使用全局变量？
 
-> 来源：字节Agent开发一面（某大厂）；本轮追问：C 语言中全局变量存储在哪里？（[本轮追问](https://www.nowcoder.com/feed/main/detail/8aa09d879bfc408fae7442565fd25fbe)）；本轮追问：本地 Agent 为什么会出现空转？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)）
+> 来源：字节Agent开发一面（某大厂）；本轮追问：C 语言中全局变量存储在哪里？（[本轮追问](https://www.nowcoder.com/feed/main/detail/8aa09d879bfc408fae7442565fd25fbe)）；本轮追问：本地 Agent 为什么会出现空转？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)）；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“用全局变量也能存状态吧，AgentState 就是框架的封装。”
 
@@ -2349,7 +2357,7 @@ AgentState 解决的核心问题是**状态的可追踪、可回溯、可序列�
 
 ## Q：多模型如何动态路由？根据视频特征、任务特征、成本、延迟和效果选模型？
 
-> 来源：商汤/大模型算法应用实习二面【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：模型路由的依据是什么？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：从大模型切到小模型主要是为了响应时长吗，实际效果对比大模型怎么样？】；本轮追问：小模型如何选择？（[本轮追问](https://www.nowcoder.com/discuss/927223254320676864)）；本轮追问：后面是否会训练专门的路由模型？（[本轮追问](https://www.nowcoder.com/feed/main/detail/14fe3975c0464b02bb58b24be1b63a21)）；本轮追问：国内和海外内容是否使用同一个模型？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；本轮追问：生成内容不符合领域常识、成本、延迟之间如何取舍？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；本轮追问：结合LangGraph这套体系，从成本、准确率综合性价比看，中文场景下哪个模型效果比较好？是千问3.8-7B吗？（[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)）；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[字节tiktok ad infra 业务四面](https://www.nowcoder.com/feed/main/detail/e67a7683c6584c4e95e93cfa71957380)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)
+> 来源：商汤/大模型算法应用实习二面【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：模型路由的依据是什么？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：从大模型切到小模型主要是为了响应时长吗，实际效果对比大模型怎么样？】；本轮追问：小模型如何选择？（[本轮追问](https://www.nowcoder.com/discuss/927223254320676864)）；本轮追问：后面是否会训练专门的路由模型？（[本轮追问](https://www.nowcoder.com/feed/main/detail/14fe3975c0464b02bb58b24be1b63a21)）；本轮追问：国内和海外内容是否使用同一个模型？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；本轮追问：生成内容不符合领域常识、成本、延迟之间如何取舍？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；本轮追问：结合LangGraph这套体系，从成本、准确率综合性价比看，中文场景下哪个模型效果比较好？是千问3.8-7B吗？（[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)）；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[字节tiktok ad infra 业务四面](https://www.nowcoder.com/feed/main/detail/e67a7683c6584c4e95e93cfa71957380)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[大疆一面](https://www.nowcoder.com/feed/main/detail/eb454eb1217b4506949ed563aab8be8e)
 
 **新手答**：“根据任务类型写 if-else 选模型。”
 
@@ -2425,7 +2433,7 @@ score = α × quality + β × (1/latency) + γ × (1/cost)
 
 ## Q：系统里多租户隔离是怎么实现的？
 
-> 来源：视频面经汇总【阿里 Agent Infra 一面题库同题：数据、资源与权限隔离】【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计多租户隔离，包括状态和知识库隔离？】【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：如何实现多租户状态与知识库隔离？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：不同用户之间是怎么隔离的？】；[本轮来源](https://www.nowcoder.com/feed/main/detail/14fe3975c0464b02bb58b24be1b63a21)；本轮追问：存储中的 Key 怎样区分场景，不同用户是否读取不同数据？（[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)）；本轮追问：Agent 是如何部署的？不同用户的会话和工作区如何隔离？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[顺丰科技27届AI开发工程师 一面面经](https://www.nowcoder.com/feed/main/detail/463a64c7df7e4efaac8c6ad32648b454)；[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)
+> 来源：视频面经汇总【阿里 Agent Infra 一面题库同题：数据、资源与权限隔离】【[字节跳动 - AI Agent 开发岗（工程方向）](https://www.nowcoder.com/discuss/926273296180547584)追问：如何设计多租户隔离，包括状态和知识库隔离？】【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：如何实现多租户状态与知识库隔离？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：不同用户之间是怎么隔离的？】；[本轮来源](https://www.nowcoder.com/feed/main/detail/14fe3975c0464b02bb58b24be1b63a21)；本轮追问：存储中的 Key 怎样区分场景，不同用户是否读取不同数据？（[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)）；本轮追问：Agent 是如何部署的？不同用户的会话和工作区如何隔离？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[顺丰科技27届AI开发工程师 一面面经](https://www.nowcoder.com/feed/main/detail/463a64c7df7e4efaac8c6ad32648b454)；[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[卓尔摄影 AI 全栈社招面试](https://www.nowcoder.com/discuss/957607560478035968)；[未注明公司实习技术面](https://www.nowcoder.com/discuss/952516388181061632)
 
 **新手答**：“每个租户一个数据库。”
 
@@ -2460,9 +2468,30 @@ score = α × quality + β × (1/latency) + γ × (1/cost)
 
 ---
 
+## Q：如何统计 Agent 各模块耗时并定位瓶颈？
+
+> 来源：[寒武纪AI应用开发一面&二面](https://www.nowcoder.com/feed/main/detail/64868531af8d424b8aa55f46e313b478)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[智加 自动驾驶软件工程师](https://www.nowcoder.com/feed/main/detail/26812880d26248e5a34b4358902509e8)；[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)；[携程agent一面](https://www.nowcoder.com/feed/main/detail/9f492f65706f42ed85ecc2d294690638)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[字节跳动飞书一面](https://www.nowcoder.com/feed/main/detail/aa8cc4a7185b48d49ba092932aaa782a)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
+
+**新手答**：在每个模块前后打点，统计平均、P95/P99 和调用次数。
+
+**高手答**：
+
+采用统一 trace_id 和 span，覆盖排队、网络、模型首 token、生成、工具执行及序列化；用单调时钟记录耗时，异步链路传播上下文。按请求类型拆分分位数，结合 token、并发和错误率分析；采样保留原始 trace，聚合指标进监控，避免日志泄露提示词和隐私。
+
+**追问补充**：对渲染流程先梳理任务依赖，形成 DAG：无数据依赖的取数、预处理或资源加载可并行，有依赖的保留串行，并设置并发上限避免争抢资源。通过 trace 的 span 时间线确认真实重叠，再观察关键路径、CPU/IO 利用率和结果顺序，验证并行化没有引入竞态。
+
+**追问补充**：Agent通常缩短的是等待链路：通过并行独立工具调用、减少无效思考和重复工具调用、缓存稳定结果或压缩上下文来降低总时延；模型首 token和单次生成耗时未必下降。应以相同任务分桶对比优化前后的关键路径、调用次数、P95和成功率。
+
+**追问补充**：优化效果不能凭印象填写，应在同一任务分桶和相近流量条件下对比关键路径、P50/P95/P99、工具调用次数、成功率及资源使用。偶发长尾先按 trace_id 定位慢 span，再核对队列等待、并发池耗尽、下游限流/重试、锁等待、缓存未命中和调度版本，结合日志与指标复现并区分单点慢与整体退化。
+
+**追问补充**：任务从五分钟变成十五分钟，先对比同类任务的关键路径。若单次调用没变慢，检查排队、串行节点数、重试与模型往返轮数。对比同一流量分布下的 P95、成功率和单任务成本，不能只复测一次最快结果。
+
+**差距在哪**：考察端到端可观测性、分位数分析和隐私成本控制。
+
+
 ## Q：Redis 在 Agent 系统中适合承担哪些职责，哪些数据不应只放 Redis？
 
-> 来源：点点互动/Agent开发秋招一面；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)；本轮追问：把数据放到 Redis 里，再用 MySQL 做持久化，为什么要持久化？直接使用 Redis 不行吗？（[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节 AI Agent全栈开发 面经](https://www.nowcoder.com/feed/main/detail/88e22e99028942bcbac1ed57395f2e60)
+> 来源：点点互动/Agent开发秋招一面；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)；本轮追问：把数据放到 Redis 里，再用 MySQL 做持久化，为什么要持久化？直接使用 Redis 不行吗？（[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节 AI Agent全栈开发 面经](https://www.nowcoder.com/feed/main/detail/88e22e99028942bcbac1ed57395f2e60)；[B-up 多模态 Agent 实习一面](https://www.nowcoder.com/feed/main/detail/92181e7f3e35406a90809e52ea8b3004)
 
 **新手答**：“Redis 可以缓存对话和工具结果，提高速度。”
 
@@ -2477,6 +2506,27 @@ Redis 适合高频、短生命周期、允许重建的数据：会话热状态�
 **追问补充**：Redis 的 RDB/AOF 主要解决重启恢复，仍可能因异步落盘、故障切换或淘汰造成数据丢失；同时它缺少数据库擅长的事务约束、复杂查询和审计能力。因此不可恢复的事实数据仍应以数据库为源，Redis 只作加速或协调层。
 
 **差距在哪**：新手把 Redis 当万能高速数据库，高手能按生命周期、一致性和可恢复性划分职责。面试官考的是 Agent 状态工程，而不是 Redis 数据类型背诵。
+
+---
+
+## Q：多模型供应商如何抽象统一 Provider，而不丢失差异能力？
+
+> 来源：成都晓多科技 Agent 开发岗二面（2026-08-12）；本轮追问：讲一下为什么DeepAgents要做模型无关性，而Claude和GPT他们为什么不做？（[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)）；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)；[卓尔摄影 AI 全栈社招面试](https://www.nowcoder.com/discuss/957607560478035968)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)
+
+**新手答**：“定义统一的 chat 和 stream 接口，再写适配器。”
+
+**高手答**：先定义最小公共协议：消息、工具调用、流式事件、usage、错误分类和取消；供应商特性通过 capability negotiation 和显式扩展字段暴露，不能硬塞进最低公分母。适配器负责角色、schema、finish reason、错误码和流事件转换；网关再做路由、限流、重试、观测与版本兼容。契约测试同时验证普通文本、并行工具、截断、流式中断和安全拒绝。
+
+
+DeepAgents这类框架面向多供应商和可替换后端，需要模型无关层来降低迁移、测试和运维成本，同时通过能力发现保留差异。Claude或GPT厂商主要优化自家模型、API和产品闭环，直接暴露原生能力更能形成差异化，因此没有动力承担跨厂商中立抽象。
+
+**追问补充**：通常会带，但不是把上一个模型的原始请求全部透传。应保存规范化的会话消息、任务状态、必要的工具调用与结果，并按新模型能力重新序列化；隐藏推理、无关历史和过期结果应裁剪或脱敏。若只是独立重试，则可不带历史，需由路由策略明确。
+
+**追问补充**：多 scaffold 的差异通常在配置入口、消息与工具 schema、流式事件、上下文拼装、鉴权和错误语义；适配层逐项映射并保留 capability，公共层处理规范化结果。通过文本、工具调用、流中断和错误注入的契约测试验证兼容性，不能把一种供应商的 system 语义强套给其他接口。
+
+**追问补充**：适配层按模型能力声明选择工具调用、结构化输出或受限文本解析；九个必填字段少一个时，执行前以Schema拒绝，返回可定位错误并在预算内重试或修复，不能补猜业务数据。请求字段应按具体API映射，而非假设都接受messages或同名参数；鉴权、超时、流式解析、取消及供应商错误分别验证。
+
+**差距在哪**：新手统一函数签名，高手统一语义并保留能力发现与兼容测试。
 
 ---
 
@@ -2499,46 +2549,6 @@ Redis 适合高频、短生命周期、允许重建的数据：会话热状态�
 7. 页面可见不代表完成：异步请求、懒加载、事件循环任务和性能指标仍会继续；排障时可按 DNS、连接、TLS、TTFB、资源下载和渲染阶段定位。
 
 **差距在哪**：高手能说明协议分支、缓存与代理层，以及网络完成后浏览器主线程如何把字节变成像素。
-
----
-
-## Q：如何统计 Agent 各模块耗时并定位瓶颈？
-
-> 来源：[寒武纪AI应用开发一面&二面](https://www.nowcoder.com/feed/main/detail/64868531af8d424b8aa55f46e313b478)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[美团Agent一面凉经](https://www.nowcoder.com/feed/main/detail/18fa4134edb14e8c901787ee5cd33ace)；[智加 自动驾驶软件工程师](https://www.nowcoder.com/feed/main/detail/26812880d26248e5a34b4358902509e8)；[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)；[携程agent一面](https://www.nowcoder.com/feed/main/detail/9f492f65706f42ed85ecc2d294690638)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)
-
-**新手答**：在每个模块前后打点，统计平均、P95/P99 和调用次数。
-
-**高手答**：
-
-采用统一 trace_id 和 span，覆盖排队、网络、模型首 token、生成、工具执行及序列化；用单调时钟记录耗时，异步链路传播上下文。按请求类型拆分分位数，结合 token、并发和错误率分析；采样保留原始 trace，聚合指标进监控，避免日志泄露提示词和隐私。
-
-**追问补充**：对渲染流程先梳理任务依赖，形成 DAG：无数据依赖的取数、预处理或资源加载可并行，有依赖的保留串行，并设置并发上限避免争抢资源。通过 trace 的 span 时间线确认真实重叠，再观察关键路径、CPU/IO 利用率和结果顺序，验证并行化没有引入竞态。
-
-**追问补充**：Agent通常缩短的是等待链路：通过并行独立工具调用、减少无效思考和重复工具调用、缓存稳定结果或压缩上下文来降低总时延；模型首 token和单次生成耗时未必下降。应以相同任务分桶对比优化前后的关键路径、调用次数、P95和成功率。
-
-**追问补充**：优化效果不能凭印象填写，应在同一任务分桶和相近流量条件下对比关键路径、P50/P95/P99、工具调用次数、成功率及资源使用。偶发长尾先按 trace_id 定位慢 span，再核对队列等待、并发池耗尽、下游限流/重试、锁等待、缓存未命中和调度版本，结合日志与指标复现并区分单点慢与整体退化。
-
-**差距在哪**：考察端到端可观测性、分位数分析和隐私成本控制。
-
-
-## Q：多模型供应商如何抽象统一 Provider，而不丢失差异能力？
-
-> 来源：成都晓多科技 Agent 开发岗二面（2026-08-12）；本轮追问：讲一下为什么DeepAgents要做模型无关性，而Claude和GPT他们为什么不做？（[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)）；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[蚂蚁 智能体一面](https://www.nowcoder.com/feed/main/detail/9348f95402fc4d598b076417a994df0f)
-
-**新手答**：“定义统一的 chat 和 stream 接口，再写适配器。”
-
-**高手答**：先定义最小公共协议：消息、工具调用、流式事件、usage、错误分类和取消；供应商特性通过 capability negotiation 和显式扩展字段暴露，不能硬塞进最低公分母。适配器负责角色、schema、finish reason、错误码和流事件转换；网关再做路由、限流、重试、观测与版本兼容。契约测试同时验证普通文本、并行工具、截断、流式中断和安全拒绝。
-
-
-DeepAgents这类框架面向多供应商和可替换后端，需要模型无关层来降低迁移、测试和运维成本，同时通过能力发现保留差异。Claude或GPT厂商主要优化自家模型、API和产品闭环，直接暴露原生能力更能形成差异化，因此没有动力承担跨厂商中立抽象。
-
-**追问补充**：通常会带，但不是把上一个模型的原始请求全部透传。应保存规范化的会话消息、任务状态、必要的工具调用与结果，并按新模型能力重新序列化；隐藏推理、无关历史和过期结果应裁剪或脱敏。若只是独立重试，则可不带历史，需由路由策略明确。
-
-**追问补充**：多 scaffold 的差异通常在配置入口、消息与工具 schema、流式事件、上下文拼装、鉴权和错误语义；适配层逐项映射并保留 capability，公共层处理规范化结果。通过文本、工具调用、流中断和错误注入的契约测试验证兼容性，不能把一种供应商的 system 语义强套给其他接口。
-
-**追问补充**：适配层按模型能力声明选择工具调用、结构化输出或受限文本解析；九个必填字段少一个时，执行前以Schema拒绝，返回可定位错误并在预算内重试或修复，不能补猜业务数据。请求字段应按具体API映射，而非假设都接受messages或同名参数；鉴权、超时、流式解析、取消及供应商错误分别验证。
-
-**差距在哪**：新手统一函数签名，高手统一语义并保留能力发现与兼容测试。
 
 ---
 
@@ -2624,6 +2634,33 @@ flowchart LR
 **追问补充**：除实时推送外，应为每次运行生成 run_id，持久化节点的 pending、running、success、failed 状态、输入摘要、输出结果、错误和时间戳；节点开始、完成、重试和异常都写入事件日志。前端断线后可按 run_id 查询或续传，重试需保证幂等，避免重复执行或重复记账。
 
 **差距在哪**：新手只知道 callback 这一种方式。高手给出了 LangGraph 层（stream_mode）+ 后端层（SSE）+ 前端层（事件驱动 UI）的三层方案，且区分了五种事件类型的不同处理方式。面试官考的是对 LangGraph streaming API 和前后端实时通信的实战经验——不是理论概念，而是你真的用 LangGraph 做过面向用户的产品。
+
+---
+
+## Q：接入多个外部 Agent 时，如何用 Adapter 统一异构事件、工具调用和生命周期协议？
+
+> 来源：北京 B 端 AI 小厂面经（2026-07）；本轮追问：几千个业务能统一 Agent 流程吗？怎么合并？（[本轮追问](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)）；本轮追问：如果让你对接企业知识问答Agent，飞书、钉钉、邮件怎么统一接入？（[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)）；[阿里 AI 应用开发实习一面](https://www.nowcoder.com/discuss/945984162802995200)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
+
+**新手答**：“为每个 Agent 写一个 Adapter，把它们的 JSON 转成统一格式。”
+
+**高手答**：
+
+核心是建立一层 anti-corruption layer：内部先定义稳定的 canonical protocol，外部 A2A、厂商 SDK、Webhook 或私有流式协议各自实现 Adapter。统一事件信封至少包含 `tenant_id、run_id、task_id、event_id、sequence、type、timestamp、trace_id、causation_id、deadline、schema_version`；`type` 用判别联合表达 `message / tool_request / tool_result / status / artifact / error`，厂商特性放显式 extension，不能为了最低公分母静默丢失语义。
+
+Adapter 不只是改字段名，还要完成三类语义映射：
+
+1. **能力与工具**：握手时发现模态、流式、取消、回调和工具能力；工具加命名空间，参数按内部 schema 校验，凭证由网关注入，外部 Agent 不能继承宿主的全部权限
+2. **状态机**：把各家的 `queued/running/waiting/completed/failed/cancelled` 映射到受控状态迁移表；无法精确映射时保留原状态并标记 `unknown`，不能猜成成功
+3. **流式与制品**：文本增量、工具事件、进度和 artifact 分通道处理；大对象只传受权引用与摘要，内部顺序由 sequence 和 causation 关系确定
+
+可靠性边界由接入层兜住：按 `event_id` 幂等去重，对乱序事件做有界缓冲并检测序号缺口；取消和 deadline 向下传播，迟到事件必须携带当前 `lifecycle_epoch`，旧 epoch 的回调不能覆盖新任务状态。有副作用的工具使用幂等键、状态查询和人工审批，重连后从持久化 offset 恢复，而不是把整个任务盲目重跑。
+
+每个 Adapter 都跑同一套 conformance suite，覆盖能力协商、正常/异常工具调用、流式中断、取消、重复与乱序事件、版本升级和鉴权失败；生产 trace 同时保留原始协议摘要与 canonical event，badcase 可离线回放。协议升级采用双读、单写和按 Agent 灰度，确认指标稳定后再退役旧映射。
+
+
+对飞书、钉钉、邮件分别实现渠道 Adapter：统一解析 webhook/轮询事件、租户与用户身份、会话线程、附件和引用关系，再映射为 canonical message；发送侧按渠道调用对应 API 或 SMTP。邮件需处理 MIME、引用文本和附件，所有入口都做签名校验、幂等去重、重试及失败回执。
+
+**差距在哪**：新手做 DTO 转换，高手统一的是事件语义、状态所有权、权限和恢复行为，同时保留扩展能力与原始证据。面试官考的是异构 Agent 接入能否长期演进，而不只是第一次联调成功。
 
 ---
 
@@ -2723,30 +2760,27 @@ Agent 系统的典型操作都是 IO 密集型：调大模型 API（网络 IO）
 
 ---
 
-## Q：接入多个外部 Agent 时，如何用 Adapter 统一异构事件、工具调用和生命周期协议？
+## Q：大型项目重构如何规划，如何处理模块正交与冗余？
 
-> 来源：北京 B 端 AI 小厂面经（2026-07）；本轮追问：几千个业务能统一 Agent 流程吗？怎么合并？（[本轮追问](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)）；本轮追问：如果让你对接企业知识问答Agent，飞书、钉钉、邮件怎么统一接入？（[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)）；[阿里 AI 应用开发实习一面](https://www.nowcoder.com/discuss/945984162802995200)
+> 来源：[阿里控股 AI全栈开发 二面](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)
 
-**新手答**：“为每个 Agent 写一个 Adapter，把它们的 JSON 转成统一格式。”
+**新手答**：先梳理依赖和职责，拆成可回滚的小步迁移，删除重复实现。
 
 **高手答**：
 
-核心是建立一层 anti-corruption layer：内部先定义稳定的 canonical protocol，外部 A2A、厂商 SDK、Webhook 或私有流式协议各自实现 Adapter。统一事件信封至少包含 `tenant_id、run_id、task_id、event_id、sequence、type、timestamp、trace_id、causation_id、deadline、schema_version`；`type` 用判别联合表达 `message / tool_request / tool_result / status / artifact / error`，厂商特性放显式 extension，不能为了最低公分母静默丢失语义。
+以业务边界和变更原因建立模块地图，识别高耦合和重复逻辑；定义稳定接口与数据契约，采用绞杀者模式逐步迁移。正交模块只暴露必要依赖，公共能力下沉为版本化库；用静态依赖分析、覆盖率和线上指标验证，双写/回放期间监控差异，完成后删除旧路径。
 
-Adapter 不只是改字段名，还要完成三类语义映射：
+**追问补充**：一种工程划分方式是：系统承担完整业务目标，子系统围绕稳定领域能力组织，模块封装可测试的职责与依赖。业务边界、数据归属、变更频率和依赖方向比目录名称更重要；逻辑模块不必独立部署，只有扩缩容、隔离或团队交付确有需要时才拆成服务。
 
-1. **能力与工具**：握手时发现模态、流式、取消、回调和工具能力；工具加命名空间，参数按内部 schema 校验，凭证由网关注入，外部 Agent 不能继承宿主的全部权限
-2. **状态机**：把各家的 `queued/running/waiting/completed/failed/cancelled` 映射到受控状态迁移表；无法精确映射时保留原状态并标记 `unknown`，不能猜成成功
-3. **流式与制品**：文本增量、工具事件、进度和 artifact 分通道处理；大对象只传受权引用与摘要，内部顺序由 sequence 和 causation 关系确定
+**追问补充**：先冻结旧版本作为基线，准备覆盖正常、边界、异常和权限场景的回放样本；新旧实现对同一输入分别执行，比较返回结果、排序、错误码及副作用。对不一致案例做归因，结合人工抽样和线上灰度流量确认差异来自预期修复而非回归，达到阈值后再切流。
 
-可靠性边界由接入层兜住：按 `event_id` 幂等去重，对乱序事件做有界缓冲并检测序号缺口；取消和 deadline 向下传播，迟到事件必须携带当前 `lifecycle_epoch`，旧 epoch 的回调不能覆盖新任务状态。有副作用的工具使用幂等键、状态查询和人工审批，重连后从持久化 offset 恢复，而不是把整个任务盲目重跑。
+**差距在哪**：考察重构的边界设计、迁移风险和冗余治理。
 
-每个 Adapter 都跑同一套 conformance suite，覆盖能力协商、正常/异常工具调用、流式中断、取消、重复与乱序事件、版本升级和鉴权失败；生产 trace 同时保留原始协议摘要与 canonical event，badcase 可离线回放。协议升级采用双读、单写和按 Agent 灰度，确认指标稳定后再退役旧映射。
+---
 
+下一篇建议继续看：
 
-对飞书、钉钉、邮件分别实现渠道 Adapter：统一解析 webhook/轮询事件、租户与用户身份、会话线程、附件和引用关系，再映射为 canonical message；发送侧按渠道调用对应 API 或 SMTP。邮件需处理 MIME、引用文本和附件，所有入口都做签名校验、幂等去重、重试及失败回执。
-
-**差距在哪**：新手做 DTO 转换，高手统一的是事件语义、状态所有权、权限和恢复行为，同时保留扩展能力与原始证据。面试官考的是异构 Agent 接入能否长期演进，而不只是第一次联调成功。
+- [Prompt 工程与框架原理：模板构建、Skills 机制](../08-prompt-engineering/index.html)
 
 ---
 
@@ -2776,6 +2810,22 @@ Adapter 不只是改字段名，还要完成三类语义映射：
 PRD/Spec 必须版本化和可追溯：记录需求 ID、版本、变更原因、来源、Owner、审批人、验收用例及关联任务；每次规划和执行都绑定具体 Spec 版本。需求变化后生成 diff 并重新评估受影响的计划与测试，不能静默覆盖旧文档后继续跑。
 
 **差距在哪**：新手把需求质量寄托在“有人写清楚”。高手明确语义责任人、结构化契约、完备性判据、分层门禁和版本追溯，让不完整需求在执行前暴露，并把高风险决策留给人。
+
+---
+
+## Q：如何设计面向用户的 AI 服务用量配额、限流与容量规划？
+
+> 来源：[cherrystudio面试](https://www.nowcoder.com/feed/main/detail/84ecd256fe4d4a1597a0f29f18f853fb)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
+
+**新手答**：“可以按用户设置每日调用次数或 token 上限，并通过限流和监控控制整体 AI 服务用量。”
+
+**高手答**：
+
+应先定义计量单位和策略：按请求、输入输出 token、模型成本或并发占用计费，并区分租户、用户、项目和接口。入口执行认证、配额预检查与限流，配合令牌桶或并发信号量；配额扣减要考虑流式响应、超时、重试和部分失败，采用幂等键或可补偿记录，避免重复扣减或绕过限制。容量规划应基于评测流量、峰值并发、上下文长度、模型延迟和供应商限额，设置保留容量、队列、降级及预算告警。通过压测、突发流量、故障注入和账单对账验证；严格限流会损害体验，过度预留则增加成本，还需防止多账号、代理转发和恶意提示造成资源滥用。
+
+**追问补充**：若大量请求包含编译任务，还要把编译视为独立资源池：按 CPU、内存、磁盘、进程数和并发编译数做准入控制，使用隔离沙箱与超时清理，超额任务排队或拒绝。通过压测不同项目规模下的资源峰值、队列长度和失败率，反推实例数及扩容阈值。
+
+**差距在哪**：浅层只关注次数限制，深层要回答计量与扣减一致性、并发和容量模型、降级告警、滥用防护及体验成本权衡。
 
 ---
 
@@ -2983,30 +3033,6 @@ Claude Code 的 Agent 工具支持并行启动多个子 Agent（`run_in_backgrou
 
 ---
 
-## Q：大型项目重构如何规划，如何处理模块正交与冗余？
-
-> 来源：[阿里控股 AI全栈开发 二面](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)
-
-**新手答**：先梳理依赖和职责，拆成可回滚的小步迁移，删除重复实现。
-
-**高手答**：
-
-以业务边界和变更原因建立模块地图，识别高耦合和重复逻辑；定义稳定接口与数据契约，采用绞杀者模式逐步迁移。正交模块只暴露必要依赖，公共能力下沉为版本化库；用静态依赖分析、覆盖率和线上指标验证，双写/回放期间监控差异，完成后删除旧路径。
-
-**追问补充**：一种工程划分方式是：系统承担完整业务目标，子系统围绕稳定领域能力组织，模块封装可测试的职责与依赖。业务边界、数据归属、变更频率和依赖方向比目录名称更重要；逻辑模块不必独立部署，只有扩缩容、隔离或团队交付确有需要时才拆成服务。
-
-**追问补充**：先冻结旧版本作为基线，准备覆盖正常、边界、异常和权限场景的回放样本；新旧实现对同一输入分别执行，比较返回结果、排序、错误码及副作用。对不一致案例做归因，结合人工抽样和线上灰度流量确认差异来自预期修复而非回归，达到阈值后再切流。
-
-**差距在哪**：考察重构的边界设计、迁移风险和冗余治理。
-
----
-
-下一篇建议继续看：
-
-- [Prompt 工程与框架原理：模板构建、Skills 机制](../08-prompt-engineering/index.html)
-
----
-
 ## Q：了解 Kubernetes 吗？在 Agent 项目里有没有实际用到？
 
 > 来源：视频面经汇总 / [百度 Agent 二面](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)
@@ -3063,74 +3089,9 @@ K8s 在 Agent 项目中主要解决三个问题：
 **差距在哪**：考察是否能把成本落到可观测数据和可执行的控制手段。
 
 
-## Q：如何设计面向用户的 AI 服务用量配额、限流与容量规划？
-
-> 来源：[cherrystudio面试](https://www.nowcoder.com/feed/main/detail/84ecd256fe4d4a1597a0f29f18f853fb)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)
-
-**新手答**：“可以按用户设置每日调用次数或 token 上限，并通过限流和监控控制整体 AI 服务用量。”
-
-**高手答**：
-
-应先定义计量单位和策略：按请求、输入输出 token、模型成本或并发占用计费，并区分租户、用户、项目和接口。入口执行认证、配额预检查与限流，配合令牌桶或并发信号量；配额扣减要考虑流式响应、超时、重试和部分失败，采用幂等键或可补偿记录，避免重复扣减或绕过限制。容量规划应基于评测流量、峰值并发、上下文长度、模型延迟和供应商限额，设置保留容量、队列、降级及预算告警。通过压测、突发流量、故障注入和账单对账验证；严格限流会损害体验，过度预留则增加成本，还需防止多账号、代理转发和恶意提示造成资源滥用。
-
-**追问补充**：若大量请求包含编译任务，还要把编译视为独立资源池：按 CPU、内存、磁盘、进程数和并发编译数做准入控制，使用隔离沙箱与超时清理，超额任务排队或拒绝。通过压测不同项目规模下的资源峰值、队列长度和失败率，反推实例数及扩容阈值。
-
-**差距在哪**：浅层只关注次数限制，深层要回答计量与扣减一致性、并发和容量模型、降级告警、滥用防护及体验成本权衡。
-
----
-
-## Q：编译器从源代码到可执行程序经历哪些阶段？
-
-> 来源：小红书 Agent 岗一面
-
-**新手答**：“编译原理就是把高级语言翻译成机器语言。”
-
-**高手答**：
-
-编译原理研究的是如何把源语言程序转换成目标程序，并在转换过程中保证语义、发现错误和进行优化。典型编译管线包括：
-
-1. **词法分析**：字符流变成 Token，如关键字、标识符、数字和运算符。
-2. **语法分析**：根据文法把 Token 组织成 AST，并报告结构错误。
-3. **语义分析**：做作用域、名称绑定、类型检查和控制流合法性检查。
-4. **中间代码生成**：把 AST 降低成便于分析和跨平台处理的 IR，如 SSA。
-5. **优化**：常量折叠、死代码删除、公共子表达式消除、循环优化等；必须保持可观察语义。
-6. **目标代码生成**：指令选择、寄存器分配和指令调度，生成汇编或目标文件。
-7. **汇编与链接**：生成机器码，解析符号和重定位，组合库得到可执行文件。
-
-解释器、JIT 和 AOT 不是完全割裂的三套理论：都可能复用前端和 IR，只是代码生成时机与运行时参与程度不同。
-
-**差距在哪**：高手不止背阶段名称，还能说明每层输入输出、错误类型以及 IR 为什么是前后端解耦的关键。
-
----
-
-## Q：Agent 的中间与最终交付物应该如何版本化、校验和交接？
-
-> 来源：福田 FDE 线下面试（2026-08-09）
-
-**新手答**：“把生成文件保存到对象存储，最后给用户下载。”
-
-**高手答**：每个交付物绑定 `run_id`、任务步骤、输入快照、模型/Prompt/Tool 版本、内容哈希、创建者和状态；草稿、已验证、已批准、已发布不可混用。结构化结果做 schema/业务校验，代码和文档运行对应测试，引用型报告保存证据映射。大文件进对象存储，状态与元数据进数据库；交接时提供产物、验证报告、未决风险和可复现命令，发布后仍保留回滚版本。
-
-**差距在哪**：新手只保存文件，高手把交付物当可审计、可验收的发布制品。
-
----
-
-## Q：如何可靠采集 Coding Agent 轨迹，避免崩溃或异步退出时丢数据？
-
-> 来源：MiniMax 平台研发一面（2026-08-20）
-
-**新手答**：“每一步写日志，任务结束后上传。”
-
-**高手答**：轨迹以 append-only 事件实时写入，事件带 run/step/event ID、因果关系和版本；本地 WAL 或持久队列先确认，再异步汇聚。模型、工具、文件 diff、测试和人工操作分别记录引用，敏感内容分级脱敏。任务结束只是写终止事件，不是唯一上传时机；采集器崩溃可按 offset 重放，服务端按 event ID 幂等去重，并监控缺口和迟到事件。
-
-**差距在哪**：新手依赖正常结束，高手把轨迹采集做成可恢复的数据管道。
-
----
-
-
 ## Q：子 Agent 和工具调用的 Token 用量统计缺失，怎么做容错补偿？（用户断连、子 Agent 延迟退出场景）
 
-> 来源：深信服 AI 全栈开发二面（开源 Agent 项目贡献）
+> 来源：深信服 AI 全栈开发二面（开源 Agent 项目贡献）；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 **新手答**：“每次调用完记一下 token 数就行了。”
 
@@ -3200,6 +3161,55 @@ flowchart TD
 
 ---
 
+## Q：编译器从源代码到可执行程序经历哪些阶段？
+
+> 来源：小红书 Agent 岗一面
+
+**新手答**：“编译原理就是把高级语言翻译成机器语言。”
+
+**高手答**：
+
+编译原理研究的是如何把源语言程序转换成目标程序，并在转换过程中保证语义、发现错误和进行优化。典型编译管线包括：
+
+1. **词法分析**：字符流变成 Token，如关键字、标识符、数字和运算符。
+2. **语法分析**：根据文法把 Token 组织成 AST，并报告结构错误。
+3. **语义分析**：做作用域、名称绑定、类型检查和控制流合法性检查。
+4. **中间代码生成**：把 AST 降低成便于分析和跨平台处理的 IR，如 SSA。
+5. **优化**：常量折叠、死代码删除、公共子表达式消除、循环优化等；必须保持可观察语义。
+6. **目标代码生成**：指令选择、寄存器分配和指令调度，生成汇编或目标文件。
+7. **汇编与链接**：生成机器码，解析符号和重定位，组合库得到可执行文件。
+
+解释器、JIT 和 AOT 不是完全割裂的三套理论：都可能复用前端和 IR，只是代码生成时机与运行时参与程度不同。
+
+**差距在哪**：高手不止背阶段名称，还能说明每层输入输出、错误类型以及 IR 为什么是前后端解耦的关键。
+
+---
+
+## Q：Agent 的中间与最终交付物应该如何版本化、校验和交接？
+
+> 来源：福田 FDE 线下面试（2026-08-09）
+
+**新手答**：“把生成文件保存到对象存储，最后给用户下载。”
+
+**高手答**：每个交付物绑定 `run_id`、任务步骤、输入快照、模型/Prompt/Tool 版本、内容哈希、创建者和状态；草稿、已验证、已批准、已发布不可混用。结构化结果做 schema/业务校验，代码和文档运行对应测试，引用型报告保存证据映射。大文件进对象存储，状态与元数据进数据库；交接时提供产物、验证报告、未决风险和可复现命令，发布后仍保留回滚版本。
+
+**差距在哪**：新手只保存文件，高手把交付物当可审计、可验收的发布制品。
+
+---
+
+## Q：如何可靠采集 Coding Agent 轨迹，避免崩溃或异步退出时丢数据？
+
+> 来源：MiniMax 平台研发一面（2026-08-20）
+
+**新手答**：“每一步写日志，任务结束后上传。”
+
+**高手答**：轨迹以 append-only 事件实时写入，事件带 run/step/event ID、因果关系和版本；本地 WAL 或持久队列先确认，再异步汇聚。模型、工具、文件 diff、测试和人工操作分别记录引用，敏感内容分级脱敏。任务结束只是写终止事件，不是唯一上传时机；采集器崩溃可按 offset 重放，服务端按 event ID 幂等去重，并监控缺口和迟到事件。
+
+**差距在哪**：新手依赖正常结束，高手把轨迹采集做成可恢复的数据管道。
+
+---
+
+
 ## Q：如何保证 AI 生成内容的版权合规并避免侵权？
 
 > 来源：[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)
@@ -3240,6 +3250,22 @@ flowchart TD
 
 **差距在哪**：浅层只会提文件权限和加密，深入回答还要覆盖密钥隔离、日志与备份泄露、原子写入、令牌生命周期及可验证的威胁模型。
 
+
+## Q：Dify 自托管后，如何限制调用并审计一次完整交互？
+
+> 来源：[芒开科技技术面](https://www.nowcoder.com/feed/main/detail/df36e0d187ef491e9ddc4b29b48b473b)
+
+**新手答**：“启动容器，打开应用日志就能追踪所有操作。”
+
+**高手答**：
+
+按 [Dify 自托管指南](https://docs.dify.ai/en/self-host/deploy/quick-start/docker-compose)准备依赖和持久卷，先验证重启、备份恢复和工作流连通性。调用入口按租户、身份和应用限制并发与额度，敏感字段在发送给模型之前处理；有写入能力的工具还要独立授权。
+
+[应用日志说明](https://docs.dify.ai/en/cloud/use-dify/monitor/logs)描述的是应用运行记录，不能直接推断某个自托管版本覆盖所有管理操作。用一次成功、一次拒绝和一次中断验证日志覆盖；用请求 ID 串联入口、运行、工具回执与策略版本。缺口在网关或工具服务补齐，按权限与期限保存脱敏记录。
+
+**差距在哪**：运行日志回答“跑了什么”，审计还要回答“谁允许这次操作，最终发生了什么”。
+
+---
 
 ## 这类题的答题模式
 

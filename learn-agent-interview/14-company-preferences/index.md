@@ -8,7 +8,7 @@ eyebrow: Agent 面试通关 / 14
 
 # 各公司面试偏好：按公司备战的高频题速查
 
-准备目标公司面试时，可以先看该公司在当前题库里覆盖了哪些维度，再回到具体题目练习机制、失败模式和方案取舍。以下统计更新于 **2026-11-15**，从当前 **868 道题**的来源标注派生。
+准备目标公司面试时，可以先看该公司在当前题库里覆盖了哪些维度，再回到具体题目练习机制、失败模式和方案取舍。以下统计更新于 **2026-12-14**，从当前 **891 道题**的来源标注派生。
 
 ## 统计口径
 
@@ -22,26 +22,26 @@ eyebrow: Agent 面试通关 / 14
 
 | 公司 | 覆盖题数 | 来源标注最多的三个维度 |
 |------|---------|--------------------------|
-| 字节跳动 | 350 | 训练、数据与模型优化（52）、RAG 与检索系统（44）、工程化踩坑（33） |
+| 字节跳动 | 361 | 训练、数据与模型优化（52）、RAG 与检索系统（44）、工程化踩坑（37） |
 | 阿里与淘天（不含国际、闪购） | 231 | 训练、数据与模型优化（40）、RAG 与检索系统（32）、记忆与上下文（26） |
-| 小红书 | 133 | 工程化踩坑（19）、训练、数据与模型优化（18）、记忆与上下文（13） |
-| 快手 | 126 | 工程化踩坑（16）、RAG 与检索系统（14）、架构选型（10） |
+| 小红书 | 145 | 工程化踩坑（20）、训练、数据与模型优化（18）、评估与全局观（14） |
+| 快手 | 131 | 工程化踩坑（18）、RAG 与检索系统（14）、训练、数据与模型优化（12） |
 | 腾讯 | 122 | 训练、数据与模型优化（20）、RAG 与检索系统（18）、评估与全局观（14） |
+| 百度 | 118 | 训练、数据与模型优化（20）、工程化踩坑（13）、工具管理（9） |
 | 美团 | 110 | 工程化踩坑（13）、RAG 与检索系统（12）、记忆与上下文（11） |
-| 百度 | 108 | 工程化踩坑（13）、训练、数据与模型优化（11）、工具管理（9） |
-| 蚂蚁集团 | 98 | 架构选型（12）、RAG 与检索系统（12）、记忆与上下文（9） |
+| 蚂蚁集团 | 105 | 架构选型（13）、RAG 与检索系统（13）、工程化踩坑（10） |
 | 携程 | 60 | 记忆与上下文（9）、RAG 与检索系统（9）、评估与全局观（6） |
 | 拼多多 | 57 | AI Infra（10）、记忆与上下文（7）、训练、数据与模型优化（7） |
 | 网易 | 37 | 记忆与上下文（7）、业务 AI 工程分析（6）、多智能体协作（4） |
 | 淘宝闪购 | 26 | 简历项目拷打（14）、容错与鲁棒性（3）、架构选型（2） |
 | 阿里国际 | 22 | 训练、数据与模型优化（5）、架构选型（3）、AI Infra（3） |
 | 高德 | 9 | 记忆与上下文（3）、RAG 与检索系统（3）、工具管理（2） |
+| bilibili | 8 | 容错与鲁棒性（2）、架构选型（1）、记忆与上下文（1） |
 | 京东 | 7 | RAG 与检索系统（2）、容错与鲁棒性（1）、记忆与上下文（1） |
-| bilibili | 4 | 架构选型（1）、工程化踩坑（1）、RAG 与检索系统（1） |
 
 ## 按公司选择练习入口
 
-### 字节跳动（350 题）
+### 字节跳动（361 题）
 
 可先练：[训练、数据与模型优化](../10-training-and-data/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)、[工程化踩坑](../07-engineering-pitfalls/index.html)。
 
@@ -61,25 +61,25 @@ eyebrow: Agent 面试通关 / 14
 - [RAG 的检索如何实现？](../09-rag-retrieval/index.html)
 - [上下文窗口不够用，对话太长了怎么办？](../04-memory-context/index.html)
 
-### 小红书（133 题）
+### 小红书（145 题）
 
-可先练：[工程化踩坑](../07-engineering-pitfalls/index.html)、[训练、数据与模型优化](../10-training-and-data/index.html)、[记忆与上下文](../04-memory-context/index.html)。
+可先练：[工程化踩坑](../07-engineering-pitfalls/index.html)、[训练、数据与模型优化](../10-training-and-data/index.html)、[评估与全局观](../05-eval-and-vision/index.html)。
 
 代表性问题：
 
 - [Agent 的成本怎么控制？线上烧钱太快怎么办？](../07-engineering-pitfalls/index.html)
 - [自动标注系统的主要难点是什么？如何设计模型预标注、置信度分流和人工复核闭环？](../10-training-and-data/index.html)
-- [上下文窗口不够用，对话太长了怎么办？](../04-memory-context/index.html)
+- [如何量化评估一个上线的 Agent 好坏？除了准确率。](../05-eval-and-vision/index.html)
 
-### 快手（126 题）
+### 快手（131 题）
 
-可先练：[工程化踩坑](../07-engineering-pitfalls/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)、[架构选型](../01-architecture-design/index.html)。
+可先练：[工程化踩坑](../07-engineering-pitfalls/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)、[训练、数据与模型优化](../10-training-and-data/index.html)。
 
 代表性问题：
 
-- [Agent 的成本怎么控制？线上烧钱太快怎么办？](../07-engineering-pitfalls/index.html)
+- [如何评审 AI 生成的技术方案并进行重点提炼与技术取舍？](../07-engineering-pitfalls/index.html)
 - [讲一下项目里召回的流程](../09-rag-retrieval/index.html)
-- [你用 ReAct 还是 Plan-and-Execute？为什么？](../01-architecture-design/index.html)
+- [预训练数据清洗方法？](../10-training-and-data/index.html)
 
 ### 腾讯（122 题）
 
@@ -91,6 +91,16 @@ eyebrow: Agent 面试通关 / 14
 - [如果 RAG 召回了很多相互矛盾的文档，Agent 应该怎么处理，而不是直接让模型自己总结？](../09-rag-retrieval/index.html)
 - [如何量化评估一个上线的 Agent 好坏？除了准确率。](../05-eval-and-vision/index.html)
 
+### 百度（118 题）
+
+可先练：[训练、数据与模型优化](../10-training-and-data/index.html)、[工程化踩坑](../07-engineering-pitfalls/index.html)、[工具管理](../02-tool-management/index.html)。
+
+代表性问题：
+
+- [自动标注系统的主要难点是什么？如何设计模型预标注、置信度分流和人工复核闭环？](../10-training-and-data/index.html)
+- [Agent 的成本怎么控制？线上烧钱太快怎么办？](../07-engineering-pitfalls/index.html)
+- [你们工具库有上百个工具，怎么让模型快速选对？](../02-tool-management/index.html)
+
 ### 美团（110 题）
 
 可先练：[工程化踩坑](../07-engineering-pitfalls/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)、[记忆与上下文](../04-memory-context/index.html)。
@@ -101,25 +111,15 @@ eyebrow: Agent 面试通关 / 14
 - [多维度的查询改写是什么？改写遇到需要用户补充信息时怎么设计？](../09-rag-retrieval/index.html)
 - [讲一下 Agent 中的“长短期记忆”](../04-memory-context/index.html)
 
-### 百度（108 题）
+### 蚂蚁集团（105 题）
 
-可先练：[工程化踩坑](../07-engineering-pitfalls/index.html)、[训练、数据与模型优化](../10-training-and-data/index.html)、[工具管理](../02-tool-management/index.html)。
-
-代表性问题：
-
-- [Agent 的成本怎么控制？线上烧钱太快怎么办？](../07-engineering-pitfalls/index.html)
-- [自动标注系统的主要难点是什么？如何设计模型预标注、置信度分流和人工复核闭环？](../10-training-and-data/index.html)
-- [你们工具库有上百个工具，怎么让模型快速选对？](../02-tool-management/index.html)
-
-### 蚂蚁集团（98 题）
-
-可先练：[架构选型](../01-architecture-design/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)、[记忆与上下文](../04-memory-context/index.html)。
+可先练：[架构选型](../01-architecture-design/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)、[工程化踩坑](../07-engineering-pitfalls/index.html)。
 
 代表性问题：
 
 - [你用 ReAct 还是 Plan-and-Execute？为什么？](../01-architecture-design/index.html)
 - [RAG 的检索如何实现？](../09-rag-retrieval/index.html)
-- [上下文窗口不够用，对话太长了怎么办？](../04-memory-context/index.html)
+- [你熟悉的 Agent 框架，在架构设计上有什么优势？](../07-engineering-pitfalls/index.html)
 
 ### 携程（60 题）
 
@@ -181,6 +181,16 @@ eyebrow: Agent 面试通关 / 14
 - [分块策略怎么设计？不同策略的优缺点？](../09-rag-retrieval/index.html)
 - [MCP 协议的完整调用过程是怎样的？](../02-tool-management/index.html)
 
+### bilibili（8 题）
+
+可先练：[容错与鲁棒性](../03-fault-tolerance/index.html)、[架构选型](../01-architecture-design/index.html)、[记忆与上下文](../04-memory-context/index.html)。
+
+代表性问题：
+
+- [Agent 系统的安全护栏怎么设计？敏感词拦截的工程方案有哪些？](../03-fault-tolerance/index.html)
+- [如果设计一个科研辅助 Agent，整体流程应该怎么设计？](../01-architecture-design/index.html)
+- [设计会话记忆系统时需要考虑哪些维度？](../04-memory-context/index.html)
+
 ### 京东（7 题）
 
 可先练：[RAG 与检索系统](../09-rag-retrieval/index.html)、[容错与鲁棒性](../03-fault-tolerance/index.html)、[记忆与上下文](../04-memory-context/index.html)。
@@ -190,16 +200,6 @@ eyebrow: Agent 面试通关 / 14
 - [讲一下项目里召回的流程](../09-rag-retrieval/index.html)
 - [金融系统不能让 Agent 真实操作（钱放出去就是大问题），怎么设计？](../03-fault-tolerance/index.html)
 - [你的向量记忆库是如何更新用户画像的？](../04-memory-context/index.html)
-
-### bilibili（4 题）
-
-可先练：[架构选型](../01-architecture-design/index.html)、[工程化踩坑](../07-engineering-pitfalls/index.html)、[RAG 与检索系统](../09-rag-retrieval/index.html)。
-
-代表性问题：
-
-- [如果设计一个科研辅助 Agent，整体流程应该怎么设计？](../01-architecture-design/index.html)
-- [使用 LangGraph 开发 Agent，遇到最大的困难是什么？](../07-engineering-pitfalls/index.html)
-- [Deep Research 在代码层面是怎么实现的？和普通 RAG 有什么区别？](../09-rag-retrieval/index.html)
 
 ## 怎么用这张表
 

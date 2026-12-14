@@ -15,7 +15,7 @@ AI Infra 不是“给 Kubernetes 加几台 GPU”。模型训练关心吞吐、C
 
 ## Q：如何用 Roofline 和算术强度指导 CUDA 算子优化？从 GEMM 分块到寄存器压力如何逐层定位？
 
-> 来源：[美团北斗 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/841452f926a140babb84585de97c04aa)、[拼多多 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/9e1f4f4b8642496e85cf7802d03112df)、[小鹏 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/a79383aa92f64e8eb4e85959bf2660a0)、[快手 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/c582fdfbc29d4c93ac9044005ad0a311)、[飞腾 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)、[字节 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/eaea5cf9e9e44c5bb5fecf3f1d8243ce)、[太初 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/45c0b82115024f16a88ad9a37f2ab398)、[壁仞 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/5baf1aaa7ff646a8a38d9c7ece43a808)、[寒武纪 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7dfe46da13ad4ae8a3dd94c3ca7f5d05)【[华为 - 大模型算法岗（AI Infra / 训练优化）](https://www.nowcoder.com/discuss/926272625410674688)追问：如何用 Roofline 模型判断带宽瓶颈 vs 计算瓶颈？】【[昆仑芯 0903 一面（ai 高性能开发）](https://www.nowcoder.com/feed/main/detail/65b9990e774a4331bb603f0cf1ca4a88)追问：介绍一下 Roofline 模型和算术强度。】【[0907 百度一面 （AI Infra）](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)追问：大矩阵 GEMM 在 DCU 上如何切分和实现？】；[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)；[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[1015 摩尔线程一面（AI 算子库及高性能计算工程师）](https://www.nowcoder.com/feed/main/detail/8f03623a522e4c75a6391f9d3f721c7f)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[曦望 高性能异构计算研究员一面](https://www.nowcoder.com/feed/main/detail/caed883d565f427ba54e2fb5ffafe50f)；[1114 中信银行一面（金融科技岗-人工智能）](https://www.nowcoder.com/feed/main/detail/a14fc690213b4628b05d054765d032f3)
+> 来源：[美团北斗 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/841452f926a140babb84585de97c04aa)、[拼多多 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/9e1f4f4b8642496e85cf7802d03112df)、[小鹏 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/a79383aa92f64e8eb4e85959bf2660a0)、[快手 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/c582fdfbc29d4c93ac9044005ad0a311)、[飞腾 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)、[字节 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/eaea5cf9e9e44c5bb5fecf3f1d8243ce)、[太初 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/45c0b82115024f16a88ad9a37f2ab398)、[壁仞 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/5baf1aaa7ff646a8a38d9c7ece43a808)、[寒武纪 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7dfe46da13ad4ae8a3dd94c3ca7f5d05)【[华为 - 大模型算法岗（AI Infra / 训练优化）](https://www.nowcoder.com/discuss/926272625410674688)追问：如何用 Roofline 模型判断带宽瓶颈 vs 计算瓶颈？】【[昆仑芯 0903 一面（ai 高性能开发）](https://www.nowcoder.com/feed/main/detail/65b9990e774a4331bb603f0cf1ca4a88)追问：介绍一下 Roofline 模型和算术强度。】【[0907 百度一面 （AI Infra）](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)追问：大矩阵 GEMM 在 DCU 上如何切分和实现？】；[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)；[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[1015 摩尔线程一面（AI 算子库及高性能计算工程师）](https://www.nowcoder.com/feed/main/detail/8f03623a522e4c75a6391f9d3f721c7f)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[曦望 高性能异构计算研究员一面](https://www.nowcoder.com/feed/main/detail/caed883d565f427ba54e2fb5ffafe50f)；[1114 中信银行一面（金融科技岗-人工智能）](https://www.nowcoder.com/feed/main/detail/a14fc690213b4628b05d054765d032f3)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
 **新手答**：“多用 Shared Memory、增加线程数，再做算子融合。”
 
@@ -29,19 +29,23 @@ C 放寄存器是为了在 K 循环中就地累加，避免反复读写 Shared M
 
 **追问补充**：若明确指 PTX 的 warp-level mma，矩阵片段由寄存器操作数组提供，常可用 ldmatrix 从共享内存加载；不能把这一数据路径推广到所有代际的矩阵指令。（[PTX 矩阵指令](https://docs.nvidia.com/cuda/parallel-thread-execution/#warp-level-matrix-instructions-mma)）先看编译器寄存器分配、spill和实际本地内存访问，再试缩小累加tile、缩短存活期或控制展开；资源下降仍可能损失复用/ILP。“复用不足”应由搬运量、缓存与算术强度推断，不能当成profiler直接诊断出的统一结论。（[Nsight Compute](https://docs.nvidia.com/nsight-compute/ProfilingGuide/)）
 
+**追问补充**：一次 M×K 与 K×N 的稠密矩阵乘，按乘加算两次浮点操作，主项约为 `2MNK`。用相同形状、数据类型和精度约束下的 [cuBLAS](https://docs.nvidia.com/cuda/cublas/) 作基线。若靠融合节省中间结果读写，应比较完整链路而非单个内核的峰值。
+
 **差距在哪**：新手堆优化技巧，高手先建立性能模型，再用证据决定优化顺序并守住正确性。
 
 ---
 
 ## Q：FlashAttention 为什么更快？Online Softmax、Tiling、重计算和不同版本分别解决什么瓶颈？
 
-> 来源：[阿里国际 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/6cbfd441972d4a96ae47e1cdf54a3fef)、[快手 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)、[美团北斗 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/841452f926a140babb84585de97c04aa)、[混元 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/2a9106374f0842c6af57cdb3acb51190)、[科大讯飞 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/140a45bc0b314798a0d94b512cb7ea90)、[飞腾 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)、[阿里校招 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/84dc13404a6048c7b0f8431179d33623)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)【[华为 - 大模型算法岗（AI Infra / 训练优化）](https://www.nowcoder.com/discuss/926272625410674688)追问：FlashAttention 如何减少 HBM 访问？】【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：FlashAttention 加速原理？】；[pdd ai infra 提前批 一面面经](https://www.nowcoder.com/discuss/930808011218571264)；[后摩智能 大模型量化技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce)；[清微智能 高性能方向一面](https://www.nowcoder.com/feed/main/detail/d1a72fe70eb74446b8947a4648c7337a)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)
+> 来源：[阿里国际 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/6cbfd441972d4a96ae47e1cdf54a3fef)、[快手 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)、[美团北斗 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/841452f926a140babb84585de97c04aa)、[混元 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/2a9106374f0842c6af57cdb3acb51190)、[科大讯飞 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/140a45bc0b314798a0d94b512cb7ea90)、[飞腾 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)、[阿里校招 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/84dc13404a6048c7b0f8431179d33623)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)【[华为 - 大模型算法岗（AI Infra / 训练优化）](https://www.nowcoder.com/discuss/926272625410674688)追问：FlashAttention 如何减少 HBM 访问？】【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：FlashAttention 加速原理？】；[pdd ai infra 提前批 一面面经](https://www.nowcoder.com/discuss/930808011218571264)；[后摩智能 大模型量化技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce)；[清微智能 高性能方向一面](https://www.nowcoder.com/feed/main/detail/d1a72fe70eb74446b8947a4648c7337a)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
 **新手答**：“FlashAttention 把复杂度从平方降到线性，所以显存更少、速度更快。”
 
 **高手答**：
 
 FlashAttention 的核心是 IO-aware，而不是把稠密 Attention 的数学计算复杂度改成线性。标准实现会把较大的 Score/Probability 中间矩阵写入显存；FlashAttention 对 Q、K、V 分块，在片上存储中完成局部计算，并用 Online Softmax 维护每行的运行最大值和归一化和，从而避免完整中间矩阵落到高带宽内存。反向阶段可通过保存少量统计量并重计算部分结果，交换存储与计算。不同版本主要继续改进工作划分、并行度、流水和新硬件能力利用，具体支持受 GPU 架构、数据类型、Head Dimension 和软件版本约束，必须以原论文和官方实现为准。
+
+**追问补充**：迁移时先重新测分块、共享内存和寄存器占用，再验证异步搬运能否与计算重叠。分别查 [Hopper](https://docs.nvidia.com/cuda/hopper-tuning-guide/index.html) 和 [Blackwell](https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html) 的架构约束，不要直接复用上一代的最优块大小。
 
 **差距在哪**：新手只背“省显存”，高手能推导 Online Softmax 的正确性，并区分 FLOPs 与 IO 复杂度。
 
@@ -95,7 +99,7 @@ Decode 阶段每生成一个 Token，矩阵计算规模小，却要读取大量�
 
 ## Q：CUDA 的 Thread、Warp、Block、Grid 和 SM 如何映射？SIMT、同步与 Warp 分歧如何影响性能？
 
-> 来源：[小马智行 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[OPPO AI Infra 实习一面](https://www.nowcoder.com/feed/main/detail/d8bc7618c7234ca8b67d18866ddc4542)、[蔚来 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/738d29de77ef4675bbac0a7d18ed1371)、[沐曦 AI Infra 实习一面](https://www.nowcoder.com/feed/main/detail/5f3629b12be346de8dbc954a75d0990f)【[0907 百度一面 （AI Infra）](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)追问：SIMT 的特点是什么？遇到分支时会发生什么？】；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[腾讯 WXG 推理技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce)；[曦望 高性能异构计算研究员一面](https://www.nowcoder.com/feed/main/detail/caed883d565f427ba54e2fb5ffafe50f)
+> 来源：[小马智行 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[OPPO AI Infra 实习一面](https://www.nowcoder.com/feed/main/detail/d8bc7618c7234ca8b67d18866ddc4542)、[蔚来 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/738d29de77ef4675bbac0a7d18ed1371)、[沐曦 AI Infra 实习一面](https://www.nowcoder.com/feed/main/detail/5f3629b12be346de8dbc954a75d0990f)【[0907 百度一面 （AI Infra）](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)追问：SIMT 的特点是什么？遇到分支时会发生什么？】；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[腾讯 WXG 推理技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce)；[曦望 高性能异构计算研究员一面](https://www.nowcoder.com/feed/main/detail/caed883d565f427ba54e2fb5ffafe50f)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
 **新手答**：“Grid 里有很多 Block，Block 里有很多 Thread，线程越多性能越好。”
 
@@ -111,7 +115,7 @@ Kernel 启动后形成 Grid，Block 被调度到 SM；Block 内线程再按 Warp
 
 ## Q：GPU 内存层次如何使用？Pinned Memory、Shared Memory、Bank Conflict 与异步 H2D/D2H 分别解决什么问题？
 
-> 来源：[阿里国际 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/6cbfd441972d4a96ae47e1cdf54a3fef)、[阶跃星辰 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)、[快手 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)、[蔚来 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/738d29de77ef4675bbac0a7d18ed1371)、[文远知行 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/cc35269c89d645c3a510c22504355ce0)、[寒武纪 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7dfe46da13ad4ae8a3dd94c3ca7f5d05)；本轮追问：你常用的卡的存储架构是什么，带宽数量级是多少？（[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)）；[拼多多 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/8566c06947a0424396d9ee48e71f10b5)
+> 来源：[阿里国际 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/6cbfd441972d4a96ae47e1cdf54a3fef)、[阶跃星辰 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)、[快手 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)、[蔚来 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/738d29de77ef4675bbac0a7d18ed1371)、[文远知行 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/cc35269c89d645c3a510c22504355ce0)、[寒武纪 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7dfe46da13ad4ae8a3dd94c3ca7f5d05)；本轮追问：你常用的卡的存储架构是什么，带宽数量级是多少？（[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)）；[拼多多 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/8566c06947a0424396d9ee48e71f10b5)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)
 
 **新手答**：“把 Global Memory 数据搬到 Shared Memory 就会更快，Pinned Memory 可以加速拷贝。”
 
@@ -122,13 +126,15 @@ Kernel 启动后形成 Grid，Block 被调度到 SM；Block 内线程再按 Warp
 
 回答具体带宽时必须先绑定实际卡型，说明其显存类型（如 HBM 或 GDDR）、显存带宽及片上层次；同时区分规格书理论峰值与实测有效带宽，并用带宽测试或目标算子基准验证，不能只报一个脱离型号的数量级。
 
+**追问补充**：`cudaMallocHost` 分配页锁定主机内存，普通 `malloc` 不保证页锁定。比较传输时分开测分配和稳态拷贝，复用缓冲区，并确认异步拷贝是否真的与计算重叠。锁页内存是有限资源，见 [CUDA 最佳实践](https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html)。
+
 **差距在哪**：新手把内存类型当速度排名，高手会按复用、事务、同步和软硬件条件判断收益。
 
 ---
 
 ## Q：如何估算 All-Reduce/All-to-All 通信量并实现计算通信重叠？拓扑和 RDMA 如何影响结果？
 
-> 来源：[阶跃星辰 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)、[快手 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)、[字节 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/b99b6a7c7ff54453a2451d43488ade5a)、[AI Infra 小厂面经](https://www.nowcoder.com/feed/main/detail/166e576d5afa4a298cf9492ed51bed04)、[数坤科技 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/f6b2716a6e1b4c0f96564ca06af3609b)、[阿里控股 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7d75c82afe80416ea8a489a18b79b144)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)【[华为 - 大模型算法岗（AI Infra / 训练优化）](https://www.nowcoder.com/discuss/926272625410674688)追问：如何优化分布式推理中的 AllReduce 通信？】【[阿里巴巴（阿里云）- Agent Infra](https://www.nowcoder.com/discuss/926273487512113152)追问：如何优化分布式 AllReduce 通信？；如何平衡多机多卡推理中的通信与计算？】；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)
+> 来源：[阶跃星辰 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)、[快手 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)、[字节 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/b99b6a7c7ff54453a2451d43488ade5a)、[AI Infra 小厂面经](https://www.nowcoder.com/feed/main/detail/166e576d5afa4a298cf9492ed51bed04)、[数坤科技 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/f6b2716a6e1b4c0f96564ca06af3609b)、[阿里控股 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7d75c82afe80416ea8a489a18b79b144)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)【[华为 - 大模型算法岗（AI Infra / 训练优化）](https://www.nowcoder.com/discuss/926272625410674688)追问：如何优化分布式推理中的 AllReduce 通信？】【[阿里巴巴（阿里云）- Agent Infra](https://www.nowcoder.com/discuss/926273487512113152)追问：如何优化分布式 AllReduce 通信？；如何平衡多机多卡推理中的通信与计算？】；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)
 
 **新手答**：“All-Reduce 用 Ring，通信和反向计算异步执行就能隐藏开销。”
 
@@ -253,6 +259,22 @@ CPU 用较少但复杂的核心、较强缓存和分支预测换低延迟与通�
 
 ---
 
+## Q：SpMV 和 GEMM 的计算、访存特征有什么不同？优化方向如何选择？
+
+> 来源：[沐曦 AI 工程师一面](https://www.nowcoder.com/feed/main/detail/af4c228ca96f4f05b415f816d36a718c)；本轮追问：非序列特征为何要异构 FFN/QKV，序列特征为何可以同构？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；本轮追问：大矩阵 GEMM 在 DCU 上如何切分和实现？（[本轮追问](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)）；[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[中科芯 算子方向面试](https://www.nowcoder.com/feed/main/detail/5cbbfe5350b54cb98400bf13d45aea53)；[清微智能 高性能方向一面](https://www.nowcoder.com/feed/main/detail/d1a72fe70eb74446b8947a4648c7337a)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
+
+**新手答**：“GEMM 是稠密矩阵乘法，SpMV 是稀疏矩阵乘向量；前者算力密集，后者访存密集。”
+
+**高手答**：GEMM 的规则稠密布局允许分块复用 A/B Tile，具有较高算术强度，适合 Tensor Core、向量化、Shared Memory 和多级寄存器 Blocking；瓶颈可能随 Shape 从访存转为计算。SpMV 只处理非零元素，但 CSR/COO 等格式还要读取索引，访问 `x` 向量常不连续，每行非零数不均又会造成线程负载倾斜，因此通常受带宽、间接寻址和同步归约限制。
+
+SpMV 优化先按稀疏结构选格式和工作划分：规则块稀疏可用 BSR 提高向量化，极不均匀行要做分段或动态负载均衡，重排可能改善局部性但有预处理成本；GEMM 则围绕 Tile、布局、融合、Tensor Core 路径和寄存器压力调优。不能只比较 FLOPs，因为 SpMV 少算很多乘法，却可能为每个非零元素搬更多元数据。
+
+评测必须覆盖真实矩阵分布和多种 Shape，分别报告有效 GFLOPS、内存带宽、Load Balance、预处理时间和端到端延迟。若稀疏度不高或结构不适合硬件，稀疏实现可能比高效稠密 GEMM 更慢。
+
+**差距在哪**：新手只会按稀疏/稠密分类，高手能从算术强度、索引开销、负载不均和格式选择推导具体优化方向。
+
+---
+
 ## Q：MoE 的 Expert Parallel 如何做 Dispatch/Combine、负载均衡和通信优化？DeepEP/EPLB 分别解决什么问题？
 
 > 来源：[阿里 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/31edaaa47197404a8647601612312786)、[美团 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/c94734d67c9f461ab950bf1d800c5643)、[快手 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/12a74831ffa543cb9117c646faf214fd)、[vLLM/SGLang 小厂面经](https://www.nowcoder.com/feed/main/detail/c7eee5b04fb8424aa4847f0e21fab875)、[字节 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/eaea5cf9e9e44c5bb5fecf3f1d8243ce)、[阿里控股 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/7d75c82afe80416ea8a489a18b79b144)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)；[快手 AI Platform 技术面试](https://www.nowcoder.com/feed/main/detail/762f8d3c098c472cb0d4255d00bccdde)
@@ -284,22 +306,6 @@ Draft 模型先提出一段候选 Token，Target 模型用一次并行前向验�
 
 ---
 
-## Q：SpMV 和 GEMM 的计算、访存特征有什么不同？优化方向如何选择？
-
-> 来源：[沐曦 AI 工程师一面](https://www.nowcoder.com/feed/main/detail/af4c228ca96f4f05b415f816d36a718c)；本轮追问：非序列特征为何要异构 FFN/QKV，序列特征为何可以同构？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；本轮追问：大矩阵 GEMM 在 DCU 上如何切分和实现？（[本轮追问](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)）；[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[中科芯 算子方向面试](https://www.nowcoder.com/feed/main/detail/5cbbfe5350b54cb98400bf13d45aea53)；[清微智能 高性能方向一面](https://www.nowcoder.com/feed/main/detail/d1a72fe70eb74446b8947a4648c7337a)
-
-**新手答**：“GEMM 是稠密矩阵乘法，SpMV 是稀疏矩阵乘向量；前者算力密集，后者访存密集。”
-
-**高手答**：GEMM 的规则稠密布局允许分块复用 A/B Tile，具有较高算术强度，适合 Tensor Core、向量化、Shared Memory 和多级寄存器 Blocking；瓶颈可能随 Shape 从访存转为计算。SpMV 只处理非零元素，但 CSR/COO 等格式还要读取索引，访问 `x` 向量常不连续，每行非零数不均又会造成线程负载倾斜，因此通常受带宽、间接寻址和同步归约限制。
-
-SpMV 优化先按稀疏结构选格式和工作划分：规则块稀疏可用 BSR 提高向量化，极不均匀行要做分段或动态负载均衡，重排可能改善局部性但有预处理成本；GEMM 则围绕 Tile、布局、融合、Tensor Core 路径和寄存器压力调优。不能只比较 FLOPs，因为 SpMV 少算很多乘法，却可能为每个非零元素搬更多元数据。
-
-评测必须覆盖真实矩阵分布和多种 Shape，分别报告有效 GFLOPS、内存带宽、Load Balance、预处理时间和端到端延迟。若稀疏度不高或结构不适合硬件，稀疏实现可能比高效稠密 GEMM 更慢。
-
-**差距在哪**：新手只会按稀疏/稠密分类，高手能从算术强度、索引开销、负载不均和格式选择推导具体优化方向。
-
----
-
 ## Q：Prefill 与 Decode 的算子形态和瓶颈为何不同？Matmul、KV 传输和量化应如何分别优化？
 
 > 来源：[小马智行 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[阿里云 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/87e2d275ec62435ca036b6a99eb972be)、[荣耀 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/59dece94af144cba94157481f2e2b5ce)、[vLLM/SGLang 小厂面经](https://www.nowcoder.com/feed/main/detail/c7eee5b04fb8424aa4847f0e21fab875)、[腾讯 CDG AI Infra 面经](https://www.nowcoder.com/feed/main/detail/6bbfaca62dc64d45851f3ea6c48ff168)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)；[科大讯飞 推理工程部 AI Infra 一面](https://www.nowcoder.com/discuss/944283905056665600)
@@ -327,6 +333,38 @@ Prefill 一次处理多个输入 Token，矩阵通常更大、并行度更高，
 张量由 Storage、Shape、Stride 和 Offset 共同定义；Transpose 往往只改元数据，因此逻辑连续不等于物理连续。`view` 只有在现有 Stride 可表达目标形状时才能零拷贝，`reshape` 可能返回 View，也可能物化新内存；`contiguous()` 会按指定内存格式复制，能满足 Kernel 契约，但也可能引入昂贵搬运。布局选择要看算子的遍历维度、Warp 访问是否合并、向量化、Tensor Core/矩阵单元要求和上下游转换次数。NHWC/NCHW 没有脱离硬件与框架的固定胜负：应尽量让整段算子链保持兼容布局，并用 Profile 确认布局转换没有吞掉 Kernel 收益。
 
 **差距在哪**：新手背框架口诀，高手能从 Storage/Stride 推导零拷贝条件，并把布局选择放回完整算子链评估。
+
+---
+
+## Q：CUDA、Triton、CUTE 与 MLIR 分别位于什么抽象层？算子编译链和选型依据是什么？
+
+> 来源：[拼多多 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/9e1f4f4b8642496e85cf7802d03112df)、[小马智行 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[飞腾 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
+
+**新手答**：“CUDA 最底层、Triton 更简单、MLIR 是编译器，所以追求性能就手写 CUDA。”
+
+**高手答**：
+
+这些概念不在同一维度。CUDA C++ 让开发者显式控制线程、内存和同步，通常经前端编译到 PTX，再由工具链生成目标 GPU 指令；Triton 是面向并行张量程序的 DSL，由编译器完成一部分映射与优化；CUTE 提供更细的 Layout、Tile 和数据搬运组合抽象，可服务高性能 Kernel 构建；MLIR 则是一套多层中间表示与 Pass 基础设施，常用于连接图级、算子级和硬件级降级。选型要同时看目标硬件、算子规则性、动态 Shape、已有 Kernel、性能差距、调试可观测性和维护成本。高层 DSL 达不到目标时再逐层下沉，并用同一正确性与基准口径比较。
+
+**追问补充**：以 PyTorch 2.9 的 torch.compile 路径为例：TorchDynamo 捕获 FX 图，训练场景由 AOT Autograd 处理反向图，默认后端 TorchInductor 再生成目标执行代码；其他后端、graph break和动态shape可能改变路径。（[PyTorch 编译文档](https://docs.pytorch.org/docs/2.9/torch.compiler.html)）不能概括成“PyTorch必经MLIR”，也不能把图捕获、图级融合与手写底层kernel当作同一层优化。是否加速要测目标shape、编译开销与端到端收益。
+
+**追问补充**：让模型写 Triton 时提供输入形状、步长、数据类型、误差容限和参考实现。先测非整块长度、非连续输入和边界值，再和参考库比较预热后的延迟。[Triton 向量加法示例](https://triton-lang.org/main/getting-started/tutorials/01-vector-add.html)展示了尾块掩码。
+
+**差距在哪**：新手把工具排成高低级排名，高手理解编译链、控制权和工程成本之间的交换关系。
+
+---
+
+## Q：CUDA Graph 为什么能降低推理开销？为什么可能额外占显存，Prefill 与 Decode 哪个阶段更适合？
+
+> 来源：[小马智行 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
+
+**新手答**：“CUDA Graph 把多个 Kernel 合并起来，所以执行更快，通常用于 Decode。”
+
+**高手答**：
+
+CUDA Graph 不是算子融合，而是先捕获一段 Kernel、Memcpy 和依赖关系，再低开销重复提交，主要减少 CPU Launch、框架调度和同步间隙。Decode 每轮形状和执行拓扑较稳定，且小 Kernel 多，通常更容易从重放获益；Prefill 的长度和 Batch 变化大，可能要按 Shape 分桶、填充，或回退 Eager。额外显存常来自捕获期的稳定地址、私有内存池、不同 Shape 的多份 Graph 以及为最大形状预留的张量。是否值得使用要比较捕获/预热成本、命中率、显存水位和端到端 TPOT，而不是只看单次 Kernel 时间；具体捕获限制以 CUDA 与推理框架版本为准。
+
+**差距在哪**：新手把 Graph 误解成 Fusion，高手能说明它优化的是提交路径，并量化动态形状和显存代价。
 
 ---
 
@@ -423,20 +461,6 @@ PD 分离的目标是减少长 Prefill 对 Decode TPOT 的干扰，并让两类�
 
 ---
 
-## Q：CUDA Graph 为什么能降低推理开销？为什么可能额外占显存，Prefill 与 Decode 哪个阶段更适合？
-
-> 来源：[小马智行 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[爱奇艺 AI 平台研发面经](https://www.nowcoder.com/discuss/918635351327924224)
-
-**新手答**：“CUDA Graph 把多个 Kernel 合并起来，所以执行更快，通常用于 Decode。”
-
-**高手答**：
-
-CUDA Graph 不是算子融合，而是先捕获一段 Kernel、Memcpy 和依赖关系，再低开销重复提交，主要减少 CPU Launch、框架调度和同步间隙。Decode 每轮形状和执行拓扑较稳定，且小 Kernel 多，通常更容易从重放获益；Prefill 的长度和 Batch 变化大，可能要按 Shape 分桶、填充，或回退 Eager。额外显存常来自捕获期的稳定地址、私有内存池、不同 Shape 的多份 Graph 以及为最大形状预留的张量。是否值得使用要比较捕获/预热成本、命中率、显存水位和端到端 TPOT，而不是只看单次 Kernel 时间；具体捕获限制以 CUDA 与推理框架版本为准。
-
-**差距在哪**：新手把 Graph 误解成 Fusion，高手能说明它优化的是提交路径，并量化动态形状和显存代价。
-
----
-
 ## Q：AIOps 如何结合告警、Metrics、Logs、Trace 和服务拓扑完成证据驱动的 RCA，并安全执行自动处置？
 
 > 来源：阿里 Agent Infra 一面题库；[小米--后端--二面](https://www.nowcoder.com/discuss/929769764719775744)；[网易互娱 AI应用开发 日常实习](https://www.nowcoder.com/feed/main/detail/683ffea1ead24f8d8539f6bab3b7b361)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)
@@ -461,19 +485,19 @@ RCA 层应输出带证据的候选列表，而不是一句确定性结论：哪�
 
 ---
 
-## Q：CUDA、Triton、CUTE 与 MLIR 分别位于什么抽象层？算子编译链和选型依据是什么？
+## Q：GPU 峰值性能、计算单元与寄存器等硬件参数如何影响算子性能？
 
-> 来源：[拼多多 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/9e1f4f4b8642496e85cf7802d03112df)、[小马智行 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/0e543b8a02b84b05950e55851687450f)、[飞腾 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)
+> 来源：[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)；[1015 摩尔线程一面（AI 算子库及高性能计算工程师）](https://www.nowcoder.com/feed/main/detail/8f03623a522e4c75a6391f9d3f721c7f)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
-**新手答**：“CUDA 最底层、Triton 更简单、MLIR 是编译器，所以追求性能就手写 CUDA。”
+**新手答**：“峰值算力、计算单元数量和寄存器容量会影响并行度、吞吐量及算子能否高效运行。”
 
 **高手答**：
 
-这些概念不在同一维度。CUDA C++ 让开发者显式控制线程、内存和同步，通常经前端编译到 PTX，再由工具链生成目标 GPU 指令；Triton 是面向并行张量程序的 DSL，由编译器完成一部分映射与优化；CUTE 提供更细的 Layout、Tile 和数据搬运组合抽象，可服务高性能 Kernel 构建；MLIR 则是一套多层中间表示与 Pass 基础设施，常用于连接图级、算子级和硬件级降级。选型要同时看目标硬件、算子规则性、动态 Shape、已有 Kernel、性能差距、调试可观测性和维护成本。高层 DSL 达不到目标时再逐层下沉，并用同一正确性与基准口径比较。
+峰值性能是理论上限，通常由计算单元数量、时钟频率和每周期指令能力决定，但算子实际性能还受访存带宽、缓存命中率、数据类型、并行度和控制流影响。计算单元越多不等于一定越快：小规模或低算术强度算子可能受内存限制，无法填满硬件。寄存器决定线程可保存的局部状态；单线程寄存器使用过多会降低 occupancy，甚至触发溢出到 local memory，使用过少又可能增加重复计算或访存。工程上应结合算子形状、线程块配置、共享内存和融合策略分析。验证时用 profiler 查看计算吞吐、带宽、occupancy、寄存器使用和 stall 原因，并与理论 roofline 或基准结果对照。主要权衡是寄存器、共享内存占用与并发度之间的平衡，不能只看厂商标称峰值。
 
-**追问补充**：以 PyTorch 2.9 的 torch.compile 路径为例：TorchDynamo 捕获 FX 图，训练场景由 AOT Autograd 处理反向图，默认后端 TorchInductor 再生成目标执行代码；其他后端、graph break和动态shape可能改变路径。（[PyTorch 编译文档](https://docs.pytorch.org/docs/2.9/torch.compiler.html)）不能概括成“PyTorch必经MLIR”，也不能把图捕获、图级融合与手写底层kernel当作同一层优化。是否加速要测目标shape、编译开销与端到端收益。
+**追问补充**：CUDA 可结合编译器的寄存器使用报告、Nsight Compute 的 Kernel Launch Statistics 和反汇编核对；HIP 则检查 hipcc 编译输出、目标代码反汇编及 profiler 资源指标。学习 CUTLASS、Triton 等开源实现时，应对照其分块、流水和访存策略，用同一 Shape 做带宽、计算吞吐和 occupancy 对比验证。
 
-**差距在哪**：新手把工具排成高低级排名，高手理解编译链、控制权和工程成本之间的交换关系。
+**差距在哪**：浅层回答只会罗列硬件参数，深入回答还应说明计算瓶颈、资源竞争、性能上限与 profiler 验证方法。
 
 ---
 
@@ -495,38 +519,9 @@ KV Cache 的“命中率”需先定义口径：前缀缓存通常按可复用 t
 
 ---
 
-## Q：DeepSpeed ZeRO 的三个阶段分别做什么？
-
-> 来源：[本轮面经（文章 185）](https://www.nowcoder.com/discuss/926467109717118976)；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)
-
-**新手答**：“Stage 1、2、3 逐步切分优化器、梯度和参数。”
-
-**高手答**：[DeepSpeed ZeRO 文档](https://www.deepspeed.ai/tutorials/zero/)所述的分片策略可减少数据并行下的冗余：Stage 1 分片 optimizer states，Stage 2 再分片 gradients，Stage 3 连 parameters 也分片，前向/反向需要按需 gather。Stage 越高通常显存节省越多，但通信、参数管理和 checkpoint 复杂度也会上升；选择要结合模型规模、GPU 显存、互联带宽、micro-batch、激活重计算和吞吐 SLO。还要确认 offload、参数持久化、保存/恢复和第三方算子兼容性，不能只按“Stage 3 最好”决策。
-
-**差距在哪**：新手只背三阶段顺序，高手能说明分片对象、通信代价和选型边界。
-
----
-
-
-## Q：GPU 峰值性能、计算单元与寄存器等硬件参数如何影响算子性能？
-
-> 来源：[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)；[1015 摩尔线程一面（AI 算子库及高性能计算工程师）](https://www.nowcoder.com/feed/main/detail/8f03623a522e4c75a6391f9d3f721c7f)
-
-**新手答**：“峰值算力、计算单元数量和寄存器容量会影响并行度、吞吐量及算子能否高效运行。”
-
-**高手答**：
-
-峰值性能是理论上限，通常由计算单元数量、时钟频率和每周期指令能力决定，但算子实际性能还受访存带宽、缓存命中率、数据类型、并行度和控制流影响。计算单元越多不等于一定越快：小规模或低算术强度算子可能受内存限制，无法填满硬件。寄存器决定线程可保存的局部状态；单线程寄存器使用过多会降低 occupancy，甚至触发溢出到 local memory，使用过少又可能增加重复计算或访存。工程上应结合算子形状、线程块配置、共享内存和融合策略分析。验证时用 profiler 查看计算吞吐、带宽、occupancy、寄存器使用和 stall 原因，并与理论 roofline 或基准结果对照。主要权衡是寄存器、共享内存占用与并发度之间的平衡，不能只看厂商标称峰值。
-
-**追问补充**：CUDA 可结合编译器的寄存器使用报告、Nsight Compute 的 Kernel Launch Statistics 和反汇编核对；HIP 则检查 hipcc 编译输出、目标代码反汇编及 profiler 资源指标。学习 CUTLASS、Triton 等开源实现时，应对照其分块、流水和访存策略，用同一 Shape 做带宽、计算吞吐和 occupancy 对比验证。
-
-**差距在哪**：浅层回答只会罗列硬件参数，深入回答还应说明计算瓶颈、资源竞争、性能上限与 profiler 验证方法。
-
----
-
 ## Q：Nsight Compute（ncu）和 Nsight Systems（nsys）有什么区别？分别适合分析什么问题？
 
-> 来源：[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)
+> 来源：[0921 新紫光一面（算子工程师）](https://www.nowcoder.com/feed/main/detail/3c301f1ae6594998aedb25dcd98b7a1b)；[清微智能 AI 应用软件开发一面（偏编译器）](https://www.nowcoder.com/discuss/944964515630768128)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
 **新手答**：“nsys 主要看整个系统和 CPU、GPU 的时间线，ncu 主要深入分析单个 CUDA kernel 的性能指标。”
 
@@ -540,7 +535,7 @@ nsys 是系统级时间线工具，适合观察 CPU 线程、进程、CUDA API�
 
 ## Q：SIMD 与 RVV 向量化计算如何处理尾部元素？
 
-> 来源：[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[1015 摩尔线程一面（AI 算子库及高性能计算工程师）](https://www.nowcoder.com/feed/main/detail/8f03623a522e4c75a6391f9d3f721c7f)
+> 来源：[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[1015 摩尔线程一面（AI 算子库及高性能计算工程师）](https://www.nowcoder.com/feed/main/detail/8f03623a522e4c75a6391f9d3f721c7f)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
 **新手答**：“尾部元素通常用掩码计算，或改用标量循环处理，避免访问越界和无效结果。”
 
@@ -551,6 +546,35 @@ nsys 是系统级时间线工具，适合观察 CPU 线程、进程、CUDA API�
 **追问补充**：应检查编译器优化报告与反汇编，确认实际生成目标平台的向量访存及算术指令，并排查别名、边界、对齐和编译选项限制；再用相同工作负载验证吞吐。向量化收益不是仅凭源码判断，相关诊断方法见 [LLVM 向量化指南](https://llvm.org/docs/Vectorizers.html)。
 
 **差距在哪**：浅层回答只会说“补零或忽略”，面试官更关注掩码对内存安全和结果语义的影响，以及固定宽SIMD与RVV尾处理机制的区别。
+
+## Q：CUDA Stream 的执行原理是什么？多 Stream 如何并发、同步与调度？
+
+> 来源：[曦望 高性能异构计算研究员一面](https://www.nowcoder.com/feed/main/detail/caed883d565f427ba54e2fb5ffafe50f)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
+
+**新手答**：“Stream是GPU任务队列，同一队列按顺序执行，不同队列在资源允许时可能并发。”
+
+**高手答**：
+
+CUDA Stream把Kernel、拷贝等操作组织成有序队列：同一Stream内按提交顺序建立依赖，不同Stream之间若有数据依赖，需要用Event或其它同步机制显式表达。[NVIDIA异步执行文档](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html)同时指出，多Stream只是允许重叠，是否真正并发取决于硬件能力、资源占用和依赖；异步API返回也不代表任务已经完成。
+
+应区分legacy default stream、per-thread default stream及显式创建的stream，尤其核对默认流的隐式同步和non-blocking标志。传输与计算重叠还要看copy engine、锁页主机内存、独立缓冲区和事件顺序。优先级只是调度提示，不能用它保证跨流先后或抢占。实践中先画数据依赖，尽量用局部Event等待而非每步device同步，再通过timeline确认重叠；测试还须覆盖提前复用缓冲区、资源不足和取消清理，不能靠“跑得快”判断没有竞争。
+
+**追问补充**：不同流只提供并发机会。先把真正的数据依赖用事件表达，再比较串行总耗时和并发完成两项工作的实际耗时。单个内核吃满带宽或寄存器时，时间线重叠仍可能更慢。可按输入形状实测是否并发，不用固定份额猜测。见 [CUDA 异步执行指南](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html)。
+
+**差距在哪**：应解释队列顺序、跨流依赖和实际并发条件；API异步、优先级和正确性保证是不同概念。
+
+## Q：DeepSpeed ZeRO 的三个阶段分别做什么？
+
+> 来源：[本轮面经（文章 185）](https://www.nowcoder.com/discuss/926467109717118976)；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)
+
+**新手答**：“Stage 1、2、3 逐步切分优化器、梯度和参数。”
+
+**高手答**：[DeepSpeed ZeRO 文档](https://www.deepspeed.ai/tutorials/zero/)所述的分片策略可减少数据并行下的冗余：Stage 1 分片 optimizer states，Stage 2 再分片 gradients，Stage 3 连 parameters 也分片，前向/反向需要按需 gather。Stage 越高通常显存节省越多，但通信、参数管理和 checkpoint 复杂度也会上升；选择要结合模型规模、GPU 显存、互联带宽、micro-batch、激活重计算和吞吐 SLO。还要确认 offload、参数持久化、保存/恢复和第三方算子兼容性，不能只按“Stage 3 最好”决策。
+
+**差距在哪**：新手只背三阶段顺序，高手能说明分片对象、通信代价和选型边界。
+
+---
+
 
 ## Q：AI Infra 和 Agent Infra 有什么区别？
 
@@ -686,20 +710,6 @@ Checkpoint 不只是模型权重，还可能包含 Optimizer、Scheduler、随�
 
 ---
 
-## Q：CUDA Stream 的执行原理是什么？多 Stream 如何并发、同步与调度？
-
-> 来源：[曦望 高性能异构计算研究员一面](https://www.nowcoder.com/feed/main/detail/caed883d565f427ba54e2fb5ffafe50f)
-
-**新手答**：“Stream是GPU任务队列，同一队列按顺序执行，不同队列在资源允许时可能并发。”
-
-**高手答**：
-
-CUDA Stream把Kernel、拷贝等操作组织成有序队列：同一Stream内按提交顺序建立依赖，不同Stream之间若有数据依赖，需要用Event或其它同步机制显式表达。[NVIDIA异步执行文档](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html)同时指出，多Stream只是允许重叠，是否真正并发取决于硬件能力、资源占用和依赖；异步API返回也不代表任务已经完成。
-
-应区分legacy default stream、per-thread default stream及显式创建的stream，尤其核对默认流的隐式同步和non-blocking标志。传输与计算重叠还要看copy engine、锁页主机内存、独立缓冲区和事件顺序。优先级只是调度提示，不能用它保证跨流先后或抢占。实践中先画数据依赖，尽量用局部Event等待而非每步device同步，再通过timeline确认重叠；测试还须覆盖提前复用缓冲区、资源不足和取消清理，不能靠“跑得快”判断没有竞争。
-
-**差距在哪**：应解释队列顺序、跨流依赖和实际并发条件；API异步、优先级和正确性保证是不同概念。
-
 ## Q：模型预加载如何实现？如何减少模型加载时间和显存抖动？
 
 > 来源：[曦望 AI Platform 二面](https://www.nowcoder.com/feed/main/detail/b46f3f7761a04a3ea9070c60116f75db)
@@ -713,6 +723,38 @@ CUDA Stream把Kernel、拷贝等操作组织成有序队列：同一Stream内按
 为减少显存抖动，应限制并发加载数，避免多个副本同时执行 CPU 到 GPU 的迁移，必要时采用分片、分阶段迁移和固定的显存预算；warmup 应覆盖代表性输入、编译或 kernel 缓存路径，readiness 只有在权重、设备、依赖和探活请求均可用后才放量。要分别记录下载、解析、权重映射、迁移、warmup、首次请求延迟、峰值 CPU/显存和并发启动行为。滚动发布时可先启动预加载副本，再切流并保留回滚；若共享缓存失效或设备不足，应限流、重试并避免无限等待。
 
 **差距在哪**：需要区分下载、权重加载、设备迁移、预热和就绪门禁，并检查并发启动时的峰值资源。
+
+## Q：im2col 如何把卷积转成矩阵乘？为什么不一定要真正展开输入？
+
+> 来源：[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
+
+**新手答**：“把图片拉平后调用一次矩阵乘。”
+
+**高手答**：
+
+对每个输出位置，把对应的输入窗口按通道和空间位置展开为一行。若有 P 个输出位置，卷积核为 R×S、输入通道为 C，每行有 R×S×C 个元素。再将每个输出通道的卷积核铺成一列，矩阵乘得到各位置各通道的结果。
+
+相邻窗口共享像素，显式展开会重复读写。比如步长 1 的 3×3 卷积，内部像素可以出现在九个窗口里。[CUTLASS 卷积说明](https://docs.nvidia.com/cutlass/latest/media/docs/cpp/implicit_gemm_convolution.html)介绍的隐式 GEMM 在加载分块时形成所需片段。比较两者时把展开时间、临时空间和边界处理一起算进去。
+
+**差距在哪**：数学上等价不代表内存访问成本也相同。
+
+---
+
+## Q：多路相机如何在边缘设备上分配推理任务、对齐结果并降级？
+
+> 来源：[联芸科技二面](https://www.nowcoder.com/feed/main/detail/28c529a309df4662afd07393dc13aa3a)
+
+**新手答**：“每路起一个线程，收到几个结果就合并几个。”
+
+**高手答**：
+
+按分辨率、帧率、解码和模型开销压测每台设备，再按负载与视野重叠分配相机。每帧带采集时间、相机 ID 和序号，接收时刻只用于估算传输延迟。按允许的时间差聚合，超过窗口则标缺失，不能拿旧帧假装同步。
+
+采集、预处理、推理和融合用有界队列分开。用 [V4L2 映射缓冲区](https://docs.kernel.org/userspace-api/media/v4l/mmap.html)减少拷贝时仍要验证设备能否直接访问、异步读取何时完成。视角冲突先核对标定和时间误差，掉线则缩小有效覆盖范围并报告置信度变化。
+
+**差距在哪**：看每帧从采集到决策的年龄和有效覆盖率，而不只看每秒处理多少帧。
+
+---
 
 ## Q：GPU 调度和普通 CPU 调度有什么不同？
 

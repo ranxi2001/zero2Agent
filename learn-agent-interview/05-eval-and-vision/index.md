@@ -50,27 +50,9 @@ eyebrow: Agent 面试通关 / 05
 
 ---
 
-### Q：在你看来，当前阻碍 Agent 大规模落地的最大挑战是什么？
-
-> 来源：腾讯 Agent 岗终面【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：当前 Agent 系统面临的最大工程挑战是什么（上下文、工具、规划）？】；[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)
-
-**新手答**：“成本高，效果不稳定。”
-
-**高手答**：
-
-是**“可控性”与“能力”的权衡困境**。
-
-要它强大，就得给它灵活性和自主权，但这就引入了不可控风险。锁死它的行为，又容易把它变成流程固定的“智障脚本”。
-
-我们的实践是：在核心业务逻辑层用**状态机保证主干流程正确**，在具体的“思考”环节给予模型在**安全沙盒内的最大自由**。同时，投入重兵建设评估、监控、干预体系，用大量测试用例和线上监控，像训警犬一样，明确告诉模型什么能做、什么绝不能做，逐步对齐。
-
-**差距在哪**：新手的回答是事实陈述——“成本高、效果不稳定”谁都知道。高手把问题抽象成了一个**设计权衡**（可控性 vs 能力），并给出了自己的解法。面试官问这种开放题，考的不是“正确答案”（没有正确答案），而是“你对这个领域的思考深度”和“你有没有自己的方法论”。
-
----
-
 ### Q：如何对 Agent 记忆系统的效果进行量化评估？
 
-> 来源：后端 AI 八股 / Memory 系统；本轮追问：粗排和精排之间的一致性具体指什么？如何进行评估？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：所以是理论分析，还是有实验评估？（[本轮追问](https://www.nowcoder.com/feed/main/detail/46556042061840eca6af69727e72909c)）；[小厂智能体凉经](https://www.nowcoder.com/feed/main/detail/d78471d0602c46d89795594f12a8995d)
+> 来源：后端 AI 八股 / Memory 系统；本轮追问：粗排和精排之间的一致性具体指什么？如何进行评估？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：所以是理论分析，还是有实验评估？（[本轮追问](https://www.nowcoder.com/feed/main/detail/46556042061840eca6af69727e72909c)）；[小厂智能体凉经](https://www.nowcoder.com/feed/main/detail/d78471d0602c46d89795594f12a8995d)；[知驿科技 Agent Memory 与协作算法实习面试](https://www.nowcoder.com/discuss/952322951062331392)
 
 **新手答**：“看记忆召回率。”
 
@@ -101,10 +83,30 @@ eyebrow: Agent 面试通关 / 05
 
 最容易被忽视的是**离线指标好但在线效果差**的情况——检索 Recall 很高，但模型可能检索到了正确记忆却完全忽略它，这在离线 Recall 上看不出来，只有在线的 Task Success Rate 和 Negative Feedback Rate 才能暴露。
 
+**追问补充**：构造跨会话的写入、纠正、干扰、延迟提问和撤回链。分别查应该记住的事实、已经作废的旧值和从未提供的信息，按间隔轮数报告命中、误用和错误记忆率。
+
 **差距在哪**：新手只看检索维度。高手把评估拆成离线（Precision/Recall/ROUGE）和在线（Task Success Rate/Engagement/Negative Feedback）两大类，且指出“离线指标好不等于在线效果好”这个容易被忽视的盲区。面试官考的是你有没有端到端评估记忆系统的方法论。
 
 ---
 
+
+### Q：在你看来，当前阻碍 Agent 大规模落地的最大挑战是什么？
+
+> 来源：腾讯 Agent 岗终面【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：当前 Agent 系统面临的最大工程挑战是什么（上下文、工具、规划）？】；[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)
+
+**新手答**：“成本高，效果不稳定。”
+
+**高手答**：
+
+是**“可控性”与“能力”的权衡困境**。
+
+要它强大，就得给它灵活性和自主权，但这就引入了不可控风险。锁死它的行为，又容易把它变成流程固定的“智障脚本”。
+
+我们的实践是：在核心业务逻辑层用**状态机保证主干流程正确**，在具体的“思考”环节给予模型在**安全沙盒内的最大自由**。同时，投入重兵建设评估、监控、干预体系，用大量测试用例和线上监控，像训警犬一样，明确告诉模型什么能做、什么绝不能做，逐步对齐。
+
+**差距在哪**：新手的回答是事实陈述——“成本高、效果不稳定”谁都知道。高手把问题抽象成了一个**设计权衡**（可控性 vs 能力），并给出了自己的解法。面试官问这种开放题，考的不是“正确答案”（没有正确答案），而是“你对这个领域的思考深度”和“你有没有自己的方法论”。
+
+---
 
 ### Q：你觉得 Agent 在线上最难监控的指标是什么？
 
@@ -227,7 +229,7 @@ AI 工具最大的帮助不是“快”，而是**降低了探索未知领域的
 
 ### Q：你会怎么给 Agent 建立评测体系？只看最终成功率为什么不够？
 
-> 来源：Agent 开发面试 30 题 / [阿里淘天一面](https://www.nowcoder.com/feed/main/detail/a32b3c75644e4994933a38e1dfb16bc1) / [蚂蚁 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/39451cad5d2245b491d16778f2a9ca01) / [字节 AI Agent 研发一面](https://www.nowcoder.com/feed/main/detail/2ba7e96d48634777990b28c2cb322f40) / [中兴软开一面](https://www.nowcoder.com/feed/main/detail/0b39815babfb47108464ffabdf929eba) / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880)【[MiniMax - 大模型算法岗（后训练 / SFT / RL）](https://www.nowcoder.com/discuss/926272883872075776)追问：如何评测 Agent 的工具调用能力并构建评测集？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：有没有做过 Agent 评测相关工作？】【[pdd agent二面](https://www.nowcoder.com/feed/main/detail/f5e7351df8364147ac8da085b99d9d18)追问：Agent评测体系，测试用例覆盖范围？】；[8.25 小红书实习 AI全栈开发实习一面挂凉经](https://www.nowcoder.com/feed/main/detail/c712eda7fbf44ba69835b6dd2ff7fc4c)；[小米--后端--二面](https://www.nowcoder.com/discuss/929769764719775744)；本轮追问：你项目中提到测试用例90%的成功率，该数据如何统计？剩余失败的原因是什么？（[4399-agent开发面经](https://www.nowcoder.com/feed/main/detail/b040e00a505344deac8f0d2b4968b171)）；本轮追问：如何衡量不同 Coding Agent 或不同 Agent 调度方案的好坏？ / 你对 Sub-agent 做了哪些评测？优化的指标是什么？（[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)）；[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)；本轮追问：单 Agent 和多 Agent 做过对照评测吗？（[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)）；[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)；本轮追问：迭代后怎么验证效果？（回归评测、能力评测、灰度、影子 case） / 评测中如果出现“小层面提优、大方向负优化”怎么办？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；本轮追问：你写了测试集，怎么来的？有什么效果？后续测试集有没有回归调优？（[携程agent开发一面](https://www.nowcoder.com/feed/main/detail/0d590f82f4f243b180ee923860010b94)）；本轮追问：评测过程中会记录哪些 Trace 数据？使用了哪些确定性指标？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[10.8 pdd秋招 agent 一面](https://www.nowcoder.com/feed/main/detail/b7c5a262265f41e6ab95c008f7dd31de)；[小鹏AI安全一面（10.8）](https://www.nowcoder.com/feed/main/detail/b370dc556c924fa6a2dedc5e1128085d)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[顺丰科技27届AI开发工程师 一面面经](https://www.nowcoder.com/feed/main/detail/463a64c7df7e4efaac8c6ad32648b454)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)；[网易云音乐全栈三面，只问项目。。](https://www.nowcoder.com/feed/main/detail/f777113fd1644e55a1b53270dd27d49f)；[阿里云 AI 评测工程师 MaaS 评测 二面](https://www.nowcoder.com/feed/main/detail/2cce296790c846ef8ddf4a1e657045fc)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：Agent 开发面试 30 题 / [阿里淘天一面](https://www.nowcoder.com/feed/main/detail/a32b3c75644e4994933a38e1dfb16bc1) / [蚂蚁 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/39451cad5d2245b491d16778f2a9ca01) / [字节 AI Agent 研发一面](https://www.nowcoder.com/feed/main/detail/2ba7e96d48634777990b28c2cb322f40) / [中兴软开一面](https://www.nowcoder.com/feed/main/detail/0b39815babfb47108464ffabdf929eba) / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880)【[MiniMax - 大模型算法岗（后训练 / SFT / RL）](https://www.nowcoder.com/discuss/926272883872075776)追问：如何评测 Agent 的工具调用能力并构建评测集？】【[作业帮秋招一面](https://www.nowcoder.com/feed/main/detail/c86c7591ba9d47b696774ddb48cdc9cb)追问：有没有做过 Agent 评测相关工作？】【[pdd agent二面](https://www.nowcoder.com/feed/main/detail/f5e7351df8364147ac8da085b99d9d18)追问：Agent评测体系，测试用例覆盖范围？】；[8.25 小红书实习 AI全栈开发实习一面挂凉经](https://www.nowcoder.com/feed/main/detail/c712eda7fbf44ba69835b6dd2ff7fc4c)；[小米--后端--二面](https://www.nowcoder.com/discuss/929769764719775744)；本轮追问：你项目中提到测试用例90%的成功率，该数据如何统计？剩余失败的原因是什么？（[4399-agent开发面经](https://www.nowcoder.com/feed/main/detail/b040e00a505344deac8f0d2b4968b171)）；本轮追问：如何衡量不同 Coding Agent 或不同 Agent 调度方案的好坏？ / 你对 Sub-agent 做了哪些评测？优化的指标是什么？（[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)）；[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)；本轮追问：单 Agent 和多 Agent 做过对照评测吗？（[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)）；[【社招】腾讯二面面经](https://www.nowcoder.com/feed/main/detail/12b18eae310d4b7eadd896aef7f4a712)；本轮追问：迭代后怎么验证效果？（回归评测、能力评测、灰度、影子 case） / 评测中如果出现“小层面提优、大方向负优化”怎么办？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；本轮追问：你写了测试集，怎么来的？有什么效果？后续测试集有没有回归调优？（[携程agent开发一面](https://www.nowcoder.com/feed/main/detail/0d590f82f4f243b180ee923860010b94)）；本轮追问：评测过程中会记录哪些 Trace 数据？使用了哪些确定性指标？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[10.8 pdd秋招 agent 一面](https://www.nowcoder.com/feed/main/detail/b7c5a262265f41e6ab95c008f7dd31de)；[小鹏AI安全一面（10.8）](https://www.nowcoder.com/feed/main/detail/b370dc556c924fa6a2dedc5e1128085d)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[顺丰科技27届AI开发工程师 一面面经](https://www.nowcoder.com/feed/main/detail/463a64c7df7e4efaac8c6ad32648b454)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)；[网易云音乐全栈三面，只问项目。。](https://www.nowcoder.com/feed/main/detail/f777113fd1644e55a1b53270dd27d49f)；[阿里云 AI 评测工程师 MaaS 评测 二面](https://www.nowcoder.com/feed/main/detail/2cce296790c846ef8ddf4a1e657045fc)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)；[面壁智能大模型评测算法实习二面](https://www.nowcoder.com/feed/main/detail/1cee5bf1915d42f091054916b4022650)；[面壁智能大模型评测算法实习一面](https://www.nowcoder.com/discuss/954395043299590144)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)；[科大讯飞一面](https://www.nowcoder.com/feed/main/detail/36f79403b25b4ae8afa08de37625bba5)；[知驿科技 Agent Memory 与协作算法实习面试](https://www.nowcoder.com/discuss/952322951062331392)
 
 **新手答**：“设计一批测试用例，看通过率。”
 
@@ -291,6 +293,8 @@ Trace 至少记录请求、状态转移、模型与工具版本、工具参数�
 **追问补充**：新版替换旧版应先锁定共同回归集、留出集和相同预算，比较任务成功、关键硬约束、成本延迟及高风险失败，设定不可退化门槛，再经影子流量、灰度和回滚观察。固定流程缺失通常源于用例归属、版本锁定、评分器和发布门禁责任不清；可由业务提供模板与日志样本，工程补齐脱敏、可复现环境和断言，评测团队维护量表、复核和入库。
 
 **追问补充**：正常任务通过率与误拒率应按任务分层统计，并明确分母、判定规则、运行次数和版本环境；没有真实埋点时不能直接报具体数字。通过率统计满足目标且无硬性违规的任务，误拒率统计本应完成却被拒答或转人工的任务，并用固定回归集和留出集复核。
+
+**追问补充**：比较两套架构时固定任务、可见工具、超时和预算，逐题配对。各场景分别报告通过率与失败原因，再按预先确定的流量权重汇总；低频高损失错误单列，不能被多数简单任务抵消。
 
 **差距在哪**：新手只看成功率。高手建立了四维评测体系（效果/效率/鲁棒性/过程质量），且指出过程质量是最容易被忽视的维度。面试官考的是你有没有“评测驱动优化”的工程方法论。
 
@@ -435,7 +439,7 @@ repo + base_commit + issue_text
 
 ### Q：了解最近 AI 的新方向吗？
 
-> 来源：蚂蚁集团一面；[本轮来源](https://www.nowcoder.com/feed/main/detail/022ab580ee68432daf536a939e86aefa)；本轮追问：你看过 DeepSeek 最近发布的相关 Agent 产品吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)）；[9.15 小红书 AI应用研发 一面](https://www.nowcoder.com/discuss/929475914579136512)；[小天才ai应用开发一面10.21](https://www.nowcoder.com/discuss/942444785531473920)
+> 来源：蚂蚁集团一面；[本轮来源](https://www.nowcoder.com/feed/main/detail/022ab580ee68432daf536a939e86aefa)；本轮追问：你看过 DeepSeek 最近发布的相关 Agent 产品吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)）；[9.15 小红书 AI应用研发 一面](https://www.nowcoder.com/discuss/929475914579136512)；[小天才ai应用开发一面10.21](https://www.nowcoder.com/discuss/942444785531473920)；[华为 AI 应用三面](https://www.nowcoder.com/feed/main/detail/6003e1c10fc14b82a8c4a759983784d2)
 
 **新手答**：“大模型越来越强了，能写代码能画图。”
 
@@ -472,6 +476,38 @@ Agent 生态从“各家自己造轮子”走向协议标准化。MCP 解决了 
 ---
 
 
+### Q：要把 Agent 真正上线到生产环境，你认为最容易被低估的三个风险点是什么？
+
+> 来源：Agent 开发面试 30 题；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)
+
+**新手答**：“成本、延迟、准确率。”
+
+**高手答**：
+
+成本、延迟、准确率是**所有人都知道的风险**，恰恰因为人人都知道，反而不会被低估。真正被低估的风险是那些**在 Demo 阶段看不到、上线后才暴露**的：
+
+**1. 长尾输入的不可控行为**
+
+测试集覆盖不了所有用户输入。总有 5% 的用户会问出你从没想过的问题——模型可能给出荒谬的回答、陷入死循环、或者触发不该调用的工具。长尾问题的危害不是频率高，而是**一个恶性案例就能毁掉产品口碑**。
+
+防范：上线初期必须有**人工审核 + 实时告警**，对异常执行模式（步数过多、工具调用异常、输出过长）即时报警。
+
+**2. 状态漂移——系统跑着跑着就“变味”了**
+
+模型版本更新、外部 API 返回格式微调、知识库内容更新——任何一个上游变化都可能让 Agent 行为悄悄偏移。不像传统软件的 bug 有明确的报错，状态漂移是**渐变的、静默的**，可能跑了两周才有人发现“最近回答质量好像下降了”。
+
+防范：建立**持续评测管线**——每天自动跑核心评测集，指标下降立刻告警，不等用户投诉。
+
+**3. 隐式依赖链断裂**
+
+Agent 的正确运行依赖一条长长的隐式链路：模型 API 稳定 → Embedding 服务可用 → 向量库正常 → 外部工具 API 不变 → 知识库内容准确。任何一环断裂都会导致问题，但**故障表现往往和根因相距甚远**——知识库更新了一个错误文档，表现出来是“Agent 给了错误建议”，中间隔了检索、排序、生成三个环节。
+
+防范：对所有外部依赖做**健康检查和变更监控**，知识库更新后自动触发回归测试。
+
+**差距在哪**：新手列的都是显而易见的风险。高手指出了三个“Demo 阶段看不到、上线后才暴露”的隐性风险——长尾输入、状态漂移、隐式依赖链断裂，且每个都有具体的防范方案。面试官考的是你有没有把 Agent 推到生产环境的实战经验。
+
+---
+
 ### Q：2026 年做 Agent 应用开发，跟去年相比最大的变化是什么？
 
 > 来源：蚂蚁集团 Agent 开发二面
@@ -502,43 +538,11 @@ Agent 生态从“各家自己造轮子”走向协议标准化。MCP 解决了 
 
 ---
 
-### Q：要把 Agent 真正上线到生产环境，你认为最容易被低估的三个风险点是什么？
-
-> 来源：Agent 开发面试 30 题
-
-**新手答**：“成本、延迟、准确率。”
-
-**高手答**：
-
-成本、延迟、准确率是**所有人都知道的风险**，恰恰因为人人都知道，反而不会被低估。真正被低估的风险是那些**在 Demo 阶段看不到、上线后才暴露**的：
-
-**1. 长尾输入的不可控行为**
-
-测试集覆盖不了所有用户输入。总有 5% 的用户会问出你从没想过的问题——模型可能给出荒谬的回答、陷入死循环、或者触发不该调用的工具。长尾问题的危害不是频率高，而是**一个恶性案例就能毁掉产品口碑**。
-
-防范：上线初期必须有**人工审核 + 实时告警**，对异常执行模式（步数过多、工具调用异常、输出过长）即时报警。
-
-**2. 状态漂移——系统跑着跑着就“变味”了**
-
-模型版本更新、外部 API 返回格式微调、知识库内容更新——任何一个上游变化都可能让 Agent 行为悄悄偏移。不像传统软件的 bug 有明确的报错，状态漂移是**渐变的、静默的**，可能跑了两周才有人发现“最近回答质量好像下降了”。
-
-防范：建立**持续评测管线**——每天自动跑核心评测集，指标下降立刻告警，不等用户投诉。
-
-**3. 隐式依赖链断裂**
-
-Agent 的正确运行依赖一条长长的隐式链路：模型 API 稳定 → Embedding 服务可用 → 向量库正常 → 外部工具 API 不变 → 知识库内容准确。任何一环断裂都会导致问题，但**故障表现往往和根因相距甚远**——知识库更新了一个错误文档，表现出来是“Agent 给了错误建议”，中间隔了检索、排序、生成三个环节。
-
-防范：对所有外部依赖做**健康检查和变更监控**，知识库更新后自动触发回归测试。
-
-**差距在哪**：新手列的都是显而易见的风险。高手指出了三个“Demo 阶段看不到、上线后才暴露”的隐性风险——长尾输入、状态漂移、隐式依赖链断裂，且每个都有具体的防范方案。面试官考的是你有没有把 Agent 推到生产环境的实战经验。
-
----
-
 ## 评测方案设计与实践
 
 ### Q：RAG 系统如何评测？有哪些评测维度和指标？评测数据集怎么构建？
 
-> 来源：快手 AI Agent 开发一面 / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880)【[字节二面（Trae）](https://www.nowcoder.com/discuss/924821959647440896)追问：评测机制怎么做？】【[腾讯/csig/元宝/内容安全/日常实习/三轮技术面试](https://www.nowcoder.com/feed/main/detail/60f381f558a848ceac18c666268dc7da)追问：对于什么场景进行评测？评测目标是什么？评测集怎么构建的？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：评测集是怎么做的？】；[9.15 小红书 AI应用研发 一面](https://www.nowcoder.com/discuss/929475914579136512)；本轮追问：你怎么评估多模态模型的内容理解效果？评测集怎么构建？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；本轮追问：其中的 300 条评测集是如何构建和测试的，最终结果是怎么得到的？（[飞书深诺（全栈AI应用开发方向）](https://www.nowcoder.com/feed/main/detail/46a9336c7ead4586bae34e521d4f61d0)）；本轮追问：评测集大概多大？评测样本是怎么来的？新增场景如何更新评测集？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；本轮追问：对于线上的元宝内容安全，你打算怎么设计检测指标？评测集打算怎么做？（[腾讯元宝 风控实习一面](https://www.nowcoder.com/feed/main/detail/12909ba0b0cf46e4b64b37c5f51228fb)）；本轮追问：向量召回容易召回语义相似但业务口径不匹配的片段，如何量化验证原有召回方案的缺陷？用到哪些评测指标和测试样本？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/e7981675c7a44b098d97e90a854f9c3c)）；[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)；本轮追问：综合准确率从20%+提升到80%+，该指标是如何定义的？评测集（Benchmark）包含哪些维度，又是如何打分的？ / 评测维度中的“归因深度”较为抽象，具体是如何划分和打分的？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[字节全栈一面](https://www.nowcoder.com/feed/main/detail/a01aeac81ad342d88252f899c47f2dc4)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[携程agent一面](https://www.nowcoder.com/feed/main/detail/9f492f65706f42ed85ecc2d294690638)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[字节跳动 前端三面](https://www.nowcoder.com/feed/main/detail/77f67869d54e4487af5b4b40ae26435f)；[StepFun（阶跃星辰） AI 评测算法 一面](https://www.nowcoder.com/feed/main/detail/68924c2475314c068f0bb31dc2b2a732)；[阿里云 AI 评测工程师 MaaS 评测 二面](https://www.nowcoder.com/feed/main/detail/2cce296790c846ef8ddf4a1e657045fc)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[上海某中厂Agent开发一面凉经](https://www.nowcoder.com/feed/main/detail/0fabdc17ea3e43e881d516745c148327)；[阿里云 AI 评测工程师 MaaS 评测 一面](https://www.nowcoder.com/feed/main/detail/472458811ea24fd9bc22dbd1780dbd9a)
+> 来源：快手 AI Agent 开发一面 / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880)【[字节二面（Trae）](https://www.nowcoder.com/discuss/924821959647440896)追问：评测机制怎么做？】【[腾讯/csig/元宝/内容安全/日常实习/三轮技术面试](https://www.nowcoder.com/feed/main/detail/60f381f558a848ceac18c666268dc7da)追问：对于什么场景进行评测？评测目标是什么？评测集怎么构建的？】【[百度Agent一面](https://www.nowcoder.com/feed/main/detail/72858aade19d443facc870fea8bb134f)追问：评测集是怎么做的？】；[9.15 小红书 AI应用研发 一面](https://www.nowcoder.com/discuss/929475914579136512)；本轮追问：你怎么评估多模态模型的内容理解效果？评测集怎么构建？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；本轮追问：其中的 300 条评测集是如何构建和测试的，最终结果是怎么得到的？（[飞书深诺（全栈AI应用开发方向）](https://www.nowcoder.com/feed/main/detail/46a9336c7ead4586bae34e521d4f61d0)）；本轮追问：评测集大概多大？评测样本是怎么来的？新增场景如何更新评测集？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；本轮追问：对于线上的元宝内容安全，你打算怎么设计检测指标？评测集打算怎么做？（[腾讯元宝 风控实习一面](https://www.nowcoder.com/feed/main/detail/12909ba0b0cf46e4b64b37c5f51228fb)）；本轮追问：向量召回容易召回语义相似但业务口径不匹配的片段，如何量化验证原有召回方案的缺陷？用到哪些评测指标和测试样本？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/e7981675c7a44b098d97e90a854f9c3c)）；[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)；本轮追问：综合准确率从20%+提升到80%+，该指标是如何定义的？评测集（Benchmark）包含哪些维度，又是如何打分的？ / 评测维度中的“归因深度”较为抽象，具体是如何划分和打分的？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[字节全栈一面](https://www.nowcoder.com/feed/main/detail/a01aeac81ad342d88252f899c47f2dc4)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[腾讯 260824 一面面经](https://www.nowcoder.com/feed/main/detail/bf38563e18af48269c0e710993d3f06e)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[携程agent一面](https://www.nowcoder.com/feed/main/detail/9f492f65706f42ed85ecc2d294690638)；[腾讯面经 腾讯大模型算法岗面经-04](https://www.nowcoder.com/discuss/940391665104064512)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[字节跳动 前端三面](https://www.nowcoder.com/feed/main/detail/77f67869d54e4487af5b4b40ae26435f)；[StepFun（阶跃星辰） AI 评测算法 一面](https://www.nowcoder.com/feed/main/detail/68924c2475314c068f0bb31dc2b2a732)；[阿里云 AI 评测工程师 MaaS 评测 二面](https://www.nowcoder.com/feed/main/detail/2cce296790c846ef8ddf4a1e657045fc)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[上海某中厂Agent开发一面凉经](https://www.nowcoder.com/feed/main/detail/0fabdc17ea3e43e881d516745c148327)；[阿里云 AI 评测工程师 MaaS 评测 一面](https://www.nowcoder.com/feed/main/detail/472458811ea24fd9bc22dbd1780dbd9a)；[未注明公司 RAG 校招面试官记录](https://www.nowcoder.com/discuss/959131488123994112)；[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
 
 **新手答**：“看回答准不准。”
 
@@ -610,6 +614,8 @@ flowchart TB
 
 **追问补充**：回答具体项目时应给出评测集版本、样本来源与各场景数量，说明 Goal Loop 的输入、循环判定、产出和对照组，再报告总体及分层指标。公开 benchmark 仅在任务和领域匹配时采用，并与业务真实集、失败集及冻结回归集分别评测，避免用通用分数替代项目效果。
 
+**追问补充**：评测集按查询类型和风险分层，长尾可超采，但还原线上总体时要按真实占比加权。若 nDCG@5 从 0.50 到 0.55，绝对增加 0.05，相对提升 10%。同时说明标注方式、样本量与同一批查询上的波动。
+
 **差距在哪**：新手只看“准不准”一个维度。高手把评测拆成检索和生成两个阶段，每个阶段有独立的指标体系，且说清了评测数据集的构建方法和质量要求。面试官考的是你有没有完整的 RAG 质量保障体系——不是“上线看看效果”，而是有离线评测、有基准数据、有分阶段归因。
 
 **追问：评测集 100 条够吗？分布怎么分析？baseline 用什么？**
@@ -649,7 +655,7 @@ flowchart TB
 
 ### Q：通过什么方式去验证 Skill 的提升效果，指标是什么？
 
-> 来源：美团/食杂后端一面 【电商库存一面追问：Skill 变更影响面回归】【字节火山引擎 Managed Agent 一面追问：脚本与模型评审对比两个 Skill】【[快手 AI 全栈一面](https://www.nowcoder.com/feed/main/detail/a30242712e8d456c839ff4223470f491)追问：降低离线评测成本并预估转人工率变化】【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：Skill 的质量评估指标有哪些？】【[作业帮一面 9.5](https://www.nowcoder.com/feed/main/detail/21ca46108ebf479fb8056c6e9f61d42f)追问：怎么验证 skill 的效果？怎么判断 skill 行不行、要不要改？】【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：任务执行完成率从不足 50% 提升到 100%，这个指标是怎么评测出来的？】；本轮追问：你是否了解主流 Agent 架构、工具调用链路和 Skill 评测等概念？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：输入 Token 降低、写入率提升等相对指标的对比 baseline 是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)；本轮追问：医疗项目中写的 Recall@5 从多少提升到多少，这个是准确数据还是预估值？（[飞书深诺（全栈AI应用开发方向）](https://www.nowcoder.com/feed/main/detail/46a9336c7ead4586bae34e521d4f61d0)）；本轮追问：投放后多久生效，怎么验证效果？ / 有哪些量化指标，做到多少算好？（[快手电商大模型应用开发一面（已offer）](https://www.nowcoder.com/feed/main/detail/acc9c99b46e7489386bab12b47b56c11)）；[阿里虎鲸文娱 - AI 基础设施 - 一面](https://www.nowcoder.com/feed/main/detail/9c2e1794ccc14448a6fc43d596f60f00)；[淘天供应链ai应用研发一面](https://www.nowcoder.com/feed/main/detail/8656f1483ebd441bac7c17c313e5394a)；本轮追问：评测面向内置 Skill 还是业务方 Skill？怎样反馈业务方优化？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：有没有做过实验，衡量过移除 skill 正文和不移除 skill 正文的 token 成本消耗？（[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)）；本轮追问：修改 Skill 或 CLI 后，如何验证它能达到线上运行的预期？ / 详细介绍一下你设计的 Skill 评测系统及其执行流程。（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[快手 AI 应用二面](https://www.nowcoder.com/discuss/944286343738257408)；[微店 AI 全栈二面](https://www.nowcoder.com/discuss/942826597550247936)
+> 来源：美团/食杂后端一面 【电商库存一面追问：Skill 变更影响面回归】【字节火山引擎 Managed Agent 一面追问：脚本与模型评审对比两个 Skill】【[快手 AI 全栈一面](https://www.nowcoder.com/feed/main/detail/a30242712e8d456c839ff4223470f491)追问：降低离线评测成本并预估转人工率变化】【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：Skill 的质量评估指标有哪些？】【[作业帮一面 9.5](https://www.nowcoder.com/feed/main/detail/21ca46108ebf479fb8056c6e9f61d42f)追问：怎么验证 skill 的效果？怎么判断 skill 行不行、要不要改？】【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：任务执行完成率从不足 50% 提升到 100%，这个指标是怎么评测出来的？】；本轮追问：你是否了解主流 Agent 架构、工具调用链路和 Skill 评测等概念？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：输入 Token 降低、写入率提升等相对指标的对比 baseline 是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)；本轮追问：医疗项目中写的 Recall@5 从多少提升到多少，这个是准确数据还是预估值？（[飞书深诺（全栈AI应用开发方向）](https://www.nowcoder.com/feed/main/detail/46a9336c7ead4586bae34e521d4f61d0)）；本轮追问：投放后多久生效，怎么验证效果？ / 有哪些量化指标，做到多少算好？（[快手电商大模型应用开发一面（已offer）](https://www.nowcoder.com/feed/main/detail/acc9c99b46e7489386bab12b47b56c11)）；[阿里虎鲸文娱 - AI 基础设施 - 一面](https://www.nowcoder.com/feed/main/detail/9c2e1794ccc14448a6fc43d596f60f00)；[淘天供应链ai应用研发一面](https://www.nowcoder.com/feed/main/detail/8656f1483ebd441bac7c17c313e5394a)；本轮追问：评测面向内置 Skill 还是业务方 Skill？怎样反馈业务方优化？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：有没有做过实验，衡量过移除 skill 正文和不移除 skill 正文的 token 成本消耗？（[【社招】腾讯一面面经](https://www.nowcoder.com/feed/main/detail/668c7f4007b44fc7b878f55eb01e6e11)）；本轮追问：修改 Skill 或 CLI 后，如何验证它能达到线上运行的预期？ / 详细介绍一下你设计的 Skill 评测系统及其执行流程。（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[模思智能（Moss）多模态voice相关测评](https://www.nowcoder.com/feed/main/detail/f37ffb0525d6404b986e24f97225e909)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[快手 AI 应用二面](https://www.nowcoder.com/discuss/944286343738257408)；[微店 AI 全栈二面](https://www.nowcoder.com/discuss/942826597550247936)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)
 
 **新手答**：“看用户反馈好不好，或者看任务成功率有没有提升。”
 
@@ -696,7 +702,7 @@ Recall@5 必须标明数据来源：在固定版本、固定测试集和统一�
 
 ### Q：Agent 的端到端成功率和工具误调用率怎么量化？怎么改进？
 
-> 来源：腾讯 AI 应用开发二面【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：工具调用成功率如何进行离线、在线评测？】；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：腾讯 AI 应用开发二面【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：工具调用成功率如何进行离线、在线评测？】；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[实在智能 Agent 开发二面](https://www.nowcoder.com/feed/main/detail/2d328870cf574f55af48171c297077d3)；[实在智能 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/e998622b234540228866a0432ec1bee0)
 
 **新手答**：“看任务完成了没有，完成了就算成功。”
 
@@ -750,6 +756,8 @@ flowchart LR
 **追问补充**：诊断报告应单独看诊断耗时、首次定位正确率、根因命中率、人工复核次数、修复后回归通过率和误导率；通过带 trace_id 的前后版本或 A/B 分桶，对同类故障按严重度分层比较，并抽查报告结论与真实根因的一致性。
 
 **追问补充**：报告错误率或攻击成功率时，先固定任务集、模型版本、运行次数和判定标准，再列分母、失败类型及置信区间。有限攻击集上未观察到成功攻击，只能描述该样本结果，不能推断绝对安全；正常任务误拒也要同步统计。
+
+**追问补充**：在任务表按唯一任务 ID 统计终态，在轨迹里按调用 ID 统计步骤。一次任务三次重试后成功，任务成功记一次，不能把前三次失败从工具可靠性报表中删掉。
 
 **差距在哪**：新手只看一个“成功率”数字，出了问题不知道该查哪。高手把端到端成功率拆成规划/工具选择/工具执行/回复质量四层，把工具误调用拆成误选/漏选/参数错误三类，且给出了从日志基建到改进闭环的完整量化方案。面试官考的是你有没有“可观测 + 可归因 + 可改进”的 Agent 评测方法论。
 
@@ -1165,7 +1173,7 @@ CREATE TABLE llm_ab_eval (
 
 ### Q：线上 log 是海量的，怎么转化成有限的线下评测集？随机抽样为什么不行？
 
-> 来源：字节跳动 AI Agent 评测二面 / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880)【[腾讯/csig/元宝/内容安全/日常实习/三轮技术面试](https://www.nowcoder.com/feed/main/detail/60f381f558a848ceac18c666268dc7da)追问：怎么保证构建的评测集覆盖所有场景且可用？】【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：评测集和 Ground Truth 是如何构造的？】；本轮追问：Golden set 是自己构造的，凭什么能拦住问题？（[本轮追问](https://www.nowcoder.com/discuss/928253581973553152)）；本轮追问：Benchmark中20多个评测Case是如何筛选出来的？评测时每条Case跑多次的原因是什么？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)
+> 来源：字节跳动 AI Agent 评测二面 / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880)【[腾讯/csig/元宝/内容安全/日常实习/三轮技术面试](https://www.nowcoder.com/feed/main/detail/60f381f558a848ceac18c666268dc7da)追问：怎么保证构建的评测集覆盖所有场景且可用？】【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：评测集和 Ground Truth 是如何构造的？】；本轮追问：Golden set 是自己构造的，凭什么能拦住问题？（[本轮追问](https://www.nowcoder.com/discuss/928253581973553152)）；本轮追问：Benchmark中20多个评测Case是如何筛选出来的？评测时每条Case跑多次的原因是什么？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)；[科大讯飞一面](https://www.nowcoder.com/feed/main/detail/36f79403b25b4ae8afa08de37625bba5)
 
 **新手答**：“随机抽一批线上 case，标注答案就行了。”
 
@@ -1503,6 +1511,26 @@ C 端发布的门槛要更严：先用影子流量验证，再按用户或会话
 
 ---
 
+## Q：独立 Verifier 和 LLM-as-Judge 应该如何分工？
+
+> 来源：阿里千问 C 端算法实习一面（2026-08-10） / [字节中国交易与广告 AI 全栈二面](https://www.nowcoder.com/feed/main/detail/0f77410f8b1b4daca879d5ff99c7ae07)；本轮追问：业务逻辑中AI与人的具体分工？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)）；[字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[阿里云 AI 评测工程师 MaaS 评测 二面](https://www.nowcoder.com/feed/main/detail/2cce296790c846ef8ddf4a1e657045fc)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)；[面壁智能大模型评测算法实习一面](https://www.nowcoder.com/discuss/954395043299590144)；[知驿科技 Agent Memory 与协作算法实习面试](https://www.nowcoder.com/discuss/952322951062331392)
+
+**新手答**：“规则能判断的用 Verifier，主观内容用大模型评分。”
+
+**高手答**：确定性 Verifier 负责 schema、单元测试、数据库终态、权限和业务不变量；LLM Judge 只处理难以程序化的语义质量，并使用固定 Rubric、盲化顺序和人工校准。高风险结论必须以确定性证据为门禁，Judge 不能覆盖失败的硬校验。两者结果分别记录，出现分歧时定位是规则覆盖不足、Judge 偏差还是任务定义不清。
+
+语音转录等复核任务还要让 Reviewer 输出结构化结果：问题类型、证据时间片或文本 span、建议修订和置信度。格式、敏感词、时间戳连续性等先由规则校验，模型只判断语义遗漏或错配；生成模型与 Reviewer 尽量不要共享同一 Prompt/上下文偏差，分歧样本进入人工抽检并保留可追溯修订链。
+
+**追问补充**：Judge 的输入应来自脱敏后的真实请求与模型输出、离线构造的边界样本、历史人工复核结果和线上抽样；每条样本保留任务版本、上下文及标准答案或证据。按用户或任务划分评测集，避免同源数据泄漏，并记录样本来源和标注版本。
+
+**追问补充**：专用 Judge 模型是否更便宜、更可靠需要同任务实测，不能仅凭“专用”判断。先与人工标注集校准，按任务切片比较一致率、误判和提示注入敏感性；可确定验证的事实仍交给规则或工具，高风险及模型分歧样本保留人工复核。
+
+**追问补充**：例如评测报告生成，程序核对金额、引用位置和必填栏目，评审模型按给定证据分别判断解释是否清楚、遗漏是否关键。要求每项分数附理由和证据，交换候选顺序复评，分歧样本交给人工。
+
+**差距在哪**：高手不会把 Judge 分数当事实，也不会要求规则理解所有语义。
+
+---
+
 ## Q：如何通过两套 Harness 的同任务对照与组件消融定位效果差异？
 
 > 来源：[Teamily AI QA/测开面经](https://www.nowcoder.com/feed/main/detail/6a01e27dc1b142d29921eb3cc7bcd20f)【[深信服 ai agent 一面](https://www.nowcoder.com/feed/main/detail/83326f3bcc5546b2b556373ad29a6d71)追问：如何评估 Harness 效果？】；本轮追问：如何验证小模型效果好？（[本轮追问](https://www.nowcoder.com/discuss/927223254320676864)）；本轮追问：如何评估 ASR 清洗对下游 AC 自动机和推荐链路的收益？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；[0915 百度二面](https://www.nowcoder.com/feed/main/detail/d4397071257a4ea69735f7f0a8f7dc1e)；本轮追问：如何通过 Benchmark 评估 Memory、RAG 和 Context 等模块？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[10.12字节推荐算法实习](https://www.nowcoder.com/feed/main/detail/b1c21204dc174dab82206bb3a2f94902)
@@ -1529,6 +1557,28 @@ C 端发布的门槛要更严：先用影子流量验证，再按用户或会话
 **追问补充**：验证受控编辑时固定任务、初始数据和模型参数，随机分流比较“受控补丁”和“直接生成完整修改”。除任务成功率外，统计字段约束通过率、非法写入率、越权修改率、业务不变量破坏率、人工拒绝率和回滚率，并按编辑类型分层；用配对检验或置信区间判断收益，不能只看成功率。
 
 **差距在哪**：新手做产品赛马。高手通过控制变量、首错点对齐和组件交换建立因果证据，既能识别单组件收益，也能发现组件之间的交互效应。
+
+---
+
+## Q：如何证明 Agent 的最终答案真正使用了工具或检索证据，而不是凭模型常识猜中？
+
+> 来源：Momenta Agent 开发一面、阿里 Agent 开发一面（2026-08-17）；本轮追问：怎么判断Agent真正完成了用户给的指令？分配的subagent任务真正完成由谁来判断？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；本轮追问：你如何证明将视频切成一分钟 Segment、五分钟 Chunk，并融合音频和视频帧的方案是有效的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)）；本轮追问：如果正确证据已经召回，但模型没有使用，应当如何优化？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；本轮追问：怎么验证模型确实使用了输入的深度信息，而不是直接忽略该通道？（[地平线算法面经](https://www.nowcoder.com/feed/main/detail/e3c8122f9f8d4b0db8ab1f41c012a18f)）；[面壁智能大模型评测算法实习二面](https://www.nowcoder.com/feed/main/detail/1cee5bf1915d42f091054916b4022650)
+
+**新手答**：“检查它有没有调用工具，答案正确就算通过。”
+
+**高手答**：
+
+工具调用发生过，不代表模型使用了返回结果。评测样本必须同时包含问题、可用证据、预期引用和证据不足样本，并做三组对照：移除证据后答案应降低置信度或拒答；替换关键证据后结论应随之改变；加入语义相近但错误的干扰证据时，模型仍应选择正确来源。
+
+线上记录 `claim -> evidence_id` 映射，分别统计引用准确率、证据覆盖率、无依据断言率和证据不足时的拒答率。高风险结论再由确定性校验器核对关键字段。只比较最终答案会把“碰巧猜对”和“基于证据推导正确”混在一起。
+
+
+优化应先确认上下文中证据可见且位置不被截断，再用强制引用格式、claim-evidence 校验器和必要的重试/拒答门禁约束生成；按反事实集评估引用覆盖与无依据断言，仍不使用时调整证据排序、压缩和训练样本，而非只提高召回。
+
+
+对深度通道做模态消融和反事实测试：保持 RGB、问题及其他输入不变，遮蔽、替换或扰动深度，检查深度相关结论、定位和置信度是否显著变化；再用只含深度判别信息的样本验证模型确实依赖该通道，而非利用 RGB 线索猜测。
+
+**差距在哪**：新手只验证结果和调用轨迹，高手用反事实对照验证因果依赖，并把每个结论绑定到可审计证据。面试官考的是评测是否能识别“看过证据但没用证据”的假成功。
 
 ---
 
@@ -1580,25 +1630,38 @@ Skill 路由是带拒识能力的多标签分类问题。测试集至少包含�
 
 ---
 
-## Q：如何证明 Agent 的最终答案真正使用了工具或检索证据，而不是凭模型常识猜中？
+## Q：如何设计消融实验并判断模块贡献？
 
-> 来源：Momenta Agent 开发一面、阿里 Agent 开发一面（2026-08-17）；本轮追问：怎么判断Agent真正完成了用户给的指令？分配的subagent任务真正完成由谁来判断？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；本轮追问：你如何证明将视频切成一分钟 Segment、五分钟 Chunk，并融合音频和视频帧的方案是有效的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bfd43b5c66784add8fbf5893c164697a)）；本轮追问：如果正确证据已经召回，但模型没有使用，应当如何优化？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；本轮追问：怎么验证模型确实使用了输入的深度信息，而不是直接忽略该通道？（[地平线算法面经](https://www.nowcoder.com/feed/main/detail/e3c8122f9f8d4b0db8ab1f41c012a18f)）
+> 来源：[美团面经-美团算法岗面经-01](https://www.nowcoder.com/discuss/927381090602348544)；[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[科大讯飞后训练强化学习一面](https://www.nowcoder.com/discuss/952962325076635648)
 
-**新手答**：“检查它有没有调用工具，答案正确就算通过。”
+**新手答**：逐个去掉或替换模块，保持其他条件相同，比较指标变化。
 
 **高手答**：
 
-工具调用发生过，不代表模型使用了返回结果。评测样本必须同时包含问题、可用证据、预期引用和证据不足样本，并做三组对照：移除证据后答案应降低置信度或拒答；替换关键证据后结论应随之改变；加入语义相近但错误的干扰证据时，模型仍应选择正确来源。
+先确定主指标和统计置信区间，再做单模块、组合模块和替代基线消融；固定数据切分、随机种子、预算与评测脚本，至少重复多次。报告绝对值、相对下降和成本变化，检查交互效应，不能只凭一次结果断言“贡献最大”。
 
-线上记录 `claim -> evidence_id` 映射，分别统计引用准确率、证据覆盖率、无依据断言率和证据不足时的拒答率。高风险结论再由确定性校验器核对关键字段。只比较最终答案会把“碰巧猜对”和“基于证据推导正确”混在一起。
+**追问补充**：评估时构造带标准答案的代码定位集，固定查询、候选范围和预算，比较加入 Description 与原始代码或随机摘要的 Recall@k、MRR、首个命中位置及证据正确率；同时加入相似目录等 hard negative，并按目录、文件、符号层级分组，检查收益是否稳定而非只看平均值。
+
+**追问补充**：具体可移除或替换：去掉查询改写模块、工具检索模块、重排序模块、证据校验模块，分别观察定位指标变化；再做“检索+重排”等组合消融，并以随机摘要、BM25或规则方法替代，区分模块本身收益与接口或提示词变化。
+
+**追问补充**：评估改写和精排时跑四组：都不开、只改写、只精排、两者都开。固定语料版本与候选预算，对照召回集合、排序和答案正确率，才能发现单独有效、合用却互相抵消的情况。
+
+**差距在哪**：考察实验控制、指标解释和对结论不确定性的认识。
 
 
-优化应先确认上下文中证据可见且位置不被截断，再用强制引用格式、claim-evidence 校验器和必要的重试/拒答门禁约束生成；按反事实集评估引用覆盖与无依据断言，仍不使用时调整证据排序、压缩和训练样本，而非只提高召回。
+## Q：如何判断用户反馈真的让 Agent 变好，而不是噪声或选择偏差？
 
+> 来源：MiniMax 平台研发一面（2026-08-20）；本轮追问：如果 CTR/CVR 离线涨了但线上不涨，如何判断问题出在哪？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[知驿科技 Agent Memory 与协作算法实习面试](https://www.nowcoder.com/discuss/952322951062331392)
 
-对深度通道做模态消融和反事实测试：保持 RGB、问题及其他输入不变，遮蔽、替换或扰动深度，检查深度相关结论、定位和置信度是否显著变化；再用只含深度判别信息的样本验证模型确实依赖该通道，而非利用 RGB 线索猜测。
+**新手答**：“统计点赞、点踩和采纳率，指标上升就有效。”
 
-**差距在哪**：新手只验证结果和调用轨迹，高手用反事实对照验证因果依赖，并把每个结论绑定到可审计证据。面试官考的是评测是否能识别“看过证据但没用证据”的假成功。
+**高手答**：反馈要绑定任务、版本、曝光和后续结果，区分显式评价、行为代理信号和人工修正。用稳定分桶 A/B 或准实验控制用户与任务难度，处理延迟反馈、重复用户和只在失败时反馈的选择偏差。结论同时看任务成功、负向副作用、成本和各切片置信区间；反馈先进入候选集，经去重、归因和回归验证后才能沉淀为规则或训练数据。
+
+**追问补充**：应该沉淀，而且负面案例往往更能暴露边界问题。记录原始反馈、任务上下文、版本、失败类型和后续人工判断，但与正向样本分开管理，先脱敏、去重和抽样分析，不把未核实的负反馈直接当作训练标签；确认归因后再进入难例集、回归集或训练集。
+
+**追问补充**：观测诊断效率要把一次故障作为分析单位，记录从告警到根因确认的耗时、排查步骤和工具调用数、首次正确假设率、修复成功率及返工率；在相同故障类型和严重度下做 A/B 或前后对照，并人工抽样核验根因标签，避免只因点击或采纳增加而误判。
+
+**差距在哪**：新手看相关性，高手建立可归因的实验和数据准入链路。
 
 ---
 
@@ -1648,40 +1711,6 @@ SFT 后必须在责任 Agent 的局部集和端到端回归集同时验证，防
 
 ---
 
-## Q：独立 Verifier 和 LLM-as-Judge 应该如何分工？
-
-> 来源：阿里千问 C 端算法实习一面（2026-08-10） / [字节中国交易与广告 AI 全栈二面](https://www.nowcoder.com/feed/main/detail/0f77410f8b1b4daca879d5ff99c7ae07)；本轮追问：业务逻辑中AI与人的具体分工？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)）；[字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[阿里云 AI 评测工程师 MaaS 评测 二面](https://www.nowcoder.com/feed/main/detail/2cce296790c846ef8ddf4a1e657045fc)
-
-**新手答**：“规则能判断的用 Verifier，主观内容用大模型评分。”
-
-**高手答**：确定性 Verifier 负责 schema、单元测试、数据库终态、权限和业务不变量；LLM Judge 只处理难以程序化的语义质量，并使用固定 Rubric、盲化顺序和人工校准。高风险结论必须以确定性证据为门禁，Judge 不能覆盖失败的硬校验。两者结果分别记录，出现分歧时定位是规则覆盖不足、Judge 偏差还是任务定义不清。
-
-语音转录等复核任务还要让 Reviewer 输出结构化结果：问题类型、证据时间片或文本 span、建议修订和置信度。格式、敏感词、时间戳连续性等先由规则校验，模型只判断语义遗漏或错配；生成模型与 Reviewer 尽量不要共享同一 Prompt/上下文偏差，分歧样本进入人工抽检并保留可追溯修订链。
-
-**追问补充**：Judge 的输入应来自脱敏后的真实请求与模型输出、离线构造的边界样本、历史人工复核结果和线上抽样；每条样本保留任务版本、上下文及标准答案或证据。按用户或任务划分评测集，避免同源数据泄漏，并记录样本来源和标注版本。
-
-**追问补充**：专用 Judge 模型是否更便宜、更可靠需要同任务实测，不能仅凭“专用”判断。先与人工标注集校准，按任务切片比较一致率、误判和提示注入敏感性；可确定验证的事实仍交给规则或工具，高风险及模型分歧样本保留人工复核。
-
-**差距在哪**：高手不会把 Judge 分数当事实，也不会要求规则理解所有语义。
-
----
-
-## Q：如何判断用户反馈真的让 Agent 变好，而不是噪声或选择偏差？
-
-> 来源：MiniMax 平台研发一面（2026-08-20）；本轮追问：如果 CTR/CVR 离线涨了但线上不涨，如何判断问题出在哪？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)
-
-**新手答**：“统计点赞、点踩和采纳率，指标上升就有效。”
-
-**高手答**：反馈要绑定任务、版本、曝光和后续结果，区分显式评价、行为代理信号和人工修正。用稳定分桶 A/B 或准实验控制用户与任务难度，处理延迟反馈、重复用户和只在失败时反馈的选择偏差。结论同时看任务成功、负向副作用、成本和各切片置信区间；反馈先进入候选集，经去重、归因和回归验证后才能沉淀为规则或训练数据。
-
-**追问补充**：应该沉淀，而且负面案例往往更能暴露边界问题。记录原始反馈、任务上下文、版本、失败类型和后续人工判断，但与正向样本分开管理，先脱敏、去重和抽样分析，不把未核实的负反馈直接当作训练标签；确认归因后再进入难例集、回归集或训练集。
-
-**追问补充**：观测诊断效率要把一次故障作为分析单位，记录从告警到根因确认的耗时、排查步骤和工具调用数、首次正确假设率、修复成功率及返工率；在相同故障类型和严重度下做 A/B 或前后对照，并人工抽样核验根因标签，避免只因点击或采纳增加而误判。
-
-**差距在哪**：新手看相关性，高手建立可归因的实验和数据准入链路。
-
----
-
 ## Q：如何实现基于 VLM 的 Benchmark 系统，并避免评测模型自说自话？
 
 > 来源：[深信服 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/83326f3bcc5546b2b556373ad29a6d71)；本轮追问：模型对比是如何实施的？是定量实验还是主观感受？（[本轮追问](https://www.nowcoder.com/feed/main/detail/5f08a2b54559471aac95ea8009d38403)）；本轮追问：如果将这套评测和诊断方法迁移到工业场景（设备故障诊断），面对“故障种类极多但单类样本较少”的特点，这套Benchmark还能否有效建立？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)
@@ -1698,6 +1727,26 @@ SFT 后必须在责任 Agent 的局部集和端到端回归集同时验证，防
 工业故障可按设备、部件和故障机理建立分层标签，采用每类少量专家标注加正常样本、异常检测和未知类留出；按设备或产线隔离训练与测试，避免同源泄漏。用宏平均召回率、少样本类别表现和误报成本评估，合成样本须与真实测试集分开验证。
 
 **差距在哪**：新手把 VLM 同时当答题者和裁判，高手先固定任务 Oracle，再校准 Judge 偏差、数据泄漏和版本可复现性。
+
+---
+
+
+## Q：串行链路修改一个节点后，如何做精确归因？
+
+> 来源：[知识科技 数据平台 二面](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)；本轮追问：在这套 AI pipeline 中，你如何保证每一个节点执行效果的准确性？（[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)）；[米哈游 Agent 方向一面](https://www.nowcoder.com/feed/main/detail/925738d51a77467d9f546aec46de588a)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
+
+**新手答**：锁定其他节点和输入，只比较修改前后的输出与最终指标。
+
+**高手答**：
+
+为每次运行记录版本、配置、输入快照和随机种子；用固定回放集做 A/B，对照组与实验组仅切换目标节点。逐节点记录中间产物，配合分层指标和配对统计，排除数据漂移、模型版本、缓存和并发噪声；必要时用 shadow 流量与分阶段上线验证。
+
+
+对每个节点定义输入输出契约、校验规则和可接受误差，建立覆盖正常、边界、异常与权限场景的节点级金标集。回放时先校验中间产物，再分析最终指标；对不满足契约的节点阻断下游并保留可复现证据。
+
+**追问补充**：保存节点输入输出样本，先替换单个节点做离线回放，固定下游版本；再从原始入口跑完整流程，检查局部改进会不会改变分支分布或使最终答案变差。
+
+**差距在哪**：考察可复现实验和链路级证据，而非只看最终结果。
 
 ---
 
@@ -1735,23 +1784,6 @@ SFT 后必须在责任 Agent 的局部集和端到端回归集同时验证，防
 **差距在哪**：考察能否识别 Agent 边界，关注业务风险而不是只展示模型能力。
 
 
-## Q：如何设计消融实验并判断模块贡献？
-
-> 来源：[美团面经-美团算法岗面经-01](https://www.nowcoder.com/discuss/927381090602348544)；[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)
-
-**新手答**：逐个去掉或替换模块，保持其他条件相同，比较指标变化。
-
-**高手答**：
-
-先确定主指标和统计置信区间，再做单模块、组合模块和替代基线消融；固定数据切分、随机种子、预算与评测脚本，至少重复多次。报告绝对值、相对下降和成本变化，检查交互效应，不能只凭一次结果断言“贡献最大”。
-
-**追问补充**：评估时构造带标准答案的代码定位集，固定查询、候选范围和预算，比较加入 Description 与原始代码或随机摘要的 Recall@k、MRR、首个命中位置及证据正确率；同时加入相似目录等 hard negative，并按目录、文件、符号层级分组，检查收益是否稳定而非只看平均值。
-
-**追问补充**：具体可移除或替换：去掉查询改写模块、工具检索模块、重排序模块、证据校验模块，分别观察定位指标变化；再做“检索+重排”等组合消融，并以随机摘要、BM25或规则方法替代，区分模块本身收益与接口或提示词变化。
-
-**差距在哪**：考察实验控制、指标解释和对结论不确定性的认识。
-
-
 ## Q：如何搭建微调任务的效果评估体系，并量化模型优化收益？
 
 > 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[字节内部跨转-飞书基建二面](https://www.nowcoder.com/feed/main/detail/7e53073808f94e8790ab0d1dfd1a7841)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[快手可灵 AI 全栈开发一面](https://www.nowcoder.com/discuss/945980063550386176)
@@ -1781,24 +1813,6 @@ SFT 后必须在责任 Agent 的局部集和端到端回归集同时验证，防
 **差距在哪**：新手只数文本，高手解决跨模型版本、异步补账和财务可追溯性。
 
 ---
-
-## Q：串行链路修改一个节点后，如何做精确归因？
-
-> 来源：[知识科技 数据平台 二面](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)；本轮追问：在这套 AI pipeline 中，你如何保证每一个节点执行效果的准确性？（[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)）
-
-**新手答**：锁定其他节点和输入，只比较修改前后的输出与最终指标。
-
-**高手答**：
-
-为每次运行记录版本、配置、输入快照和随机种子；用固定回放集做 A/B，对照组与实验组仅切换目标节点。逐节点记录中间产物，配合分层指标和配对统计，排除数据漂移、模型版本、缓存和并发噪声；必要时用 shadow 流量与分阶段上线验证。
-
-
-对每个节点定义输入输出契约、校验规则和可接受误差，建立覆盖正常、边界、异常与权限场景的节点级金标集。回放时先校验中间产物，再分析最终指标；对不满足契约的节点阻断下游并保留可复现证据。
-
-**差距在哪**：考察可复现实验和链路级证据，而非只看最终结果。
-
----
-
 
 ## Q：评审 Agent 为什么要左移？应该左移到需求、设计还是编码阶段？
 

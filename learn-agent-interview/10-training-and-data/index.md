@@ -200,7 +200,7 @@ Packing 不是天然的样本隔离保证。应结合 TRL 的[内存优化说明
 
 ### Q：DPO、PPO、GRPO 的区别和优缺点？
 
-> 来源：阿里 AI Agent 开发一面 / 腾讯 AI 应用开发 / 字节 Agent 实习二面 【阿里国际一面追问：重要性采样在策略差异大时失效 + GRPO vs PPO KL散度区别】；[快手广告大模型一面](https://www.nowcoder.com/discuss/923996140154953728)【[MiniMax - 大模型算法岗（后训练 / SFT / RL 方向，独角兽）](https://www.nowcoder.com/discuss/925527528259743744)追问：GRPO 和 DPO 在代码实现上的区别是什么？】【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：PPO vs GRPO 优劣势？】【[8.13 百度一面挂 百度多模态算法工程师-北京](https://www.nowcoder.com/discuss/926467109717118976)追问：PPO 和 GRPO 的区别是什么？】；本轮追问：DPO、PPO、GRPO和RLHF之间有什么区别？（[本轮追问](https://www.nowcoder.com/discuss/926463586325495808)）；本轮追问：从强化学习中的 reward 最大化，到 DPO 中的 chosen / rejected 偏好对，中间进行了什么转换？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：PPO、GRPO、DAPO有什么区别？各自的优缺点是什么？ / DPO损失函数是什么？ / PPO中的四个模型分别是什么？ / DAPO和GSPO是什么？它们属于GRPO的哪些变体？ / PPO里value model或critic的作用是什么？（[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)）；本轮追问：你在大模型项目中为何选择或舍弃强化学习？PPO、DPO、GRPO分别适用什么场景？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；本轮追问：DPO 为什么可以不使用显式 Reward Model？ / DPO 为什么通常被称为离线偏好优化？ / PPO 为什么属于 on-policy 方法？ / GRPO 与 PPO 相比省去了什么，又增加了什么成本？ / 你能写出 DPO 的损失函数吗？ / 你能写出 PPO 的目标函数或 clipping 公式吗？（[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)）；本轮追问：SAPO和DPO的区别是什么？（[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)）；本轮追问：PPO、GRPO、DPO算法的原理是什么？（[华为 一面 车BU 多模态大模型 AI算法工程师](https://www.nowcoder.com/feed/main/detail/3f64d287fcab43979808e9441d130ef0)）；[9.18快手可灵策略梯度岗一面](https://www.nowcoder.com/discuss/933402920173699072)；[小红书广告交易算法日常实习面经](https://www.nowcoder.com/feed/main/detail/e91bea35822a44cda5192ea9c5efea0d)；本轮追问：RLHF和DPO是什么? / DPO的loss是什么? / 项目在RLHF层面的优化方向（[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)）；[9.18号合合信息多模态大模型算法研究员-一面](https://www.nowcoder.com/discuss/933406132259868672)；[海底捞AI工程师实习生一面](https://www.nowcoder.com/feed/main/detail/17ac832a4f644705a52b007f351bd485)；[10.20日快手多模态大模型算法工程师一面](https://www.nowcoder.com/discuss/942532364704534528)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[华为 线下技术面试](https://www.nowcoder.com/feed/main/detail/db120ae0156249078ffd635bd66f3772)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)；[字节跳动 Data 广告部门一面](https://www.nowcoder.com/discuss/944237470399332352)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)
+> 来源：阿里 AI Agent 开发一面 / 腾讯 AI 应用开发 / 字节 Agent 实习二面 【阿里国际一面追问：重要性采样在策略差异大时失效 + GRPO vs PPO KL散度区别】；[快手广告大模型一面](https://www.nowcoder.com/discuss/923996140154953728)【[MiniMax - 大模型算法岗（后训练 / SFT / RL 方向，独角兽）](https://www.nowcoder.com/discuss/925527528259743744)追问：GRPO 和 DPO 在代码实现上的区别是什么？】【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：PPO vs GRPO 优劣势？】【[8.13 百度一面挂 百度多模态算法工程师-北京](https://www.nowcoder.com/discuss/926467109717118976)追问：PPO 和 GRPO 的区别是什么？】；本轮追问：DPO、PPO、GRPO和RLHF之间有什么区别？（[本轮追问](https://www.nowcoder.com/discuss/926463586325495808)）；本轮追问：从强化学习中的 reward 最大化，到 DPO 中的 chosen / rejected 偏好对，中间进行了什么转换？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：PPO、GRPO、DAPO有什么区别？各自的优缺点是什么？ / DPO损失函数是什么？ / PPO中的四个模型分别是什么？ / DAPO和GSPO是什么？它们属于GRPO的哪些变体？ / PPO里value model或critic的作用是什么？（[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)）；本轮追问：你在大模型项目中为何选择或舍弃强化学习？PPO、DPO、GRPO分别适用什么场景？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；本轮追问：DPO 为什么可以不使用显式 Reward Model？ / DPO 为什么通常被称为离线偏好优化？ / PPO 为什么属于 on-policy 方法？ / GRPO 与 PPO 相比省去了什么，又增加了什么成本？ / 你能写出 DPO 的损失函数吗？ / 你能写出 PPO 的目标函数或 clipping 公式吗？（[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)）；本轮追问：SAPO和DPO的区别是什么？（[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)）；本轮追问：PPO、GRPO、DPO算法的原理是什么？（[华为 一面 车BU 多模态大模型 AI算法工程师](https://www.nowcoder.com/feed/main/detail/3f64d287fcab43979808e9441d130ef0)）；[9.18快手可灵策略梯度岗一面](https://www.nowcoder.com/discuss/933402920173699072)；[小红书广告交易算法日常实习面经](https://www.nowcoder.com/feed/main/detail/e91bea35822a44cda5192ea9c5efea0d)；本轮追问：RLHF和DPO是什么? / DPO的loss是什么? / 项目在RLHF层面的优化方向（[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)）；[9.18号合合信息多模态大模型算法研究员-一面](https://www.nowcoder.com/discuss/933406132259868672)；[海底捞AI工程师实习生一面](https://www.nowcoder.com/feed/main/detail/17ac832a4f644705a52b007f351bd485)；[10.20日快手多模态大模型算法工程师一面](https://www.nowcoder.com/discuss/942532364704534528)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[华为 线下技术面试](https://www.nowcoder.com/feed/main/detail/db120ae0156249078ffd635bd66f3772)；[深度赋智 Agent 算法 / 开发一面](https://www.nowcoder.com/discuss/947993571775242240)；[字节跳动 Data 广告部门一面](https://www.nowcoder.com/discuss/944237470399332352)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[面壁智能大模型评测算法实习二面](https://www.nowcoder.com/feed/main/detail/1cee5bf1915d42f091054916b4022650)；[面壁智能大模型评测算法实习一面](https://www.nowcoder.com/discuss/954395043299590144)；[天娱数科算法工程师一面](https://www.nowcoder.com/feed/main/detail/f2c669157ef04a088d4b384798106a4f)
 
 **新手答**：“都是对齐方法，PPO 用 RL，DPO 不用。”
 
@@ -1256,7 +1256,7 @@ flowchart LR
 
 ### Q：SFT、蒸馏、GRPO 的技术选型——什么时候用什么？
 
-> 来源：阿里国际大模型算法一面 【腾讯金融科技一面追问：蒸馏时如何防止小模型学到大模型的错误推理链】；本轮追问：为什么不直接将蒸馏后的模型用于实时链路？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：这个弱网预测适合用什么模型？千问？LSTM？Transformer？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)）；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；本轮追问：如果让你做多模态模型的蒸馏，你会怎么做？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；本轮追问：SFT和GRPO的区别是什么？ / OCR为什么一定要做RL？做RL的必要性是什么？（[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)）；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)
+> 来源：阿里国际大模型算法一面 【腾讯金融科技一面追问：蒸馏时如何防止小模型学到大模型的错误推理链】；本轮追问：为什么不直接将蒸馏后的模型用于实时链路？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：这个弱网预测适合用什么模型？千问？LSTM？Transformer？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ac25d49b0692473c8f65654adda82b9b)）；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；本轮追问：如果让你做多模态模型的蒸馏，你会怎么做？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；本轮追问：SFT和GRPO的区别是什么？ / OCR为什么一定要做RL？做RL的必要性是什么？（[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)）；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)；[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)；[科大讯飞后训练强化学习一面](https://www.nowcoder.com/discuss/952962325076635648)
 
 **新手答**：“数据多就 SFT，数据少就蒸馏。”
 
@@ -1352,7 +1352,7 @@ pass@1 已经很高（>90%）：
 
 ### Q：GRPO 的 Loss 函数、Advantages 计算与信用分配机制
 
-> 来源：阿里国际大模型算法一面 【阿里国际一面追问：GRPO训练中观测什么指标】；本轮追问：为什么用一个头？loss 和 reward 怎么设计？（[本轮追问](https://www.nowcoder.com/feed/main/detail/2981f94b70954a38bd30804a7a3071af)）；本轮追问：GRPO训练过程中要看什么指标？ / DAPO的loss计算方式和GRPO有什么区别？ / GRPO为什么不需要value model？ / trajectory-level reward和token-level optimization之间有什么gap？ / Token级训练里credit assignment不精确的问题如何解决？（[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)）；本轮追问：写一下DPO和GRPO的损失函数。（[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)）；本轮追问：GRPO 跟 PPO 在奖励归因上有什么差异？为什么 GRPO 不需要 critic？（[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)）；[字节跳动 Data 广告部门一面](https://www.nowcoder.com/discuss/944237470399332352)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：阿里国际大模型算法一面 【阿里国际一面追问：GRPO训练中观测什么指标】；本轮追问：为什么用一个头？loss 和 reward 怎么设计？（[本轮追问](https://www.nowcoder.com/feed/main/detail/2981f94b70954a38bd30804a7a3071af)）；本轮追问：GRPO训练过程中要看什么指标？ / DAPO的loss计算方式和GRPO有什么区别？ / GRPO为什么不需要value model？ / trajectory-level reward和token-level optimization之间有什么gap？ / Token级训练里credit assignment不精确的问题如何解决？（[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)）；本轮追问：写一下DPO和GRPO的损失函数。（[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)）；本轮追问：GRPO 跟 PPO 在奖励归因上有什么差异？为什么 GRPO 不需要 critic？（[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)）；[字节跳动 Data 广告部门一面](https://www.nowcoder.com/discuss/944237470399332352)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)
 
 **新手答**：“就是 RLHF 的 loss。”
 
@@ -1470,6 +1470,79 @@ GRPO 用信用分配的精度换取了工程上的简洁性——去掉 Critic �
 - **GRPO 探索多条路径**：采样 G 个解法，奖励高的强化、低的抑制。即使是单步问题，模型可能有多种表述/格式/中间推理方式，GRPO 能找到当前模型最容易复现的那条
 
 但如果题目真的简单到所有采样都对（全 1 问题），那确实不需要 GRPO——这类题 SFT 就能搞定，用 GRPO 反而浪费算力。判断标准是**当前模型在该题上的 pass rate 是否在 0.1-0.9 之间**——只有在这个区间内，GRPO 的组内对比才有区分度。
+
+---
+
+### Q：DP、DDP、TP、PP——分布式训练并行策略的区别与选型？
+
+> 来源：荣耀大模型算法实习一面【[0907 百度一面 （AI Infra）](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)追问：大模型中的大矩阵乘法，例如流水线并行或张量并行，你了解吗？】；[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[华为 后训练与强化学习实习一面](https://www.nowcoder.com/feed/main/detail/bd8dc3f838c541bfbf8c5689f2fc2bac)；[曦望 AI Platform 二面](https://www.nowcoder.com/feed/main/detail/b46f3f7761a04a3ea9070c60116f75db)；[科大讯飞高性能算子开发二面](https://www.nowcoder.com/feed/main/detail/90eae09ffb204b7fac78de49c68c29df)
+
+**新手答**：“多卡就用数据并行。”
+
+**高手答**：
+
+分布式训练的四种并行策略解决的是**不同瓶颈**，不是“多卡就行”：
+
+| 并行策略 | 全称 | 切分什么 | 解决什么瓶颈 |
+|---------|------|---------|------------|
+| **DP** | Data Parallelism | 数据 | 训练速度（单卡吞吐不够） |
+| **DDP** | Distributed Data Parallelism | 数据 | DP 的通信效率（AllReduce 替代 PS） |
+| **TP** | Tensor Parallelism | 模型层内的权重矩阵 | 单层参数太大，一张卡放不下 |
+| **PP** | Pipeline Parallelism | 模型的层（跨层切分） | 总参数太多，一张卡放不下 |
+
+**DP vs DDP——数据并行的两代方案**：
+
+```text
+DP（PyTorch DataParallel）：
+  主卡聚合梯度 → 主卡更新参数 → 广播到其他卡
+  问题：主卡成为通信瓶颈，GPU 利用率不均衡
+
+DDP（DistributedDataParallel）：
+  每张卡独立前向+反向 → AllReduce 同步梯度 → 各卡独立更新
+  优势：无主卡瓶颈，通信与计算可重叠（bucket gradient AllReduce）
+```
+
+生产环境**只用 DDP，不用 DP**——DP 的主卡瓶颈在多卡场景下严重拖慢训练速度。
+
+**TP vs PP——模型并行的两种切法**：
+
+```text
+TP（层内切分）：
+  一个 Attention 层的 Q/K/V 权重矩阵按列切分到多张卡
+  → 每张卡算一部分，再 AllReduce 合并
+  → 通信频繁（每层都要通信），但延迟低（层内并行）
+
+PP（层间切分）：
+  前 N 层放卡 0，后 N 层放卡 1
+  → micro-batch 流水线调度，减少 bubble（空闲等待）
+  → 通信少（只在层间边界传激活值），但有 pipeline bubble
+```
+
+**选型决策框架**：
+
+```mermaid
+flowchart TB
+    Q["模型放得下单卡吗？"] -->|"是"| A["DDP\n（数据并行加速训练）"]
+    Q -->|"否"| Q2["单层放得下单卡吗？"]
+    Q2 -->|"是"| B["PP + DDP\n（层间切分 + 数据并行）"]
+    Q2 -->|"否"| C["TP + PP + DDP\n（三维并行）"]
+```
+
+**实际大模型训练的三维并行**：
+
+训练 70B+ 的大模型时，通常三种并行同时使用：
+
+| 维度 | 策略 | 范围 |
+|------|------|------|
+| 节点内（同机多卡） | TP | 利用 NVLink 高带宽，适合频繁通信 |
+| 节点间（跨机） | PP | 跨机带宽低，PP 通信量小 |
+| 全局 | DDP | 在 TP+PP 分组上再做数据并行 |
+
+Megatron-LM 和 DeepSpeed 的 3D 并行就是这个思路：TP 在机内、PP 在机间、DDP 在全局。
+
+**追问补充**：按 Megatron 常见布局，线性层可沿输出特征做 Column Parallel、沿输入特征做 Row Parallel；后者把局部结果归约，前者是否 gather 取决于下游是否消费分片。QKV/FFN 第一层常列切，输出投影/FFN 第二层常行切。增加 TP 会缩小本地矩阵，也会放大通信占比。还要区分 Sequence Parallel 与 Context Parallel：前者常分摊 LayerNorm、Dropout 等激活，后者把注意力序列分布到多卡，需要交换跨卡 K/V；不能把所有序列切分都叫同一种机制。具体边界见 [Megatron 并行策略文档](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html)。
+
+**差距在哪**：新手只知道“多卡数据并行”。高手区分了四种并行策略的适用场景——DP/DDP 解决速度问题，TP/PP 解决显存问题，且知道生产环境的三维并行组合方案。面试官考的是你对大模型训练基础设施的系统性理解。
 
 ---
 
@@ -1645,79 +1718,6 @@ vLLM 的优化不止 PagedAttention：调度器采用连续批处理，让完成
 **追问补充**：PagedAttention主要优化 KV Cache 的物理分配、碎片和共享；Continuous Batching 主要优化调度，把不同请求的 Prefill/Decode 动态编入批次，减少等待和空槽。两者可叠加：前者提高显存利用率与并发上限，后者提高 GPU 执行效率，需分别通过显存占用、批次利用率和吞吐验证。
 
 **差距在哪**：新手只知道“vLLM 快”——没有触及原理。高手从 KV Cache 内存问题出发，讲清了分页思想和具体机制，且用 OS 虚拟内存做类比让面试官秒懂。面试官考的是你对推理优化底层原理的理解——不是调参，是理解为什么这个设计能提升吞吐。
-
----
-
-### Q：DP、DDP、TP、PP——分布式训练并行策略的区别与选型？
-
-> 来源：荣耀大模型算法实习一面【[0907 百度一面 （AI Infra）](https://www.nowcoder.com/feed/main/detail/91f5187146864de5878349a2ecf497ce)追问：大模型中的大矩阵乘法，例如流水线并行或张量并行，你了解吗？】；[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[华为 后训练与强化学习实习一面](https://www.nowcoder.com/feed/main/detail/bd8dc3f838c541bfbf8c5689f2fc2bac)；[曦望 AI Platform 二面](https://www.nowcoder.com/feed/main/detail/b46f3f7761a04a3ea9070c60116f75db)
-
-**新手答**：“多卡就用数据并行。”
-
-**高手答**：
-
-分布式训练的四种并行策略解决的是**不同瓶颈**，不是“多卡就行”：
-
-| 并行策略 | 全称 | 切分什么 | 解决什么瓶颈 |
-|---------|------|---------|------------|
-| **DP** | Data Parallelism | 数据 | 训练速度（单卡吞吐不够） |
-| **DDP** | Distributed Data Parallelism | 数据 | DP 的通信效率（AllReduce 替代 PS） |
-| **TP** | Tensor Parallelism | 模型层内的权重矩阵 | 单层参数太大，一张卡放不下 |
-| **PP** | Pipeline Parallelism | 模型的层（跨层切分） | 总参数太多，一张卡放不下 |
-
-**DP vs DDP——数据并行的两代方案**：
-
-```text
-DP（PyTorch DataParallel）：
-  主卡聚合梯度 → 主卡更新参数 → 广播到其他卡
-  问题：主卡成为通信瓶颈，GPU 利用率不均衡
-
-DDP（DistributedDataParallel）：
-  每张卡独立前向+反向 → AllReduce 同步梯度 → 各卡独立更新
-  优势：无主卡瓶颈，通信与计算可重叠（bucket gradient AllReduce）
-```
-
-生产环境**只用 DDP，不用 DP**——DP 的主卡瓶颈在多卡场景下严重拖慢训练速度。
-
-**TP vs PP——模型并行的两种切法**：
-
-```text
-TP（层内切分）：
-  一个 Attention 层的 Q/K/V 权重矩阵按列切分到多张卡
-  → 每张卡算一部分，再 AllReduce 合并
-  → 通信频繁（每层都要通信），但延迟低（层内并行）
-
-PP（层间切分）：
-  前 N 层放卡 0，后 N 层放卡 1
-  → micro-batch 流水线调度，减少 bubble（空闲等待）
-  → 通信少（只在层间边界传激活值），但有 pipeline bubble
-```
-
-**选型决策框架**：
-
-```mermaid
-flowchart TB
-    Q["模型放得下单卡吗？"] -->|"是"| A["DDP\n（数据并行加速训练）"]
-    Q -->|"否"| Q2["单层放得下单卡吗？"]
-    Q2 -->|"是"| B["PP + DDP\n（层间切分 + 数据并行）"]
-    Q2 -->|"否"| C["TP + PP + DDP\n（三维并行）"]
-```
-
-**实际大模型训练的三维并行**：
-
-训练 70B+ 的大模型时，通常三种并行同时使用：
-
-| 维度 | 策略 | 范围 |
-|------|------|------|
-| 节点内（同机多卡） | TP | 利用 NVLink 高带宽，适合频繁通信 |
-| 节点间（跨机） | PP | 跨机带宽低，PP 通信量小 |
-| 全局 | DDP | 在 TP+PP 分组上再做数据并行 |
-
-Megatron-LM 和 DeepSpeed 的 3D 并行就是这个思路：TP 在机内、PP 在机间、DDP 在全局。
-
-**追问补充**：按 Megatron 常见布局，线性层可沿输出特征做 Column Parallel、沿输入特征做 Row Parallel；后者把局部结果归约，前者是否 gather 取决于下游是否消费分片。QKV/FFN 第一层常列切，输出投影/FFN 第二层常行切。增加 TP 会缩小本地矩阵，也会放大通信占比。还要区分 Sequence Parallel 与 Context Parallel：前者常分摊 LayerNorm、Dropout 等激活，后者把注意力序列分布到多卡，需要交换跨卡 K/V；不能把所有序列切分都叫同一种机制。具体边界见 [Megatron 并行策略文档](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/parallelism-guide.html)。
-
-**差距在哪**：新手只知道“多卡数据并行”。高手区分了四种并行策略的适用场景——DP/DDP 解决速度问题，TP/PP 解决显存问题，且知道生产环境的三维并行组合方案。面试官考的是你对大模型训练基础设施的系统性理解。
 
 ---
 
@@ -1944,50 +1944,9 @@ Transformer 的每一层都是 `LayerNorm(x + Attention(x))` 或 `LayerNorm(x + 
 
 ---
 
-### Q：MoE 架构下为什么参数量大但单 Token 推理成本不一定高？
-
-> 来源：字节春招大模型测开一面；[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)
-
-**新手答**：“因为 MoE 不是所有参数都用到。”
-
-**高手答**：
-
-MoE（Mixture of Experts）的核心设计是**稀疏激活**——模型总参数量很大，但每个 Token 只激活其中一小部分专家。
-
-**具体机制**：
-
-```text
-传统 Dense 模型（如 Llama 70B）：
-  每个 Token → 经过全部 70B 参数 → 计算量 = 70B FLOPs
-
-MoE 模型（如 Mixtral 8x7B，总参 47B）：
-  每个 Token → Router 选择 2/8 个专家 → 只经过 ~14B 参数 → 计算量 ≈ 14B FLOPs
-```
-
-所以 Mixtral 虽然总参数 47B，但推理时每个 Token 的计算量只相当于一个 14B 的 Dense 模型。这就是“参数大但推理成本不高”的原因。
-
-**Router 的工作方式**：
-
-1. 每个 Token 的隐藏状态经过一个轻量的 Gate Network（通常是一个线性层 + Softmax）
-2. Gate 输出每个专家的权重分数
-3. 取 Top-K（通常 K=2）个分数最高的专家
-4. 只将 Token 送入这 K 个专家计算，其余专家不参与
-
-**为什么不是“完全免费”**：
-
-- **显存占用仍然大** — 所有专家的参数都要加载到显存（47B 参数都要放进去），只是计算时不全用
-- **通信开销** — 分布式部署时，Token 路由到不同 GPU 上的专家需要 All-to-All 通信
-- **负载不均衡** — 热门专家过载、冷门专家空闲，需要辅助 Loss 做负载均衡
-
-**一句话总结**：MoE 用“空间换时间”的思路——花更多显存存储全部专家参数，但每次推理只激活一小部分，从而在保持模型容量大的同时控制单 Token 计算成本。
-
-**差距在哪**：新手只说“不是所有参数都用”。高手能解释 Router 机制、Top-K 稀疏激活的具体过程，以及显存大但计算小的本质原因。还能指出 MoE 并非没有代价——显存仍然大、通信有开销。面试官考的是你对模型架构的理解是停留在结论层还是机制层。
-
----
-
 ### Q：现有的大模型性能为什么这么好？
 
-> 来源：字节后端 Agent 开发二面
+> 来源：字节后端 Agent 开发二面；[超聚变 AI 实习面试](https://www.nowcoder.com/feed/main/detail/19861a677f314407a006b13e2df011ca)
 
 **新手答**：“参数量大、数据多。”
 
@@ -2035,6 +1994,47 @@ Kaplan 等人（2020）和 Chinchilla（2022）的研究揭示了**幂律关系*
 **核心认知**：大模型的性能不是单一因素的结果，而是架构设计、规模效应、训练方法、工程优化四个维度**同时到位**的产物。缺少任何一环，同等参数量的模型性能都会大幅下降。
 
 **差距在哪**：新手只提到参数和数据两个维度。高手从架构、规模定律、训练三阶段、工程优化四个层面系统解释，且点出了各因素的贡献不对等和协同效应。面试官考的是你对大模型技术栈的全局理解。
+
+---
+
+### Q：MoE 架构下为什么参数量大但单 Token 推理成本不一定高？
+
+> 来源：字节春招大模型测开一面；[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)
+
+**新手答**：“因为 MoE 不是所有参数都用到。”
+
+**高手答**：
+
+MoE（Mixture of Experts）的核心设计是**稀疏激活**——模型总参数量很大，但每个 Token 只激活其中一小部分专家。
+
+**具体机制**：
+
+```text
+传统 Dense 模型（如 Llama 70B）：
+  每个 Token → 经过全部 70B 参数 → 计算量 = 70B FLOPs
+
+MoE 模型（如 Mixtral 8x7B，总参 47B）：
+  每个 Token → Router 选择 2/8 个专家 → 只经过 ~14B 参数 → 计算量 ≈ 14B FLOPs
+```
+
+所以 Mixtral 虽然总参数 47B，但推理时每个 Token 的计算量只相当于一个 14B 的 Dense 模型。这就是“参数大但推理成本不高”的原因。
+
+**Router 的工作方式**：
+
+1. 每个 Token 的隐藏状态经过一个轻量的 Gate Network（通常是一个线性层 + Softmax）
+2. Gate 输出每个专家的权重分数
+3. 取 Top-K（通常 K=2）个分数最高的专家
+4. 只将 Token 送入这 K 个专家计算，其余专家不参与
+
+**为什么不是“完全免费”**：
+
+- **显存占用仍然大** — 所有专家的参数都要加载到显存（47B 参数都要放进去），只是计算时不全用
+- **通信开销** — 分布式部署时，Token 路由到不同 GPU 上的专家需要 All-to-All 通信
+- **负载不均衡** — 热门专家过载、冷门专家空闲，需要辅助 Loss 做负载均衡
+
+**一句话总结**：MoE 用“空间换时间”的思路——花更多显存存储全部专家参数，但每次推理只激活一小部分，从而在保持模型容量大的同时控制单 Token 计算成本。
+
+**差距在哪**：新手只说“不是所有参数都用”。高手能解释 Router 机制、Top-K 稀疏激活的具体过程，以及显存大但计算小的本质原因。还能指出 MoE 并非没有代价——显存仍然大、通信有开销。面试官考的是你对模型架构的理解是停留在结论层还是机制层。
 
 ---
 
@@ -2478,7 +2478,7 @@ Decoder-only 成为主流不是巧合，而是在**生成任务上效率、扩�
 
 ### Q：客服 Agent 的奖励函数有 Reward Hacking、稀疏、区分度太大（只有完全正确和错误）三个问题，请设计新的 reward 解决至少两个。
 
-> 来源：阿里暑期Agent算法二面【[百度正式批：一面结束第二天就约二面了](https://www.nowcoder.com/discuss/925108144831725568)追问：reward是如何设计的呢？；奖励函数怎么写的？；你的奖励函数具体设计是比较稀疏还是稠密的？】【[MiniMax - 大模型算法岗（后训练 / SFT / RL）](https://www.nowcoder.com/discuss/926272883872075776)追问：RL reward 曲线上升但效果变差的原因是什么？】【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：Reward Hacking 的检测与纠正？】【[百度 正式批 二面 端到端决策规划控制算法工程师](https://www.nowcoder.com/feed/main/detail/af692c37e31d437292d4881b58b24e56)追问：对于DDPG项目的reward，你是如何设计的？】；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[9.18号合合信息多模态大模型算法研究员-一面](https://www.nowcoder.com/discuss/933406132259868672)；[10.20日快手多模态大模型算法工程师一面](https://www.nowcoder.com/discuss/942532364704534528)
+> 来源：阿里暑期Agent算法二面【[百度正式批：一面结束第二天就约二面了](https://www.nowcoder.com/discuss/925108144831725568)追问：reward是如何设计的呢？；奖励函数怎么写的？；你的奖励函数具体设计是比较稀疏还是稠密的？】【[MiniMax - 大模型算法岗（后训练 / SFT / RL）](https://www.nowcoder.com/discuss/926272883872075776)追问：RL reward 曲线上升但效果变差的原因是什么？】【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：Reward Hacking 的检测与纠正？】【[百度 正式批 二面 端到端决策规划控制算法工程师](https://www.nowcoder.com/feed/main/detail/af692c37e31d437292d4881b58b24e56)追问：对于DDPG项目的reward，你是如何设计的？】；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[9.18号合合信息多模态大模型算法研究员-一面](https://www.nowcoder.com/discuss/933406132259868672)；[10.20日快手多模态大模型算法工程师一面](https://www.nowcoder.com/discuss/942532364704534528)；[天娱数科算法工程师一面](https://www.nowcoder.com/feed/main/detail/f2c669157ef04a088d4b384798106a4f)
 
 **新手答**：“给正确的 1 分，错误的 0 分。”
 
@@ -2587,7 +2587,7 @@ R_penalty = 作弊惩罚：套路化回复 + 过度道歉 + 无实质内容
 
 ## Q：Transformer 的整体架构、核心模块与实现流程是什么？
 
-> 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[华为 一面 车BU 多模态大模型 AI算法工程师](https://www.nowcoder.com/feed/main/detail/3f64d287fcab43979808e9441d130ef0)；[迅雷 Agent一面](https://www.nowcoder.com/discuss/932392798559432704)；本轮追问：transformer前馈神经网络的结构，为什么会先提升维度后缩小维度（[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)）；本轮追问：Transformer 的底层原理是什么？为什么以前的卷积神经网络难以实现现在大模型的能力？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[小鹏二面](https://www.nowcoder.com/feed/main/detail/7c2fa3dd92014d038603ba388fb078f4)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[10.13三一树根机器人强化学习算法面经](https://www.nowcoder.com/feed/main/detail/53d2967fbb8449e7a3589186a15c4df9)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[未注明公司 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/637283f5b2ef4767b8458b10b930e568)；[得物 推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/a5a5c4100c4b42b1898c6284ab544f56)；[字节跳动 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/c1fbd2d203714b129e4e09736be5006a)；[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)；[海尔 Agent 系统工程师一面](https://www.nowcoder.com/feed/main/detail/f05864ee1b43409297abd2610078c790)；[思必驰 训推平台一面](https://www.nowcoder.com/feed/main/detail/d0213ef1a15c4ed7bf175f6b326ca597)
+> 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[华为 一面 车BU 多模态大模型 AI算法工程师](https://www.nowcoder.com/feed/main/detail/3f64d287fcab43979808e9441d130ef0)；[迅雷 Agent一面](https://www.nowcoder.com/discuss/932392798559432704)；本轮追问：transformer前馈神经网络的结构，为什么会先提升维度后缩小维度（[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)）；本轮追问：Transformer 的底层原理是什么？为什么以前的卷积神经网络难以实现现在大模型的能力？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[小鹏二面](https://www.nowcoder.com/feed/main/detail/7c2fa3dd92014d038603ba388fb078f4)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)；[10.13三一树根机器人强化学习算法面经](https://www.nowcoder.com/feed/main/detail/53d2967fbb8449e7a3589186a15c4df9)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[未注明公司 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/637283f5b2ef4767b8458b10b930e568)；[得物 推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/a5a5c4100c4b42b1898c6284ab544f56)；[字节跳动 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/c1fbd2d203714b129e4e09736be5006a)；[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)；[海尔 Agent 系统工程师一面](https://www.nowcoder.com/feed/main/detail/f05864ee1b43409297abd2610078c790)；[思必驰 训推平台一面](https://www.nowcoder.com/feed/main/detail/d0213ef1a15c4ed7bf175f6b326ca597)；[华为 AI 应用技术面](https://www.nowcoder.com/feed/main/detail/a7dc754c8dda42c6baba7b9d30b4c38c)
 
 **新手答**：“Transformer主要由嵌入、位置编码、多头注意力、前馈网络和残差归一化组成，通过注意力机制处理序列信息。”
 
@@ -2610,7 +2610,7 @@ Transformer通常由编码器、解码器或仅解码器堆叠构成：输入先
 
 ## Q：预训练与 SFT 在数据、目标函数、计算形态和基础设施上有什么区别？
 
-> 来源：[AI Infra 小厂实习面经](https://www.nowcoder.com/feed/main/detail/166e576d5afa4a298cf9492ed51bed04)；本轮追问：BERT 的预训练任务和下游任务通常分别使用什么 loss？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：后训练数据形态是怎样的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)）；本轮追问：大模型是如何训练的？为什么能够进行 Next Token Prediction？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[阿里云 Agent开发 一二面](https://www.nowcoder.com/feed/main/detail/fee780e1140147fbbad0f23a74e265c6)；[联宝科技秋招AI应用开发AI面面经](https://www.nowcoder.com/feed/main/detail/15a413ed04ef43e0a3061a82bd5ff6bb)；[ai面试](https://www.nowcoder.com/feed/main/detail/9042487b33c54921982d86614598d7ae)；[10.13三一树根机器人强化学习算法面经](https://www.nowcoder.com/feed/main/detail/53d2967fbb8449e7a3589186a15c4df9)；[小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce)；[超聚变 AI 软件工程师（AI 大模型）一面](https://www.nowcoder.com/discuss/948249299312242688)；[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)
+> 来源：[AI Infra 小厂实习面经](https://www.nowcoder.com/feed/main/detail/166e576d5afa4a298cf9492ed51bed04)；本轮追问：BERT 的预训练任务和下游任务通常分别使用什么 loss？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：后训练数据形态是怎样的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)）；本轮追问：大模型是如何训练的？为什么能够进行 Next Token Prediction？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[阿里云 Agent开发 一二面](https://www.nowcoder.com/feed/main/detail/fee780e1140147fbbad0f23a74e265c6)；[联宝科技秋招AI应用开发AI面面经](https://www.nowcoder.com/feed/main/detail/15a413ed04ef43e0a3061a82bd5ff6bb)；[ai面试](https://www.nowcoder.com/feed/main/detail/9042487b33c54921982d86614598d7ae)；[10.13三一树根机器人强化学习算法面经](https://www.nowcoder.com/feed/main/detail/53d2967fbb8449e7a3589186a15c4df9)；[小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce)；[超聚变 AI 软件工程师（AI 大模型）一面](https://www.nowcoder.com/discuss/948249299312242688)；[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)；[小红书 AI 全栈二面](https://www.nowcoder.com/feed/main/detail/f9d0229e8501404aa71d86e1e8b282e7)
 
 **新手答**：“预训练用海量无标注数据学习通用能力，SFT 用问答数据让模型学会对话。”
 
@@ -2637,7 +2637,7 @@ Transformer通常由编码器、解码器或仅解码器堆叠构成：输入先
 
 ## Q：训练后量化的完整流程是什么？粒度、校准方法和离群值如何共同影响精度？
 
-> 来源：[摩尔线程 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/e1ac5e7fccf243c5898394d80911b3c0)、[智谱 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/846a09e34fea4fe9a7e14da2a88e3f72)、[百度 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/e7b7f56f4f0e4752a08c6b78566324f0)；本轮追问：模型量化是怎么做的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/64868531af8d424b8aa55f46e313b478)）；[中兴 GPU 算子开发技术面试](https://www.nowcoder.com/feed/main/detail/634456784b3347c395dfac00bc24c0a5)；[未注明公司 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/637283f5b2ef4767b8458b10b930e568)；[阿里千问事业部 推理技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce)
+> 来源：[摩尔线程 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/e1ac5e7fccf243c5898394d80911b3c0)、[智谱 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/846a09e34fea4fe9a7e14da2a88e3f72)、[百度 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/e7b7f56f4f0e4752a08c6b78566324f0)；本轮追问：模型量化是怎么做的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/64868531af8d424b8aa55f46e313b478)）；[中兴 GPU 算子开发技术面试](https://www.nowcoder.com/feed/main/detail/634456784b3347c395dfac00bc24c0a5)；[未注明公司 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/637283f5b2ef4767b8458b10b930e568)；[阿里千问事业部 推理技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce)；[联芸科技二面](https://www.nowcoder.com/feed/main/detail/28c529a309df4662afd07393dc13aa3a)
 
 **新手答**：“准备一批校准数据，统计最大最小值，再把 FP16 权重转成 INT8 或 INT4。”
 
@@ -2651,13 +2651,15 @@ MinMax 实现简单，但单个离群值会拉大范围；Percentile 通过裁�
 
 **追问补充**：先区分浮点精度转换、低比特权重量化与激活量化。FP16不等同INT8/INT4；PTQ通常在训练后确定表示或校准参数，QAT在训练中模拟相关量化误差，但不同方案是否需要校准、额外训练及支持哪些算子，须核对实现。以同一任务比较精度、显存、端到端延迟和兼容性，不能承诺低位宽必然更快。
 
+**追问补充**：以 [TensorRT 量化说明](https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/work-with-quantized-types.html)中的显式量化为例，导出后核对量化与反量化节点、尺度及输入形状。依次对照原模型、导出模型与目标设备上的引擎，定位首次明显偏离的层，再试更有代表性的校准数据或让敏感层保留高精度。
+
 **差距在哪**：新手把 PTQ 当类型转换，高手把校准分布、粒度、离群值、Kernel 支持和端到端验收串成一条决策链。
 
 ---
 
 ## Q：Transformer 自注意力机制的原理、计算过程与作用是什么？
 
-> 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)；[小鹏二面](https://www.nowcoder.com/feed/main/detail/7c2fa3dd92014d038603ba388fb078f4)；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce)；[得物 推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/a5a5c4100c4b42b1898c6284ab544f56)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/0979eecf57104fd483c8ad5c58e6632c)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)；[小鹏二面](https://www.nowcoder.com/feed/main/detail/7c2fa3dd92014d038603ba388fb078f4)；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[腾讯混元 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/848f8b4430be4385ba403732f3a64cd0)；[小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce)；[得物 推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/a5a5c4100c4b42b1898c6284ab544f56)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/0979eecf57104fd483c8ad5c58e6632c)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[面壁智能大模型评测算法实习一面](https://www.nowcoder.com/discuss/954395043299590144)
 
 **新手答**：“自注意力会根据序列中不同 token 的相关性计算权重，让每个 token 聚合其他 token 的信息。”
 
@@ -2785,6 +2787,35 @@ flowchart TB
 
 ---
 
+## Q：Agentic CPT、SFT、RL 三阶段分别训练什么能力？
+
+> 来源：字节跳动/AI Agent 秋招一面【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：后训练全链路（数据→SFT→RL）详细介绍？】；本轮追问：请介绍一下目前的大模型训练流程。（[本轮追问](https://www.nowcoder.com/discuss/927984221740630016)）；本轮追问：SFT 流程是什么？（[敦煌网推荐算法](https://www.nowcoder.com/feed/main/detail/915613d6a3274e87b815a85ca8002a45)）；[科大讯飞后训练强化学习一面](https://www.nowcoder.com/discuss/952962325076635648)；[百度大模型算法二面](https://www.nowcoder.com/discuss/952267085965533184)
+
+**新手答**：“CPT 学领域知识，SFT 学格式，RL 提升效果。”
+
+**高手答**：
+
+三阶段解决的问题不同：
+
+| 阶段 | 主要数据 | 核心目标 |
+|------|----------|----------|
+| Agentic CPT | 领域文档、代码、工具说明、交互日志 | 建立领域表征和环境先验 |
+| SFT | 高质量示范轨迹 | 学会协议、工具格式、规划和恢复范式 |
+| RL | 可执行环境中的在线采样轨迹 | 超越示范，优化任务成功率、成本和安全 |
+
+CPT 不能替代 RAG，它适合稳定、通用的领域模式，不适合频繁变化的事实；SFT 要覆盖成功、澄清和失败恢复轨迹，避免模型只会“顺风局”；RL 的奖励应包含任务完成、工具正确性、效率和安全，并通过 KL 约束防止破坏已有能力。
+
+工程上不是固定三段全做：基座已懂领域且示范足够时可跳过 CPT；没有可靠可验证环境时不要贸然上 RL。每阶段都要用同一套端到端基准验收，避免局部 loss 下降却任务成功率变差。
+
+
+SFT 流程通常是：收集并脱敏示范数据，清洗去重、统一对话和工具调用格式，按任务划分训练集、验证集和测试集；设置监督目标训练并监控验证指标，保存候选检查点，再用端到端任务、格式正确率和安全边界评测，抽查 bad case 后迭代数据。
+
+**追问补充**：先问清团队对 mid-training 的定义。若指通用预训练与指令微调之间的专项继续训练，用固定预算对比目标域留出损失、下游任务收益与通用能力回退；不要把训练损失下降当成指令遵循已经改善。
+
+**差距在哪**：新手只背训练名词，高手能说明每阶段的数据、能力边界、可跳过条件和统一验收标准。面试官考的是 Agent 后训练方案设计。
+
+---
+
 ## Q：LoRA 应该挂在哪些层？rank、alpha 和 dropout 如何共同影响效果？
 
 > 来源：Shopee 大模型一面（2026-08-22）【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：LoRA 的 rank 值越大越好吗？为什么？】；本轮追问：LoRA如何初始化？A、B为什么不能全0？A、B矩阵哪一个初始化为0？（[本轮追问](https://www.nowcoder.com/discuss/926468630819213312)）；本轮追问：LoRA 是什么？（[本轮追问](https://www.nowcoder.com/discuss/926677767104532480)）；[pdd 9.19 线下面试](https://www.nowcoder.com/feed/main/detail/7c13db0617cd41f49ed495cebfe04482)；[小鹏二面](https://www.nowcoder.com/feed/main/detail/7c2fa3dd92014d038603ba388fb078f4)
@@ -2800,6 +2831,18 @@ flowchart TB
 **追问补充**：[LoRA 原论文](https://arxiv.org/html/2106.09685v2)冻结原权重，以低秩矩阵表示增量，常见形式为 `W = W0 + (alpha/r)BA`。A 随机、B 为零时初始增量为零，B 可先获得梯度；若两者都为零，这条双线性更新路径的梯度也为零。实现中还应核对缩放规则及实际训练参数。
 
 **差距在哪**：新手背默认配置，高手从能力目标、容量、缩放和消融实验解释选层与超参数。
+
+---
+
+## Q：Agentic RL 与普通 LLM RL 的核心差异是什么？
+
+> 来源：腾讯大模型算法岗一二面（2026-08-22）【[腾讯（WXG）- 大模型算法岗（一面）](https://www.nowcoder.com/discuss/925163074921709568)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异是什么？】【[字节跳动 - 大模型算法岗（强化学习方向）](https://www.nowcoder.com/discuss/925523582761857024)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异是什么？】【[腾讯（CSIG）- 大模型算法岗（RLHF 与多模态）](https://www.nowcoder.com/discuss/925526785003909120)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异是什么？】【[字节跳动 - 大模型算法岗（RL/后训练方向）](https://www.nowcoder.com/discuss/926272098744438784)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异？】；[面壁智能大模型评测算法实习二面](https://www.nowcoder.com/feed/main/detail/1cee5bf1915d42f091054916b4022650)
+
+**新手答**：“Agentic RL 的轨迹更长，还包含工具调用。”
+
+**高手答**：Agentic RL 优化的是部分可观测环境中的多步状态转移，动作包含语言、工具和等待，奖励常来自外部终态且延迟稀疏；策略还受权限、成本和不可逆副作用约束。训练需可重置沙箱、工具版本、用户模拟器和轨迹级信用分配，并保留恢复/澄清动作。普通文本 RL 更接近单次响应偏好，环境和副作用更弱。
+
+**差距在哪**：新手只看到长度，高手看到环境、动作空间、信用分配和安全约束都改变了。
 
 ---
 
@@ -2838,45 +2881,6 @@ SFT 数据的作用是把通用模型调整到特定任务的输入输出格式�
 强模型自举只能生成候选，不能把虚构 observation 当真值。工具结果、权限和最终状态必须由环境或规则验证，抽样再由人工审计。
 
 **差距在哪**：新手把轨迹当“带工具标签的对话”，高手理解它是状态转移数据，并用可执行环境、用户模拟器和验证器保证真实性。
-
----
-
-## Q：Agentic CPT、SFT、RL 三阶段分别训练什么能力？
-
-> 来源：字节跳动/AI Agent 秋招一面【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：后训练全链路（数据→SFT→RL）详细介绍？】；本轮追问：请介绍一下目前的大模型训练流程。（[本轮追问](https://www.nowcoder.com/discuss/927984221740630016)）；本轮追问：SFT 流程是什么？（[敦煌网推荐算法](https://www.nowcoder.com/feed/main/detail/915613d6a3274e87b815a85ca8002a45)）
-
-**新手答**：“CPT 学领域知识，SFT 学格式，RL 提升效果。”
-
-**高手答**：
-
-三阶段解决的问题不同：
-
-| 阶段 | 主要数据 | 核心目标 |
-|------|----------|----------|
-| Agentic CPT | 领域文档、代码、工具说明、交互日志 | 建立领域表征和环境先验 |
-| SFT | 高质量示范轨迹 | 学会协议、工具格式、规划和恢复范式 |
-| RL | 可执行环境中的在线采样轨迹 | 超越示范，优化任务成功率、成本和安全 |
-
-CPT 不能替代 RAG，它适合稳定、通用的领域模式，不适合频繁变化的事实；SFT 要覆盖成功、澄清和失败恢复轨迹，避免模型只会“顺风局”；RL 的奖励应包含任务完成、工具正确性、效率和安全，并通过 KL 约束防止破坏已有能力。
-
-工程上不是固定三段全做：基座已懂领域且示范足够时可跳过 CPT；没有可靠可验证环境时不要贸然上 RL。每阶段都要用同一套端到端基准验收，避免局部 loss 下降却任务成功率变差。
-
-
-SFT 流程通常是：收集并脱敏示范数据，清洗去重、统一对话和工具调用格式，按任务划分训练集、验证集和测试集；设置监督目标训练并监控验证指标，保存候选检查点，再用端到端任务、格式正确率和安全边界评测，抽查 bad case 后迭代数据。
-
-**差距在哪**：新手只背训练名词，高手能说明每阶段的数据、能力边界、可跳过条件和统一验收标准。面试官考的是 Agent 后训练方案设计。
-
----
-
-## Q：Agentic RL 与普通 LLM RL 的核心差异是什么？
-
-> 来源：腾讯大模型算法岗一二面（2026-08-22）【[腾讯（WXG）- 大模型算法岗（一面）](https://www.nowcoder.com/discuss/925163074921709568)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异是什么？】【[字节跳动 - 大模型算法岗（强化学习方向）](https://www.nowcoder.com/discuss/925523582761857024)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异是什么？】【[腾讯（CSIG）- 大模型算法岗（RLHF 与多模态）](https://www.nowcoder.com/discuss/925526785003909120)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异是什么？】【[字节跳动 - 大模型算法岗（RL/后训练方向）](https://www.nowcoder.com/discuss/926272098744438784)追问：智能体强化学习（Agentic RL）与传统 RL 在训练范式和信用分配上的核心差异？】
-
-**新手答**：“Agentic RL 的轨迹更长，还包含工具调用。”
-
-**高手答**：Agentic RL 优化的是部分可观测环境中的多步状态转移，动作包含语言、工具和等待，奖励常来自外部终态且延迟稀疏；策略还受权限、成本和不可逆副作用约束。训练需可重置沙箱、工具版本、用户模拟器和轨迹级信用分配，并保留恢复/澄清动作。普通文本 RL 更接近单次响应偏好，环境和副作用更弱。
-
-**差距在哪**：新手只看到长度，高手看到环境、动作空间、信用分配和安全约束都改变了。
 
 ---
 
@@ -2977,6 +2981,22 @@ Clip 约束单样本概率比率，KL 衡量策略分布整体偏移，两者不
 
 ---
 
+## Q：OPD（On-Policy Distillation）是什么？与强化学习有什么关系，对教师模型有什么要求？
+
+> 来源：[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)；[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[10.20日快手多模态大模型算法工程师一面](https://www.nowcoder.com/discuss/942532364704534528)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[科大讯飞后训练强化学习一面](https://www.nowcoder.com/discuss/952962325076635648)
+
+**新手答**：“OPD 是让学生模型在自己的生成分布上学习教师模型的概率分布，可看作结合了模仿学习和强化学习思想的训练方法。”
+
+**高手答**：
+
+OPD让学生先按自身策略采样，再用教师对这些轨迹的逐 token 概率与学生概率形成似然比或奖励，优化学生策略，因此属于策略优化式蒸馏，而不是单纯对固定教师样本做监督学习。[Scaling Reasoning Efficiently via Relaxed On-Policy Distillation](https://arxiv.org/abs/2603.11137)指出其核心收益是减少分布错配，但比普通交叉熵更易因奖励尖峰、长链累积和教师不确定性而不稳定；可用裁剪、掩码、KL约束和可靠区域过滤缓解。[Trust Region On-Policy Distillation](https://arxiv.org/abs/2606.01249)进一步强调信任域。它与RL共享采样、奖励和策略更新框架，但奖励主要来自教师而非环境；与DPO不同，DPO通常用偏好对做离线相对优化。教师应更强、概率输出可靠、覆盖学生探索区域且推理成本可承受。应验证任务成功率、校准度、KL、长度偏差、崩溃率和不同采样温度下的鲁棒性。
+
+**追问补充**：需先明确使用哪一种 OPD 目标。例如 [Thinking Machines 的实现](https://thinkingmachines.ai/blog/on-policy-distillation/)在学生生成轨迹上使用教师与学生的逐 Token 对数概率构造反向 KL 学习信号。监督粒度、掩码和更新方式必须与算法一致，不能把额外 KL、熵项或 PPO clipping 当作所有 OPD 的固定组成；训练稳定性仍需独立评估。
+
+**差距在哪**：浅层回答只把OPD说成“教师教学生”，深入回答要辨析其on-policy分布、教师概率奖励、稳定性控制，以及与RL和DPO的边界。
+
+---
+
 ## Q：Tool-use 轨迹长度与任务复杂度有什么关系？训练数据应如何分布？
 
 > 来源：唯品会/大模型算法实习；本轮追问：序列长度怎么确定的？（[本轮追问](https://www.nowcoder.com/discuss/927381090602348544)）；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)
@@ -3057,19 +3077,23 @@ GRPO的核心是对同一提示采样一组回答，用组内奖励的均值和�
 
 ---
 
-## Q：OPD（On-Policy Distillation）是什么？与强化学习有什么关系，对教师模型有什么要求？
+## Q：推荐系统中的意向筛选与多目标精排如何分工？
 
-> 来源：[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)；[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[10.20日快手多模态大模型算法工程师一面](https://www.nowcoder.com/discuss/942532364704534528)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：[10.12京东金融推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/ecc02b93de0643c797cbc516e736fea7)；[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[快手直播推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/6c4d7f109682426cb0372c6de154bf0c)
 
-**新手答**：“OPD 是让学生模型在自己的生成分布上学习教师模型的概率分布，可看作结合了模仿学习和强化学习思想的训练方法。”
+**新手答**：“意向筛选先从大规模物品中筛出用户可能感兴趣的候选，精排再综合点击、转化等目标决定最终展示顺序。”
 
 **高手答**：
 
-OPD让学生先按自身策略采样，再用教师对这些轨迹的逐 token 概率与学生概率形成似然比或奖励，优化学生策略，因此属于策略优化式蒸馏，而不是单纯对固定教师样本做监督学习。[Scaling Reasoning Efficiently via Relaxed On-Policy Distillation](https://arxiv.org/abs/2603.11137)指出其核心收益是减少分布错配，但比普通交叉熵更易因奖励尖峰、长链累积和教师不确定性而不稳定；可用裁剪、掩码、KL约束和可靠区域过滤缓解。[Trust Region On-Policy Distillation](https://arxiv.org/abs/2606.01249)进一步强调信任域。它与RL共享采样、奖励和策略更新框架，但奖励主要来自教师而非环境；与DPO不同，DPO通常用偏好对做离线相对优化。教师应更强、概率输出可靠、覆盖学生探索区域且推理成本可承受。应验证任务成功率、校准度、KL、长度偏差、崩溃率和不同采样温度下的鲁棒性。
+意向筛选解决“从海量内容中留下哪些候选”的效率和召回问题，通常更重视覆盖率、相关性与延迟；多目标精排解决“候选如何排序”，在点击、转化、留存、收益或体验之间做约束下的权衡。两者不能简单理解为前后两个任意打分器：筛选过严会造成不可逆的召回损失，精排权重失衡则可能放大偏置或伤害长期指标。工程上要分别建立标注、特征和评估集，校准不同任务的输出，按用户、场景和流量分群验证，并用线上实验观察延迟、业务指标及安全约束。多任务建模可参考 [TensorFlow 多任务推荐示例](https://www.tensorflow.org/recommenders/examples/multitask)，但离线提升不等于线上收益。
 
-**追问补充**：需先明确使用哪一种 OPD 目标。例如 [Thinking Machines 的实现](https://thinkingmachines.ai/blog/on-policy-distillation/)在学生生成轨迹上使用教师与学生的逐 Token 对数概率构造反向 KL 学习信号。监督粒度、掩码和更新方式必须与算法一致，不能把额外 KL、熵项或 PPO clipping 当作所有 OPD 的固定组成；训练稳定性仍需独立评估。
+**追问补充**：这里的特征贡献度既可用于打标模型学习意向，也可用于后续排序，但两者目标和训练数据应分开。toC 通常先多路召回，再由精排模型联合点击、转化、留存等目标排序，并校准权重、处理曝光偏差后用线上实验验证。
 
-**差距在哪**：浅层回答只把OPD说成“教师教学生”，深入回答要辨析其on-policy分布、教师概率奖励、稳定性控制，以及与RL和DPO的边界。
+**追问补充**：DIN中用候选物品作为注意力查询，对用户历史行为按相关性加权聚合，再与候选及用户特征交互。多目标建模可采用共享底层加多任务塔或MMoE，各任务分别预测点击、转化等并组合损失；权重需校准，并按目标分布和线上指标验证。
+
+**追问补充**：请求级选一个结果和逐候选估计多种行为概率不是同一个目标。后者允许按业务目标调整融合权重、处理库存等硬约束并解释排序。直接选优时要另外验证候选集变化、缺失反馈和目标切换后的稳定性。
+
+**差距在哪**：浅层回答只描述“先过滤、后排序”，深入回答还要说明召回损失、多目标校准、分群评估以及离线与线上指标的差异。
 
 ---
 
@@ -3254,6 +3278,22 @@ OCR不只是“识字”：低资源语言缺少标注和词表，复杂版面�
 
 ---
 
+## Q：Semantic ID 在内容表示与推荐系统中的作用是什么？
+
+> 来源：[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)；[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)
+
+**新手答**：“Semantic ID 是把内容转换成离散、具有语义信息的编号，便于模型统一表示、检索和推荐。”
+
+**高手答**：
+
+Semantic ID（SID）通常把文本、画面、音频或多模态内容经过编码器与量化器，映射为一组离散代码，作为推荐模型或生成模型的输入、输出或检索键。它比原始高维向量更适合序列建模，也可能帮助相似内容共享表示、缓解部分冷启动。工程上要关注码本覆盖、碰撞、热门内容偏置、内容更新导致的ID漂移，以及SID是否被误当成稳定业务主键；业务主键、版本和原始特征仍需保留。验证应做离线召回率、排序指标、覆盖率、长尾与冷启动分桶，并通过消融实验和线上灰度观察延迟、点击质量及分布漂移。离散化带来压缩和可生成性，但会损失细粒度信息，码本维护也增加训练与发布复杂度。
+
+**追问补充**：[生成式检索论文](https://arxiv.org/abs/2305.05065)用语义编码表示物品。实践中可分别统计发生冲突的编码占比和落入冲突组的物品占比。若多个物品共享前三段编码，可在组内分配唯一尾码；尾码只用于区分身份，不能把尾码差异解释成语义距离。
+
+**差距在哪**：浅层回答只说明“把内容编号”，深层回答还要讲离散化机制、碰撞与漂移边界，以及离线消融和线上灰度如何验证收益。
+
+---
+
 ## Q：大模型温度参数的作用是什么？实际使用时如何选择？
 
 > 来源：[乐言科技一面](https://www.nowcoder.com/feed/main/detail/70faa87a0e1046a68c864a2a7c4c6789)；[上海代码一行科技公司 - 9月10日- 一面-秋招](https://www.nowcoder.com/discuss/929791548588294144)；[佰聆数据 助理AI应用开发工程师](https://www.nowcoder.com/feed/main/detail/3e95d47e9d4d40e09b1e5f2e8daf06c9)
@@ -3265,6 +3305,22 @@ OCR不只是“识字”：低资源语言缺少标注和词表，复杂版面�
 Temperature 是解码阶段的采样参数：对模型输出的 logits 按温度缩放后再计算概率，温度低会放大高概率 token，结果更确定；温度高会拉平分布，增加多样性，也增加跑题、格式错误和幻觉风险。它不等于训练强度，也不能单独提升模型能力。工程上应结合任务选择：代码、结构化输出和事实问答偏低，并配合约束解码、校验和重试；创意生成可适当提高，但要用人工偏好、重复率、格式通过率和任务成功率评估，而不是凭感觉。部分产品隐藏该参数，可能是因为后训练已把输出稳定性、推理策略和采样策略封装起来，并不代表 temperature 在所有模型中失效；具体变化通常涉及后训练与服务侧解码策略，而非某个统一训练阶段。
 
 **差距在哪**：浅层只会说“温度越高越随机”，深入回答还要说明 logits 变换、解码边界、任务选择、评估指标，以及模型将采样策略封装后的工程原因。
+
+---
+
+## Q：传统推荐系统的完整链路是什么？
+
+> 来源：[敦煌网推荐算法](https://www.nowcoder.com/feed/main/detail/915613d6a3274e87b815a85ca8002a45)；[快手直播推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/6c4d7f109682426cb0372c6de154bf0c)；[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)
+
+**新手答**：“传统推荐通常经过用户画像、召回、排序和重排，最后把结果展示给用户并根据反馈更新模型。”
+
+**高手答**：
+
+传统推荐链路通常是数据采集与清洗、特征和用户画像、候选召回、粗排、精排、重排、策略过滤与曝光，再把点击、停留、转化和负反馈回流训练。召回强调覆盖率和低延迟，可用协同过滤、内容匹配、热门或规则多路合并；排序利用特征模型估计点击或转化，重排处理多样性、去重、库存、业务约束和探索。工程上要关注特征时效、训练服务一致性、冷启动、反馈偏差、延迟预算和降级兜底。验证不能只看离线 AUC，还需分层离线评估、线上 A/B 测试，观察 CTR、转化、留存、覆盖和长期生态；相关性、收益、公平性与探索成本需要权衡。
+
+**追问补充**：不能从“生成式少了一个检索阶段”推出训练更便宜。对齐候选库、刷新频率和最终质量后，比较物品编码、训练、索引更新、约束解码和重排的总开销；还要测新物品从上线到可被推荐的延迟。
+
+**差距在哪**：浅层只罗列画像、召回、排序，深入回答还要说明数据回流、各阶段目标、冷启动与约束，以及离线指标和线上实验的验证边界。
 
 ---
 
@@ -3281,6 +3337,22 @@ Temperature 是解码阶段的采样参数：对模型输出的 logits 按温度
 **追问补充**：结果异常时先固定数据、代码和评测集复现，并按任务、长度、来源等切片定位；再检查标签噪声、数据污染、分布偏移及训练目标是否匹配。除调参外，可清洗或重采样数据、修正目标与损失、调整训练样本构造或回滚检查点，并用消融实验验证改动。
 
 **差距在哪**：浅层回答只会罗列数据和算力问题，深入回答应能建立数据—优化—系统的诊断链路，并说明实验验证、成本与合规权衡。
+
+---
+
+## Q：监督学习、无监督学习与强化学习分别以什么作为训练信号？
+
+> 来源：[CVTE 一面](https://www.nowcoder.com/discuss/932319671578030080)；[联宝科技秋招AI应用开发AI面面经](https://www.nowcoder.com/feed/main/detail/15a413ed04ef43e0a3061a82bd5ff6bb)；[百度大模型算法二面](https://www.nowcoder.com/discuss/952267085965533184)
+
+**新手答**：“有监督学习依赖带标签数据，无监督学习从无标签数据中发现结构，强化学习则通过环境反馈的奖励或惩罚来学习。”
+
+**高手答**：
+
+三者的核心差异在训练信号来源：有监督学习使用输入与目标标签计算损失，信号明确但依赖标注质量，需防止标签泄漏和分布偏移；无监督学习没有人工目标，通常依据重构、对比、聚类或密度等自定义目标，从数据内部结构产生信号，评估更困难；强化学习以环境状态、动作和奖励序列为信号，优化长期回报，存在延迟奖励、探索风险和样本效率问题。工程上应分别验证离线指标、泛化能力和在线安全性，不能把无监督相关性或短期奖励直接等同于业务目标。
+
+**追问补充**：情感分析通常已有明确类别和业务标签，监督学习可直接学习评论文本到正面、负面等目标的映射，并用准确率、召回率等指标验证。无监督聚类得到的簇未必对应情感类别，还需人工解释和命名，难以直接满足分类目标。
+
+**差距在哪**：浅层回答只会背诵“标签、无标签、奖励”，深入回答还应说明损失或回报机制、数据与探索约束，以及如何评估泛化和长期效果。
 
 ---
 
@@ -3302,21 +3374,23 @@ Temperature 是解码阶段的采样参数：对模型输出的 logits 按温度
 
 ---
 
-## Q：推荐系统中的意向筛选与多目标精排如何分工？
+## Q：用户行为序列如何构建、截断或补齐，并处理不同长度的输入？
 
-> 来源：[10.12京东金融推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/ecc02b93de0643c797cbc516e736fea7)；[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[快手直播推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/6c4d7f109682426cb0372c6de154bf0c)
 
-**新手答**：“意向筛选先从大规模物品中筛出用户可能感兴趣的候选，精排再综合点击、转化等目标决定最终展示顺序。”
+**新手答**：“按时间组织用户行为，限制最大长度，短序列补齐并用mask避免填充值参与学习。”
 
 **高手答**：
 
-意向筛选解决“从海量内容中留下哪些候选”的效率和召回问题，通常更重视覆盖率、相关性与延迟；多目标精排解决“候选如何排序”，在点击、转化、留存、收益或体验之间做约束下的权衡。两者不能简单理解为前后两个任意打分器：筛选过严会造成不可逆的召回损失，精排权重失衡则可能放大偏置或伤害长期指标。工程上要分别建立标注、特征和评估集，校准不同任务的输出，按用户、场景和流量分群验证，并用线上实验观察延迟、业务指标及安全约束。多任务建模可参考 [TensorFlow 多任务推荐示例](https://www.tensorflow.org/recommenders/examples/multitask)，但离线提升不等于线上收益。
+先定义行为事件、去重规则、时间戳与训练预测时点，再按当时可见历史构建序列；点击、购买、停留等事件应保留类型与时间信息，不能把预测目标之后的交互泄漏进输入。最大长度要按历史分布、时效价值、模型预算和任务指标选择，不能脱离数据固定说越长越好。[SASRec作者实现](https://github.com/kang205/SASRec/blob/master/sampler.py)展示保留最近交互、右对齐并补零的具体例子，不代表所有推荐模型都必须同样处理。
 
-**追问补充**：这里的特征贡献度既可用于打标模型学习意向，也可用于后续排序，但两者目标和训练数据应分开。toC 通常先多路召回，再由精排模型联合点击、转化、留存等目标排序，并校准权重、处理曝光偏差后用线上实验验证。
+短序列需padding mask，因果预测还要防止看到未来；[对应注意力实现](https://github.com/kang205/SASRec/blob/master/modules.py)分别处理padding与因果遮挡。长序列可截取近期窗口、按会话切分或保留关键行为，但取舍应做消融。验证按冷启动、短/长历史、活跃度和时间跨度分桶，同时观察召回、排序、延迟和内存；训练与服务的排序、截断方向、ID版本与mask必须一致，否则离线效果可能无法复现。
 
-**追问补充**：DIN中用候选物品作为注意力查询，对用户历史行为按相关性加权聚合，再与候选及用户特征交互。多目标建模可采用共享底层加多任务塔或MMoE，各任务分别预测点击、转化等并组合损失；权重需校准，并按目标分布和线上指标验证。
+**追问补充**：生成式模型通常以用户历史序列、候选物品及上下文作为输入，输出下一个物品、排序列表或文本化推荐结果。训练样本按时间切分，用历史预测未来行为，正样本取真实后续交互，负样本随机或按曝光候选采样；训练与推理必须保持同样的序列截断、padding和候选构造规则。
 
-**差距在哪**：浅层回答只描述“先过滤、后排序”，深入回答还要说明召回损失、多目标校准、分群评估以及离线与线上指标的差异。
+**追问补充**：个人序列按用户和事件时间组织，群体序列可概括同一时段同类用户的兴趣变化。统一建模时明确标记来源和时间，只允许使用预测时刻之前的统计，避免群体特征提前泄露未来点击。
+
+**差距在哪**：输入契约、时间泄漏、截断与mask比报一个长度更重要，还要验证长短历史和冷启动的不同影响。
 
 ---
 
@@ -3396,6 +3470,18 @@ Agent 轨迹通常交错出现 `assistant action -> environment observation -> a
 
 ---
 
+## Q：为什么在排序链路中同时使用 LightGBM 和 LambdaRank？
+
+> 来源：[本轮面经（文章 77）](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)；[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)
+
+**新手答**：“LightGBM 是模型，LambdaRank 是排序算法，组合起来效果好。”
+
+**高手答**：LightGBM 是梯度提升树框架，LambdaRank 是按交换对排序指标收益构造梯度的目标思想，二者可以组合成树模型排序器。Lambda 梯度把 NDCG 等位置权重纳入训练，适合有 query 分组和相对偏好的排序数据；训练前要保证 group 边界、曝光偏差、缺失反馈和负样本策略正确。选型时比较 pointwise/pairwise/listwise 目标的离线排序指标、线上延迟与稳定性，避免把框架名称误当成两个独立模型叠加。
+
+**差距在哪**：新手只会背名词，高手能说明目标函数、分组数据和曝光偏差。
+
+---
+
 ## Q：GRPO 训练数据如何构建与筛选？
 
 > 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)
@@ -3452,20 +3538,6 @@ ViT（Vision Transformer）把图像切成固定大小的 patch，将每个 patc
 
 ---
 
-## Q：Semantic ID 在内容表示与推荐系统中的作用是什么？
-
-> 来源：[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)
-
-**新手答**：“Semantic ID 是把内容转换成离散、具有语义信息的编号，便于模型统一表示、检索和推荐。”
-
-**高手答**：
-
-Semantic ID（SID）通常把文本、画面、音频或多模态内容经过编码器与量化器，映射为一组离散代码，作为推荐模型或生成模型的输入、输出或检索键。它比原始高维向量更适合序列建模，也可能帮助相似内容共享表示、缓解部分冷启动。工程上要关注码本覆盖、碰撞、热门内容偏置、内容更新导致的ID漂移，以及SID是否被误当成稳定业务主键；业务主键、版本和原始特征仍需保留。验证应做离线召回率、排序指标、覆盖率、长尾与冷启动分桶，并通过消融实验和线上灰度观察延迟、点击质量及分布漂移。离散化带来压缩和可生成性，但会损失细粒度信息，码本维护也增加训练与发布复杂度。
-
-**差距在哪**：浅层回答只说明“把内容编号”，深层回答还要讲离散化机制、碰撞与漂移边界，以及离线消融和线上灰度如何验证收益。
-
----
-
 ## Q：一条完整的 Agent trajectory 数据结构应包含哪些字段？
 
 > 来源：[字节算法（Agent）凉经](https://www.nowcoder.com/feed/main/detail/6d80836574e647d39eb9842dc4131ace)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)
@@ -3477,6 +3549,20 @@ Semantic ID（SID）通常把文本、画面、音频或多模态内容经过编
 完整 trajectory 不只是消息列表，还应包含任务与会话ID、时间戳、环境或用户上下文、初始目标和约束；逐步记录 observation、模型输入、提示版本、思考过程的可审计摘要、action、工具参数、返回值、状态变化、重试和异常。结尾记录最终答案、终止原因、人工或自动评价、奖励，以及延迟、token、费用等成本信息。还要标注模型、工具、数据和策略版本，便于复现、回放和归因；敏感字段应脱敏、分级访问并设置保留周期。生产采集需保证事件顺序、唯一事件ID和幂等写入，处理流式中断与工具结果缺失。验证可用回放一致性、字段完整率、轨迹有效性和离线评估检查；保留越多越利于诊断，但会增加隐私、存储和泄露风险。
 
 **差距在哪**：浅层回答只列出输入、动作和结果，深层回答还要覆盖版本、状态、异常、成本、评价、可回放性、幂等采集及隐私边界。
+
+---
+
+## Q：SFT 训练阶段不使用测试集时，如何评估训练效果？
+
+> 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[科大讯飞后训练强化学习一面](https://www.nowcoder.com/discuss/952962325076635648)
+
+**新手答**：“不使用测试集时，可以从训练集划分验证集，用验证集 loss、准确率等指标观察泛化效果，并在训练结束后再用测试集做最终评估。”
+
+**高手答**：
+
+SFT 阶段可以从训练数据中按样本或按任务来源划分独立验证集，测试集全程封存，只在最终模型和候选 checkpoint 确定后评估。训练过程中同时观察训练/验证 loss、困惑度、长度分布、重复率和异常输出，并用覆盖真实场景的任务评测集检查指令遵循、事实性、安全边界和格式正确率。验证集应去重、避免同源样本泄漏，时间序列或用户数据还要按主体隔离；否则指标会虚高。选择 checkpoint 不能只看单一 loss，可设定多指标门槛、固定提示和解码参数，保留人工抽检与失败案例回归。若反复根据验证集调参，它也会逐渐成为“间接训练集”，因此应保留另一份未触碰的最终评测集，必要时做多轮交叉验证或按数据来源分层验证。
+
+**差距在哪**：浅层回答只会提到划分验证集，深层考点是防泄漏、指标组合、checkpoint 选择、人工评测以及验证集被反复使用后的偏差。
 
 ---
 
@@ -3512,22 +3598,6 @@ Prompt和微调应按职责分工结合：Prompt负责即时注入任务目标�
 
 ---
 
-## Q：监督学习、无监督学习与强化学习分别以什么作为训练信号？
-
-> 来源：[CVTE 一面](https://www.nowcoder.com/discuss/932319671578030080)；[联宝科技秋招AI应用开发AI面面经](https://www.nowcoder.com/feed/main/detail/15a413ed04ef43e0a3061a82bd5ff6bb)
-
-**新手答**：“有监督学习依赖带标签数据，无监督学习从无标签数据中发现结构，强化学习则通过环境反馈的奖励或惩罚来学习。”
-
-**高手答**：
-
-三者的核心差异在训练信号来源：有监督学习使用输入与目标标签计算损失，信号明确但依赖标注质量，需防止标签泄漏和分布偏移；无监督学习没有人工目标，通常依据重构、对比、聚类或密度等自定义目标，从数据内部结构产生信号，评估更困难；强化学习以环境状态、动作和奖励序列为信号，优化长期回报，存在延迟奖励、探索风险和样本效率问题。工程上应分别验证离线指标、泛化能力和在线安全性，不能把无监督相关性或短期奖励直接等同于业务目标。
-
-**追问补充**：情感分析通常已有明确类别和业务标签，监督学习可直接学习评论文本到正面、负面等目标的映射，并用准确率、召回率等指标验证。无监督聚类得到的簇未必对应情感类别，还需人工解释和命名，难以直接满足分类目标。
-
-**差距在哪**：浅层回答只会背诵“标签、无标签、奖励”，深入回答还应说明损失或回报机制、数据与探索约束，以及如何评估泛化和长期效果。
-
----
-
 ## Q：模型蒸馏有哪些主要方式？
 
 > 来源：[地平线算法面经](https://www.nowcoder.com/feed/main/detail/e3c8122f9f8d4b0db8ab1f41c012a18f)；[华为 后训练与强化学习实习一面](https://www.nowcoder.com/feed/main/detail/bd8dc3f838c541bfbf8c5689f2fc2bac)
@@ -3560,6 +3630,20 @@ MMoE（Multi-gate Mixture-of-Experts）由共享的多个专家网络和每个�
 
 ---
 
+## Q：RLVF（基于可验证反馈的强化学习）是什么？
+
+> 来源：[9.18快手可灵策略梯度岗一面](https://www.nowcoder.com/discuss/933402920173699072)；[科大讯飞后训练强化学习一面](https://www.nowcoder.com/discuss/952962325076635648)
+
+**新手答**：“RLVF 是让模型根据验证器对输出是否满足条件的反馈获得奖励，再用强化学习优化生成策略。”
+
+**高手答**：
+
+RLVF（Reinforcement Learning from Verifier Feedback）把验证器作为反馈来源：模型生成答案或程序，verifier 检查其是否满足可计算的正确性、格式或约束，并将结果或评分转成奖励，用于策略优化，而不是依赖人工逐条偏好标注。相关训练设置可参考 [Reinforcement Learning from Verifier Feedback](https://openreview.net/pdf?id=5WtovCb1ZE)。工程上关键是验证器的覆盖率、稳定性和抗投机性；奖励过稀会导致训练困难，验证器有漏洞则可能被模型钻空子。应使用独立题集、人工抽检、对抗样例和过程日志评估，并检查奖励与真实目标的一致性。它适合数学、代码测试等可验证任务，但对开放式质量的刻画有限，通常需要与人工偏好或其他评估信号结合。
+
+**差距在哪**：浅层回答只说明“验证器给奖励”，面试官还会考查验证器设计、奖励投机、评估闭环，以及它与人工反馈或其他可验证奖励方法的边界。
+
+---
+
 ## Q：多层网络同时施加 Loss 会带来哪些问题？如何平衡各层损失？
 
 > 来源：[地平线算法面经](https://www.nowcoder.com/feed/main/detail/e3c8122f9f8d4b0db8ab1f41c012a18f)；[小米预测算法一面](https://www.nowcoder.com/feed/main/detail/f4e8f2bb1f254bc29b2e22d2b9dfadaa)
@@ -3588,21 +3672,37 @@ VLM 通常把视觉输入与文本对齐，用于识别、问答、定位或推�
 
 ---
 
-## Q：用户行为序列如何构建、截断或补齐，并处理不同长度的输入？
+## Q：Softmax 如何通过数值稳定技巧防止溢出？
 
-> 来源：[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)；[科大讯飞算子开发一面](https://www.nowcoder.com/feed/main/detail/018754ed1e144a33a5f0a1616ba45859)
 
-**新手答**：“按时间组织用户行为，限制最大长度，短序列补齐并用mask避免填充值参与学习。”
+**新手答**：“计算 softmax 前先减去这一行 logits 的最大值，再做指数和归一化，就能避免指数运算溢出。”
 
 **高手答**：
 
-先定义行为事件、去重规则、时间戳与训练预测时点，再按当时可见历史构建序列；点击、购买、停留等事件应保留类型与时间信息，不能把预测目标之后的交互泄漏进输入。最大长度要按历史分布、时效价值、模型预算和任务指标选择，不能脱离数据固定说越长越好。[SASRec作者实现](https://github.com/kang205/SASRec/blob/master/sampler.py)展示保留最近交互、右对齐并补零的具体例子，不代表所有推荐模型都必须同样处理。
+Softmax 的作用是把 logits 转成和为 1 的概率分布，但直接计算 exp(logit) 可能因大正数溢出，或大负数下溢。常用做法是先取该行最大值 m，计算 exp(logit-m)，再除以这些指数的总和；由于 softmax 具有平移不变性，结果不变，也不应通过随意截断 logits 来“防溢出”。实现时需指定稳定的数据类型，并对全 mask、全非有限值、空行等输入单独处理，否则可能得到 NaN。建议用极端正负 logits、重复最大值、混合精度和 mask 边界做单元测试，并检查输出和是否接近 1。减去最大值的实现可参考 [SciPy softmax 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.softmax.html)。非有限值和全 mask 的检查是工程上的输入校验建议，不能靠数值平移代替上游 NaN 排查。
 
-短序列需padding mask，因果预测还要防止看到未来；[对应注意力实现](https://github.com/kang205/SASRec/blob/master/modules.py)分别处理padding与因果遮挡。长序列可截取近期窗口、按会话切分或保留关键行为，但取舍应做消融。验证按冷启动、短/长历史、活跃度和时间跨度分桶，同时观察召回、排序、延迟和内存；训练与服务的排序、截断方向、ID版本与mask必须一致，否则离线效果可能无法复现。
+**追问补充**：一行数据能放入片上存储时，可把求最大值、指数、求和与归一化合并，减少中间张量的读写。行太长时要分块并正确合并局部统计，不能把每块独立归一化。参见 [Triton 融合 Softmax 教程](https://triton-lang.org/main/getting-started/tutorials/02-fused-softmax.html)。
 
-**追问补充**：生成式模型通常以用户历史序列、候选物品及上下文作为输入，输出下一个物品、排序列表或文本化推荐结果。训练样本按时间切分，用历史预测未来行为，正样本取真实后续交互，负样本随机或按曝光候选采样；训练与推理必须保持同样的序列截断、padding和候选构造规则。
+**差距在哪**：浅层只会说“减最大值”，深入回答还应说明平移不变性、mask/非有限值边界、混合精度测试及稳定性与开销权衡。
 
-**差距在哪**：输入契约、时间泄漏、截断与mask比报一个长度更重要，还要验证长短历史和冷启动的不同影响。
+---
+
+## Q：生成式推荐如何返回多个有效 item 候选，并处理 ID 对齐与检索开销？
+
+> 来源：[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)；[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)
+
+**新手答**：“生成多个候选ID后，需要核验它们能映射到有效物品，再去重、过滤和排序，不能把生成文本直接当物品。”
+
+**高手答**：
+
+先明确生成的是业务ID、Semantic ID还是其它代码序列，并维护带版本的“代码→物品”映射；一个代码可能碰撞到多个物品，过期或非法代码也可能无法命中。[TIGER论文](https://arxiv.org/html/2305.05065v3)以语义代码做生成检索，并明确讨论扩大beam后过滤无效ID的做法及额外推理成本，不能声称生成模型天然不会输出不存在的物品。
+
+工程上可按任务选择多候选beam或采样，再执行有效性、可售状态、权限及去重校验；必要时用有效代码前缀约束解码，若候选不足则走明确的补召回，而非随意把相似字符串映射成某个item。这些策略需单独验证，不是所有生成式推荐的固定实现。优化同时比较候选覆盖、Recall/NDCG、无效ID率、重复率和端到端延迟，限制beam、代码长度与补召回预算。上线还要同步物品新增删除与码本版本，避免离线ID可用、线上映射已失效。
+
+**追问补充**：可以把有效物品编码组织成前缀树，每一步只允许当前前缀的合法后继，见 [Transformers 的前缀约束](https://huggingface.co/docs/transformers/en/internal/generation_utils)。要区分“得到合法 ID”和“商品仍有库存”，后者还需实时业务过滤。
+
+**差距在哪**：应把生成、有效ID映射和业务过滤拆开，并同时核算候选覆盖与生成搜索成本。
 
 ---
 
@@ -3763,18 +3863,6 @@ VLM 通常把视觉输入与文本对齐，用于识别、问答、定位或推�
 **高手答**：先看信号和约束。矩阵分解适合稳定的用户—物品交互，双塔便于大规模向量检索，图方法适合多类型节点、多跳关系和显式路径，但图构建、增量更新、邻居爆炸和在线解释成本更高。可采用混合召回：双塔覆盖主流语义，图路径补长尾与关系约束，再统一去重、配额和排序。最终以冷启动覆盖、时效、延迟、存储和增量维护成本做对照实验。
 
 **差距在哪**：新手宣称图方法更强，高手按信号、规模、更新和成本做条件化选型。
-
----
-
-## Q：为什么在排序链路中同时使用 LightGBM 和 LambdaRank？
-
-> 来源：[本轮面经（文章 77）](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)
-
-**新手答**：“LightGBM 是模型，LambdaRank 是排序算法，组合起来效果好。”
-
-**高手答**：LightGBM 是梯度提升树框架，LambdaRank 是按交换对排序指标收益构造梯度的目标思想，二者可以组合成树模型排序器。Lambda 梯度把 NDCG 等位置权重纳入训练，适合有 query 分组和相对偏好的排序数据；训练前要保证 group 边界、曝光偏差、缺失反馈和负样本策略正确。选型时比较 pointwise/pairwise/listwise 目标的离线排序指标、线上延迟与稳定性，避免把框架名称误当成两个独立模型叠加。
-
-**差距在哪**：新手只会背名词，高手能说明目标函数、分组数据和曝光偏差。
 
 ---
 
@@ -4017,34 +4105,6 @@ MLP Adapter 的主要角色是做特征接口对齐：对视觉编码器输出�
 
 ---
 
-## Q：SFT 训练阶段不使用测试集时，如何评估训练效果？
-
-> 来源：[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)
-
-**新手答**：“不使用测试集时，可以从训练集划分验证集，用验证集 loss、准确率等指标观察泛化效果，并在训练结束后再用测试集做最终评估。”
-
-**高手答**：
-
-SFT 阶段可以从训练数据中按样本或按任务来源划分独立验证集，测试集全程封存，只在最终模型和候选 checkpoint 确定后评估。训练过程中同时观察训练/验证 loss、困惑度、长度分布、重复率和异常输出，并用覆盖真实场景的任务评测集检查指令遵循、事实性、安全边界和格式正确率。验证集应去重、避免同源样本泄漏，时间序列或用户数据还要按主体隔离；否则指标会虚高。选择 checkpoint 不能只看单一 loss，可设定多指标门槛、固定提示和解码参数，保留人工抽检与失败案例回归。若反复根据验证集调参，它也会逐渐成为“间接训练集”，因此应保留另一份未触碰的最终评测集，必要时做多轮交叉验证或按数据来源分层验证。
-
-**差距在哪**：浅层回答只会提到划分验证集，深层考点是防泄漏、指标组合、checkpoint 选择、人工评测以及验证集被反复使用后的偏差。
-
----
-
-## Q：传统推荐系统的完整链路是什么？
-
-> 来源：[敦煌网推荐算法](https://www.nowcoder.com/feed/main/detail/915613d6a3274e87b815a85ca8002a45)
-
-**新手答**：“传统推荐通常经过用户画像、召回、排序和重排，最后把结果展示给用户并根据反馈更新模型。”
-
-**高手答**：
-
-传统推荐链路通常是数据采集与清洗、特征和用户画像、候选召回、粗排、精排、重排、策略过滤与曝光，再把点击、停留、转化和负反馈回流训练。召回强调覆盖率和低延迟，可用协同过滤、内容匹配、热门或规则多路合并；排序利用特征模型估计点击或转化，重排处理多样性、去重、库存、业务约束和探索。工程上要关注特征时效、训练服务一致性、冷启动、反馈偏差、延迟预算和降级兜底。验证不能只看离线 AUC，还需分层离线评估、线上 A/B 测试，观察 CTR、转化、留存、覆盖和长期生态；相关性、收益、公平性与探索成本需要权衡。
-
-**差距在哪**：浅层只罗列画像、召回、排序，深入回答还要说明数据回流、各阶段目标、冷启动与约束，以及离线指标和线上实验的验证边界。
-
----
-
 ## Q：卷积神经网络和 Transformer 在建模原理、计算方式与适用场景上有什么区别？
 
 > 来源：[腾讯 TEG 云架构平台部一面、二面面经](https://www.nowcoder.com/feed/main/detail/6aa13bf7472441bb9c5174ee8e7af078)
@@ -4154,20 +4214,6 @@ RGB-D 蒸馏的 loss 不能笼统地说成某两张特征图直接做 MSE，首�
 SFT 没有绝对唯一的优化器，实践中通常以 AdamW 作为默认起点，因为它对稀疏梯度、不同参数尺度和 Transformer 微调较稳健；全参数训练与 LoRA 等参数高效微调也可分别设置学习率和权重衰减。选择时要区分哪些参数应衰减，通常不对偏置、归一化参数或低秩适配器盲目施加相同衰减，并配合 warmup、调度器、梯度裁剪和混合精度。显存紧张时可考虑 8-bit 优化器或其他低状态优化方案，但必须验证数值稳定性、吞吐和收敛，而不是把省显存当作效果保证。排查应记录有效 batch size、梯度累积、学习率、损失曲线和验证集指标，比较 AdamW 与备选方案的固定预算实验。学习率往往比优化器名称更敏感，还要防止 SFT 过拟合、灾难性遗忘和数据泄漏。
 
 **差距在哪**：浅层回答只报出 AdamW，深层回答还要说明参数分组、显存与稳定性约束、调度配置，以及用固定预算实验验证选择。
-
----
-
-## Q：RLVF（基于可验证反馈的强化学习）是什么？
-
-> 来源：[9.18快手可灵策略梯度岗一面](https://www.nowcoder.com/discuss/933402920173699072)
-
-**新手答**：“RLVF 是让模型根据验证器对输出是否满足条件的反馈获得奖励，再用强化学习优化生成策略。”
-
-**高手答**：
-
-RLVF（Reinforcement Learning from Verifier Feedback）把验证器作为反馈来源：模型生成答案或程序，verifier 检查其是否满足可计算的正确性、格式或约束，并将结果或评分转成奖励，用于策略优化，而不是依赖人工逐条偏好标注。相关训练设置可参考 [Reinforcement Learning from Verifier Feedback](https://openreview.net/pdf?id=5WtovCb1ZE)。工程上关键是验证器的覆盖率、稳定性和抗投机性；奖励过稀会导致训练困难，验证器有漏洞则可能被模型钻空子。应使用独立题集、人工抽检、对抗样例和过程日志评估，并检查奖励与真实目标的一致性。它适合数学、代码测试等可验证任务，但对开放式质量的刻画有限，通常需要与人工偏好或其他评估信号结合。
-
-**差距在哪**：浅层回答只说明“验证器给奖励”，面试官还会考查验证器设计、奖励投机、评估闭环，以及它与人工反馈或其他可验证奖励方法的边界。
 
 ---
 
@@ -4437,20 +4483,6 @@ Imitation Learning（IL）的目标是拟合专家行为，通常利用状态—
 
 ---
 
-## Q：Softmax 如何通过数值稳定技巧防止溢出？
-
-> 来源：[1009 苏州睿芯一面（算子开发）](https://www.nowcoder.com/feed/main/detail/e364b45f08e24699865b8f19a56f49c4)
-
-**新手答**：“计算 softmax 前先减去这一行 logits 的最大值，再做指数和归一化，就能避免指数运算溢出。”
-
-**高手答**：
-
-Softmax 的作用是把 logits 转成和为 1 的概率分布，但直接计算 exp(logit) 可能因大正数溢出，或大负数下溢。常用做法是先取该行最大值 m，计算 exp(logit-m)，再除以这些指数的总和；由于 softmax 具有平移不变性，结果不变，也不应通过随意截断 logits 来“防溢出”。实现时需指定稳定的数据类型，并对全 mask、全非有限值、空行等输入单独处理，否则可能得到 NaN。建议用极端正负 logits、重复最大值、混合精度和 mask 边界做单元测试，并检查输出和是否接近 1。减去最大值的实现可参考 [SciPy softmax 文档](https://docs.scipy.org/doc/scipy/reference/generated/scipy.special.softmax.html)。非有限值和全 mask 的检查是工程上的输入校验建议，不能靠数值平移代替上游 NaN 排查。
-
-**差距在哪**：浅层只会说“减最大值”，深入回答还应说明平移不变性、mask/非有限值边界、混合精度测试及稳定性与开销权衡。
-
----
-
 ## Q：持续新增翻译数据会让模型输出风格趋于一致还是扩散？如何分析和控制？
 
 > 来源：[10.8号顺丰AI全栈一面](https://www.nowcoder.com/discuss/937690332462927872)
@@ -4657,22 +4689,6 @@ DQN用Q网络估计状态下各离散动作的长期折扣回报，行为策略�
 
 ---
 
-## Q：生成式推荐如何返回多个有效 item 候选，并处理 ID 对齐与检索开销？
-
-> 来源：[荣耀 线下一、二面](https://www.nowcoder.com/feed/main/detail/9f9ebb029e964a76869a22d639ebc7b2)
-
-**新手答**：“生成多个候选ID后，需要核验它们能映射到有效物品，再去重、过滤和排序，不能把生成文本直接当物品。”
-
-**高手答**：
-
-先明确生成的是业务ID、Semantic ID还是其它代码序列，并维护带版本的“代码→物品”映射；一个代码可能碰撞到多个物品，过期或非法代码也可能无法命中。[TIGER论文](https://arxiv.org/html/2305.05065v3)以语义代码做生成检索，并明确讨论扩大beam后过滤无效ID的做法及额外推理成本，不能声称生成模型天然不会输出不存在的物品。
-
-工程上可按任务选择多候选beam或采样，再执行有效性、可售状态、权限及去重校验；必要时用有效代码前缀约束解码，若候选不足则走明确的补召回，而非随意把相似字符串映射成某个item。这些策略需单独验证，不是所有生成式推荐的固定实现。优化同时比较候选覆盖、Recall/NDCG、无效ID率、重复率和端到端延迟，限制beam、代码长度与补召回预算。上线还要同步物品新增删除与码本版本，避免离线ID可用、线上映射已失效。
-
-**差距在哪**：应把生成、有效ID映射和业务过滤拆开，并同时核算候选覆盖与生成搜索成本。
-
----
-
 ## Q：DCN-V2 的网络结构与特征交叉机制是什么？
 
 > 来源：[阿里健康 Agent 算法工程师实习一面](https://www.nowcoder.com/feed/main/detail/4543b76d09404ce7aa4530f448fb7715)
@@ -4702,6 +4718,54 @@ Cross与Deep可串联或并联，取舍依赖数据，而非固定哪种最好�
 K 不应只凭经验固定。先按向量维度、数据规模、候选码长、内存上限和查询延迟列出配置，在独立训练/验证划分上比较重构误差、余弦或内积误差，以及最终 ANN 的 Recall@k、nDCG、延迟、吞吐和索引大小。RQ 中可分别测试阶段数 M 与每阶段 K；码本组合数虽可快速增长，但训练、编码和搜索成本也会上升，且过大的 K 可能导致训练不稳定或收益递减。最终应以真实查询集和端到端召回为主，并检查不同数据簇、长尾向量和分布漂移，而不是只看聚类目标值。
 
 **差距在哪**：浅答说明了残差逐级量化和基本评估，但没有解释多阶段误差、训练验证划分及内存、延迟与召回之间的选择。
+
+## Q：如何训练小学英语问答模型，让拓展内容不超出指定年级？
+
+> 来源：[天娱数科算法工程师一面](https://www.nowcoder.com/feed/main/detail/f2c669157ef04a088d4b384798106a4f)
+
+**新手答**：“在系统提示词里要求模型回答得简单一点。”
+
+**高手答**：
+
+把年级要求拆成词表、语法点、先修知识和例句复杂度。为同一问题制作基础版、允许的拓展版和明显越级的反例；标注具体越界处。训练时显式输入目标年级和上限，先监督学习合格示例，再用内容同样正确但难度不同的成对样本学习偏好。
+
+按知识点和教材章节划分留出集，避免同一道题换词泄漏。分开测答案正确率、超纲率、必要术语解释率与教师抽评。不能靠惩罚长句把模型训成一律拒答；推理时优先检索允许范围内的材料，无法降级解释时提示需要教师帮助。
+
+**差距在哪**：难度控制需要可标注的边界和反例，不能拿字数替代学习目标。
+
+---
+
+## Q：DeepFM 如何同时学习低阶和高阶特征交互？
+
+> 来源：[百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744)
+
+**新手答**：“把 FM 和深度网络的预测做平均。”
+
+**高手答**：
+
+[DeepFM 论文](https://arxiv.org/abs/1703.04247)让两条分支共享特征嵌入。FM 用一次项和特征嵌入的两两内积刻画低阶交互，深度分支拼接各字段的嵌入，经非线性网络学习更复杂的组合；两路输出相加后经 sigmoid 得到点击概率估计。
+
+例如用户兴趣和品类的组合可以走二阶项，兴趣、时段和设备的联合影响交给深度分支。用同一时间切分分别去掉两条分支，除排序指标外检查概率校准和推理开销。共享参数省去了两套表示，也可能让两路梯度相互牵制。
+
+**差距在哪**：说清共享什么、在哪里融合，再说明怎样证明两条分支都有贡献。
+
+---
+
+## Q：轨迹偏好优化中怎样比较两条轨迹？模仿学习和强化学习如何衔接？
+
+> 来源：[卓驭实习一面](https://www.nowcoder.com/feed/main/detail/6c1f9e3f8d2145f2b8e028eeec0967ab)
+
+**新手答**：“先模仿好轨迹，再用奖励选得分高的。”
+
+**高手答**：
+
+只有起点、目标和环境约束可比时才做配对。先剔除违反硬约束的候选，再评价完成度、平滑性和代价；差距落在标注噪声内就记为难分。记录偏好理由，避免仅凭最后一个位置判断整条路径。
+
+可先用示范学习建立能完成任务的基线，再用成对偏好或可验证奖励改进。二者不必固定串联。离线比较偏好一致率，闭环测试加入扰动和长尾场景，检查失败率、最差分组和代价，防止模型靠不前进换取低风险分。
+
+**差距在哪**：要分别证明排序可信、训练有效，以及闭环行为没有退化。
+
+---
 
 ## 这类题的答题模式
 

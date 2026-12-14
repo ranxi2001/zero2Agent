@@ -1,5 +1,6 @@
 import importlib.util
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -43,6 +44,26 @@ class RecallSimilarQuestionsTest(unittest.TestCase):
         matches = MODULE.recall(query, self.documents, 5)
         self.assertEqual(matches[0]["dimension"], "16-agent-infra")
         self.assertEqual(matches[0]["title"], query)
+
+    def test_sources_do_not_dilute_title_or_follow_up(self):
+        title = "怎样组织一次工具调用？"
+        note = "【一面追问：幂等键如何设计】"
+        links = "；".join(f"[技术面](https://example.com/{i})" for i in range(30))
+        original = MODULE.make_indexed_question("02", title, title + note)
+        cited = MODULE.make_indexed_question("02", title, title + note + links)
+        self.assertEqual(original.tokens, cited.tokens)
+        self.assertIn("幂等", cited.tokens)
+
+    def test_numbered_answer_steps_are_not_backend_questions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "summer.md"
+            path.write_text(
+                "## 数据库\n### 1. 如何排查慢查询？\n1. 查看执行计划。\n"
+                "## 算法与手撕题单\n| 题目 | 来源 |\n|---|---|\n| 全排列 | 一面 |\n",
+                encoding="utf-8",
+            )
+            titles = [item.title for item in MODULE.parse_index(path)]
+        self.assertEqual(titles, ["如何排查慢查询？", "全排列"])
 
     def test_tool_result_query_recalls_tool_management(self):
         query = "Function Call 的 Tool Result 怎么重新进入模型上下文？"

@@ -89,7 +89,7 @@ Select prompt 应提供候选 Agent 的能力标签、输入输出契约、当�
 
 ### Q：怎么判断一个 Agent 该做成单 Agent，还是多 Agent？
 
-> 来源：腾讯大模型应用开发二面 / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880) / [阿里千问平台开发复活赛一面](https://www.nowcoder.com/feed/main/detail/141447389dab4e8e9ca6db742a514f39) 【阿里国际一面追问：Claude Code 是 multi 还是 single agent】；[美团agent一面](https://www.nowcoder.com/feed/main/detail/554bdcc695ae42f8b0d78e3c44dd17d5)；本轮追问：为什么要设计双分析Agent？解决了单Agent运行时的什么痛点？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[转转-实习-一面](https://www.nowcoder.com/feed/main/detail/5ae1949864db494c806fba155139232f)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)
+> 来源：腾讯大模型应用开发二面 / [钉钉一面](https://www.nowcoder.com/discuss/923765750446202880) / [阿里千问平台开发复活赛一面](https://www.nowcoder.com/feed/main/detail/141447389dab4e8e9ca6db742a514f39) 【阿里国际一面追问：Claude Code 是 multi 还是 single agent】；[美团agent一面](https://www.nowcoder.com/feed/main/detail/554bdcc695ae42f8b0d78e3c44dd17d5)；本轮追问：为什么要设计双分析Agent？解决了单Agent运行时的什么痛点？（[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)）；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[转转-实习-一面](https://www.nowcoder.com/feed/main/detail/5ae1949864db494c806fba155139232f)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/feed/main/detail/0c1ce2157965452aa4298ed6e03b3197)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)
 
 **新手答**：“复杂任务用多 Agent，简单任务用单 Agent。”
 
@@ -108,13 +108,15 @@ Select prompt 应提供候选 Agent 的能力标签、输入输出契约、当�
 
 双分析Agent通常用于让两个相对独立的分析路径并行判断，再由汇总Agent比较证据和分歧。它缓解单Agent的视角偏置、早期错误自我强化和复杂推理遗漏；但要控制额外调用成本，并设置冲突裁决、超时和结果一致性校验。
 
+**追问补充**：把五个串行角色合并到一个带同样工具的基线里。在同一组任务上比较路由误判、交接丢失、总耗时和完成率。只有职责隔离或独立校验带来的收益超过交接成本，拆分才有依据。
+
 **差距在哪**：新手用“复杂 vs 简单”做判断——这个维度太模糊。高手给出了三个具体判断标准（能力边界、上下文污染风险、天然并行性），且指出多 Agent 的隐性成本。面试官考的是你选架构时有没有明确的判断框架，而不是凭感觉。
 
 ---
 
 ### Q：在多 Agent 协作系统中，记忆应该如何共享？是全局共享还是每个 Agent 独立？
 
-> 来源：后端 AI 八股 / Memory 系统 【小红书AI应用开发同题：多Agent上下文管理与共享】；本轮追问：多智能体系统中，上下文以及memory记忆问题你们是如何解决的？（[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)）；[科大讯飞——飞凡计划面经](https://www.nowcoder.com/feed/main/detail/23401c14bf8f4fc2b4818f6cb8586049)；[字节中国交易与广告AI全栈实习 一面](https://www.nowcoder.com/feed/main/detail/c1afa60c2b9e4b25a39e27c31fed3d8c)
+> 来源：后端 AI 八股 / Memory 系统 【小红书AI应用开发同题：多Agent上下文管理与共享】；本轮追问：多智能体系统中，上下文以及memory记忆问题你们是如何解决的？（[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)）；[科大讯飞——飞凡计划面经](https://www.nowcoder.com/feed/main/detail/23401c14bf8f4fc2b4818f6cb8586049)；[字节中国交易与广告AI全栈实习 一面](https://www.nowcoder.com/feed/main/detail/c1afa60c2b9e4b25a39e27c31fed3d8c)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)
 
 **新手答**：“全部共享，大家都能看到。”
 
@@ -349,7 +351,7 @@ flowchart TB
 
 ### Q：什么时候该用 subagent？为什么工具调用多就倾向用 subagent？
 
-> 来源：蚂蚁集团一面 【小红书 Agent 岗一面追问：多 Agent 相比单 Agent 的优势及上下文压力】；[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)；[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)
+> 来源：蚂蚁集团一面 【小红书 Agent 岗一面追问：多 Agent 相比单 Agent 的优势及上下文压力】；[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)；[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“工具调用多就用 subagent，少就不用。”
 
@@ -503,7 +505,7 @@ subagent B 接收引用 → 需要时才通过 image_ref 加载原图
 
 ### Q：多 Agent 怎么编排的？用的什么编排模式？
 
-> 来源：百度实习 AI 应用开发一面；[本轮来源](https://www.nowcoder.com/feed/main/detail/31bdec3009dd4557936291038fae6bc0)；[本轮来源](https://www.nowcoder.com/feed/main/detail/439125efe93b460baea2f71a5d454650)；[本轮来源](https://www.nowcoder.com/feed/main/detail/fbd28b541e1b4f498a58e84efb7314cf)；[8.25 小红书实习 AI全栈开发实习一面挂凉经](https://www.nowcoder.com/feed/main/detail/c712eda7fbf44ba69835b6dd2ff7fc4c)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[海康总部Agent开发日常实习一面30min](https://www.nowcoder.com/feed/main/detail/b3f0a1b58fba41a9bffb5df3497da289)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)
+> 来源：百度实习 AI 应用开发一面；[本轮来源](https://www.nowcoder.com/feed/main/detail/31bdec3009dd4557936291038fae6bc0)；[本轮来源](https://www.nowcoder.com/feed/main/detail/439125efe93b460baea2f71a5d454650)；[本轮来源](https://www.nowcoder.com/feed/main/detail/fbd28b541e1b4f498a58e84efb7314cf)；[8.25 小红书实习 AI全栈开发实习一面挂凉经](https://www.nowcoder.com/feed/main/detail/c712eda7fbf44ba69835b6dd2ff7fc4c)；[高斯信息技术，ai开发工程师，一面](https://www.nowcoder.com/feed/main/detail/80a2ffb74adf42d9adec69ee3b7c73eb)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[海康总部Agent开发日常实习一面30min](https://www.nowcoder.com/feed/main/detail/b3f0a1b58fba41a9bffb5df3497da289)；[海尔 Agent 系统工程师 一面](https://www.nowcoder.com/discuss/949356321336205312)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)；[泰康资产软件开发面试](https://www.nowcoder.com/feed/main/detail/a87ce11fb5e14f6faa941409d2fb970e)
 
 **新手答**：“一个调一个，串行执行。”
 
@@ -557,6 +559,8 @@ flowchart TB
 **实际项目中的常见做法**：
 
 大多数生产系统是**混合编排**——主流程用顺序链保证确定性，子任务内部用并行扇出提升效率，复杂决策节点用层级委托处理。纯用一种模式的系统很少见。
+
+**追问补充**：一种分工是由 Supervisor 决定当前阶段，Planner 提出依赖和验收条件，Executor 只执行已批准的一步。结果不满足前置条件时上报差异，不在执行器里悄悄改总目标。
 
 **差距在哪**：新手只想到串行调用——这是最简单的编排模式，且没有容错。高手给出了四种编排模式及其适用场景，且指出生产系统通常是混合编排，关键在于编排层用代码控制主干、状态用结构化对象传递、失败有独立恢复策略。面试官考的是你对多 Agent 系统编排的全局视野。
 
@@ -746,7 +750,7 @@ Root → Sub-Agent 直调时的上下文包：
 
 ### Q：Multi-Agent 如何通信？不同项目分别用了哪些通信方法？
 
-> 来源：币安 AI大模型实习一面 / [中兴软开一面](https://www.nowcoder.com/feed/main/detail/0b39815babfb47108464ffabdf929eba)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)
+> 来源：币安 AI大模型实习一面 / [中兴软开一面](https://www.nowcoder.com/feed/main/detail/0b39815babfb47108464ffabdf929eba)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节 Agent 日常一面](https://www.nowcoder.com/feed/main/detail/0ee160a2d38f4b5daaf1965cf975a8f0)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
 
 **新手答**：“Agent 之间通过消息传递通信。”
 
@@ -899,7 +903,7 @@ Agent 间可信通信不只是传输层加密，还涉及身份认证和内容�
 
 ### Q：主 Agent 与子 Agent 的通信和进度同步怎么做？是推还是拉？
 
-> 来源：广州某小厂 Agent 后端开发二面【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：主 Agent 与二级 Agent、子 Agent 之间如何通信？】；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；本轮追问：项目中各模块之间如何配合？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)；本轮追问：主 Agent 与 Sub-agent 的通信、上下文管理和任务拆分方式，会对最终结果产生什么影响？（[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)）；本轮追问：子 Agent 在实现层面怎么做？（[中兴未来领军计划AI算法一面](https://www.nowcoder.com/discuss/932316204088180736)）；[佰聆数据 助理AI应用开发工程师](https://www.nowcoder.com/feed/main/detail/3e95d47e9d4d40e09b1e5f2e8daf06c9)；[百度 一面](https://www.nowcoder.com/feed/main/detail/74481a7b176142a188400c93f598aea7)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)
+> 来源：广州某小厂 Agent 后端开发二面【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：主 Agent 与二级 Agent、子 Agent 之间如何通信？】；[本轮来源](https://www.nowcoder.com/discuss/927594784770764800)；本轮追问：项目中各模块之间如何配合？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)；本轮追问：主 Agent 与 Sub-agent 的通信、上下文管理和任务拆分方式，会对最终结果产生什么影响？（[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)）；本轮追问：子 Agent 在实现层面怎么做？（[中兴未来领军计划AI算法一面](https://www.nowcoder.com/discuss/932316204088180736)）；[佰聆数据 助理AI应用开发工程师](https://www.nowcoder.com/feed/main/detail/3e95d47e9d4d40e09b1e5f2e8daf06c9)；[百度 一面](https://www.nowcoder.com/feed/main/detail/74481a7b176142a188400c93f598aea7)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[科大讯飞一面](https://www.nowcoder.com/feed/main/detail/36f79403b25b4ae8afa08de37625bba5)
 
 **新手答**：“子 Agent 做完了就告诉主 Agent。”
 
@@ -970,7 +974,7 @@ flowchart TB
 
 ### Q：子 Agent 之间的上下文怎么传递？传什么、不传什么？
 
-> 来源：阿里 Agent 面经【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：各层 Agent 之间的上下文如何传递？；如何保证传给子 Agent 的上下文足够完整，不会遗漏关键信息？】；本轮追问：第一次 Agent 调用和第二次 Agent 调用分别需要什么上下文？（[本轮追问](https://www.nowcoder.com/feed/main/detail/6a7fbdcf484a4b2bbe4b900b2dbd5750)）；[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)；本轮追问：主 Agent 跟子 Agent 之间怎么传递上下文，怎么保证不漏掉关键信息？（[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)）；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[OPPO Agent 一面](https://www.nowcoder.com/feed/main/detail/1bee89abbd3d4e3fbf0fe535f0a8ff91)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)
+> 来源：阿里 Agent 面经【[阿里边缘bu 秋招一面 （已过）](https://www.nowcoder.com/feed/main/detail/bdebbb6088b6405e9eb2bd2c345acb6e)追问：各层 Agent 之间的上下文如何传递？；如何保证传给子 Agent 的上下文足够完整，不会遗漏关键信息？】；本轮追问：第一次 Agent 调用和第二次 Agent 调用分别需要什么上下文？（[本轮追问](https://www.nowcoder.com/feed/main/detail/6a7fbdcf484a4b2bbe4b900b2dbd5750)）；[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)；本轮追问：主 Agent 跟子 Agent 之间怎么传递上下文，怎么保证不漏掉关键信息？（[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560)）；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[OPPO Agent 一面](https://www.nowcoder.com/feed/main/detail/1bee89abbd3d4e3fbf0fe535f0a8ff91)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)
 
 **新手答**：“把上一个 Agent 的输出传给下一个就行。”
 

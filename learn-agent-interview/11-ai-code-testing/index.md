@@ -286,7 +286,7 @@ Oracle 是最容易被忽略的部分。HTTP 200、页面出现文字或“模�
 
 ## Q：AI 生成代码在哪些场景更具落地价值？应用边界在哪？
 
-> 来源：蚂蚁Agent一二面（Code Agent方向）；本轮追问：AST 存在哪些局限性？可以用什么技术弥补？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c639e7ea920b49b1834839f2a090809e)）；[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)；[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)；本轮追问：AI Coding对你来说带来了哪些提效？你认为它有什么局限？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[科大讯飞 推理工程部 AI Infra 一面](https://www.nowcoder.com/discuss/944283905056665600)
+> 来源：蚂蚁Agent一二面（Code Agent方向）；本轮追问：AST 存在哪些局限性？可以用什么技术弥补？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c639e7ea920b49b1834839f2a090809e)）；[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)；[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)；本轮追问：AI Coding对你来说带来了哪些提效？你认为它有什么局限？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；[美团 正式批 一面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/4065102c270e40758437b32297f58836)；[科大讯飞 推理工程部 AI Infra 一面](https://www.nowcoder.com/discuss/944283905056665600)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 **新手答**：“写 CRUD 和简单逻辑的时候好用，复杂的不行。”
 
@@ -313,7 +313,7 @@ Oracle 是最容易被忽略的部分。HTTP 200、页面出现文字或“模�
 
 ## Q：工程级 Code Agent 处理项目上下文、生成代码时有哪些核心挑战？
 
-> 来源：蚂蚁Agent一二面（Code Agent方向） / [字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)【[拼多多 - Agent 开发岗（工程化 + 数据库）](https://www.nowcoder.com/discuss/926273867092430848)追问：代码生成全链路及超长上下文处理？】；[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)
+> 来源：蚂蚁Agent一二面（Code Agent方向） / [字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)【[拼多多 - Agent 开发岗（工程化 + 数据库）](https://www.nowcoder.com/discuss/926273867092430848)追问：代码生成全链路及超长上下文处理？】；[9.14小红书 PE（产品工程师/全栈方向--实习）二面 (流程泡到9.21挂)](https://www.nowcoder.com/discuss/929891805049421824)；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[华为校招技术面](https://www.nowcoder.com/discuss/952889528929329152)
 
 **新手答**：“就是上下文太长放不下的问题。”
 
@@ -575,6 +575,22 @@ AI 适合处理开放且高成本的“候选生成和证据解释”，代码�
 提交时应结合锁、版本条件写或编辑器协作接口校验版本，避免检查后又被修改的竞态；失败就重新读取并生成补丁。应用后检查精确diff，确认没有删除无关用户修改，再运行受影响测试。应保存可回滚的修改记录，但不要把用户未授权内容上传外部。验收至少覆盖用户新增函数、修改同一行、重命名文件及并行编辑；静默采用Agent版本不是解决冲突，工具返回成功也不能证明用户改动被保留。
 
 **差距在哪**：核心是共同基线、并发版本检查和冲突边界；“改前读文件”还不足以防止整文件覆盖和读写竞争。
+
+## Q：AI 生成的测试用例怎样评估覆盖、正确性和采纳率？
+
+> 来源：[大疆一面](https://www.nowcoder.com/feed/main/detail/eb454eb1217b4506949ed563aab8be8e)
+
+**新手答**：“生成越多、测试跑得越绿越好。”
+
+**高手答**：
+
+先按需求点和风险建清单。存量回归来自历史缺陷与已有断言，新功能从接口契约、验收条件、边界值和评审记录推导。给每个候选标需求 ID，按测试意图去重。先检查能否执行，再用已知缺陷或受控变异确认断言能否抓错。
+
+分别报告覆盖的需求点占比、抽审正确用例占比、评审通过后实际合入占比。注明分母，并把原样采用、修改后采用和拒绝分开。例如 100 条中 80 条可运行、40 条被采用，按全部候选算是 40%，按可运行候选算是 50%。拒绝项按重复、错误预期、环境依赖等回流。
+
+**差距在哪**：采纳率高可能只是生成了大量简单用例，还要看高风险缺陷有没有被检出。
+
+---
 
 ## 这类题的答题模式
 

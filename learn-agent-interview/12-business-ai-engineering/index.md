@@ -106,7 +106,7 @@ flowchart LR
 
 ### Q：如何验证 AI 方案确实提升了业务指标，而不是带来了副作用？
 
-> 来源：网易 AI Agent 开发实习（原题：验证 AI 提升游戏体验而非难度）【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：如何衡量后训练带来的实际业务增益？】；本轮追问：如何验证模型融合后确实提升了 NDCG、召回率和最终业务指标？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：大模型对业务的冲击？每个业务后训练小模型思路？（[本轮追问](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)）；本轮追问：业务提效与AI标准化是否对立？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)）；本轮追问：AI Coding 带来了哪些效率提升？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；本轮追问：Agent 怎么在业务中提效？（[拼多多 复活赛 agent 二面](https://www.nowcoder.com/feed/main/detail/db1ac008584f43dd9bfab65b35ff695c)）；本轮追问：文章质量检测规则从哪里来、如何验证？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；本轮追问：优化切分后，召回率得到了提升，那你们最终是怎么判断整个客服系统的回答效果是真的变好了，而不只是召回指标好看？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；本轮追问：评测体系里有很多指标，哪个指标最能衡量系统是否达成目标？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)
+> 来源：网易 AI Agent 开发实习（原题：验证 AI 提升游戏体验而非难度）【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：如何衡量后训练带来的实际业务增益？】；本轮追问：如何验证模型融合后确实提升了 NDCG、召回率和最终业务指标？（[本轮追问](https://www.nowcoder.com/feed/main/detail/19d5ea0eda0e40de8a060ac516703c58)）；本轮追问：大模型对业务的冲击？每个业务后训练小模型思路？（[本轮追问](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)）；本轮追问：业务提效与AI标准化是否对立？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c478feeef29340caac7b8c44d5a6c5e4)）；本轮追问：AI Coding 带来了哪些效率提升？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；本轮追问：Agent 怎么在业务中提效？（[拼多多 复活赛 agent 二面](https://www.nowcoder.com/feed/main/detail/db1ac008584f43dd9bfab65b35ff695c)）；本轮追问：文章质量检测规则从哪里来、如何验证？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；本轮追问：优化切分后，召回率得到了提升，那你们最终是怎么判断整个客服系统的回答效果是真的变好了，而不只是召回指标好看？（[27秋招-恒生电子AI面试-AI应用开发岗-26.9.23](https://www.nowcoder.com/feed/main/detail/724b6bc0f02b42e58ff7397be51df3b5)）；本轮追问：评测体系里有很多指标，哪个指标最能衡量系统是否达成目标？（[字节Agent开发后端 日常实习一面凉面](https://www.nowcoder.com/discuss/932295617999622144)）；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[蔚森智能 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/9885ed76dc5f46b0aee12f98cb2ea8aa)
 
 **新手答**：“看准确率提升了就行。”
 
@@ -160,7 +160,7 @@ AI 方案的目标不是“模型更准”，是“业务更好”。两者经�
 
 ### Q：业务方反馈“AI 效果差”，你怎么系统性定位问题？
 
-> 来源：网易 AI Agent 开发实习（原题：玩家反馈 AI 很蠢如何定位）【[viture agent平台开发 一面](https://www.nowcoder.com/feed/main/detail/c4c614b12d564af3b37c30c241072973)追问：如果AI Agent效果没有达到预期、在某些指标上落后，你们怎么优化？】；本轮追问：能否详细讲讲在小米项目中，你观察到的一个 Agent 效果上的具体问题，以及你们最终是怎么迭代和改进的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；本轮追问：如果有人质疑你的 Skill 结论失真，你怎么排查和解决？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[度小满 - AI 全栈研发 - 三面](https://www.nowcoder.com/feed/main/detail/e98c29d76e854e2bbd1b40731d6ce715)；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)
+> 来源：网易 AI Agent 开发实习（原题：玩家反馈 AI 很蠢如何定位）【[viture agent平台开发 一面](https://www.nowcoder.com/feed/main/detail/c4c614b12d564af3b37c30c241072973)追问：如果AI Agent效果没有达到预期、在某些指标上落后，你们怎么优化？】；本轮追问：能否详细讲讲在小米项目中，你观察到的一个 Agent 效果上的具体问题，以及你们最终是怎么迭代和改进的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/2f4e4cde4e524a16aae5f55a89c49273)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)；本轮追问：如果有人质疑你的 Skill 结论失真，你怎么排查和解决？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[度小满 - AI 全栈研发 - 三面](https://www.nowcoder.com/feed/main/detail/e98c29d76e854e2bbd1b40731d6ce715)；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)；[实在智能 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/e998622b234540228866a0432ec1bee0)；[华为 AI 应用三面](https://www.nowcoder.com/feed/main/detail/6003e1c10fc14b82a8c4a759983784d2)；[科大讯飞一面](https://www.nowcoder.com/feed/main/detail/36f79403b25b4ae8afa08de37625bba5)
 
 **新手答**：“看看 bad case，调调 Prompt。”
 
@@ -317,7 +317,7 @@ flowchart TB
 
 ## Q：Agent 项目如何从 Demo 进行企业级落地？从原型到生产需要补全哪些工程能力？
 
-> 来源：哆咔互娱 Agent开发实习一面 【[国际业务 Agent 一面](https://www.nowcoder.com/feed/main/detail/3c305b0c1565458ba05c9906322f5327)追问：无人化业务链路的自治边界】；本轮追问：你的经历主要集中在 Skill 开发，是否具备 Agent 工程落地经验？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/4dab7dac5d114250a5b8025bb05cf17f)；本轮追问：介绍 Codex Pi 的实现，以及 Agent 如何与业务结合并提效？（[本轮追问](https://www.nowcoder.com/feed/main/detail/9b4cee70522d4e7aa771e222aeb28169)）；本轮追问：Agent项目是用于业务提效的，还是可以复制到全公司维度？（[本轮追问](https://www.nowcoder.com/feed/main/detail/beae35cec366487a918abee5421216f2)）；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；本轮追问：视频生产是直接调用模型，还是组合素材和工程能力？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；本轮追问：简历中的“企业级 RAG”应该如何理解？企业级 RAG 与学习型 Demo 有哪些不同？（[字节 Agent 秋招二面](https://www.nowcoder.com/discuss/932657562825027584)）；[字节Agent全三轮面经](https://www.nowcoder.com/feed/main/detail/b4fb3bee56134c3d9bcde6a3166a1711)；[未注明公司 Agent 开发实习转正面试](https://www.nowcoder.com/feed/main/detail/7a9f8b8beafd490190cef40fe0af6afc)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)
+> 来源：哆咔互娱 Agent开发实习一面 【[国际业务 Agent 一面](https://www.nowcoder.com/feed/main/detail/3c305b0c1565458ba05c9906322f5327)追问：无人化业务链路的自治边界】；本轮追问：你的经历主要集中在 Skill 开发，是否具备 Agent 工程落地经验？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/4dab7dac5d114250a5b8025bb05cf17f)；本轮追问：介绍 Codex Pi 的实现，以及 Agent 如何与业务结合并提效？（[本轮追问](https://www.nowcoder.com/feed/main/detail/9b4cee70522d4e7aa771e222aeb28169)）；本轮追问：Agent项目是用于业务提效的，还是可以复制到全公司维度？（[本轮追问](https://www.nowcoder.com/feed/main/detail/beae35cec366487a918abee5421216f2)）；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；本轮追问：视频生产是直接调用模型，还是组合素材和工程能力？（[携程 AI 应用开发二面（已oc）](https://www.nowcoder.com/feed/main/detail/781cfc04e3bc4697acf0a5c913543a28)）；本轮追问：简历中的“企业级 RAG”应该如何理解？企业级 RAG 与学习型 Demo 有哪些不同？（[字节 Agent 秋招二面](https://www.nowcoder.com/discuss/932657562825027584)）；[字节Agent全三轮面经](https://www.nowcoder.com/feed/main/detail/b4fb3bee56134c3d9bcde6a3166a1711)；[未注明公司 Agent 开发实习转正面试](https://www.nowcoder.com/feed/main/detail/7a9f8b8beafd490190cef40fe0af6afc)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[蔚森智能 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/9885ed76dc5f46b0aee12f98cb2ea8aa)
 
 **新手答**：“把 Demo 代码优化一下，加个前端界面，部署到服务器上就行了。”
 
@@ -395,13 +395,15 @@ graph LR
 
 **追问补充**：Action 可按“梳理—复用—评审—测试—发布”闭环推进：先确认业务边界、验收指标和现有接口，再优先复用稳定 API 并补齐鉴权、幂等和错误码；评审接口契约、权限与异常流程。测试覆盖单接口、链路、Agent 评测和回归，最后通过灰度、监控和可回滚版本发布。
 
+**追问补充**：只有五天交付报价助手时，先锁定一个可验收的商品和配送范围，接真实只读数据，完成计算对账、异常转人工和小流量回退演练。范围外明确拒绝自动报价，不拿未经验证的能力赶工上线。
+
 **差距在哪**：面试官考的是你对“工程成熟度”的认知。Demo 证明“能做”，生产证明“做得稳”。能列出从可靠性、可观测性到安全合规的系统清单，说明你有真实的落地思维而不只是跑通 Happy Path。
 
 ---
 
 ## Q：面向 C 端的 Agent 应用应该包含哪些架构和模块？
 
-> 来源：百度大模型研发工程师二面（2026-08-21）【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：何为 Agent 应用？C 端 Agent 的架构模块？】；[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)；本轮追问：如果把这个 Agent 做到网页端使用，你觉得应该如何设计？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；本轮追问：把本地 Coding Agent 做成多人使用的 SaaS，架构、创建、复用与销毁如何设计？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：讲一下这个视觉的人工智能客服的全流程你觉得应该是怎么样的？（[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)）；[快手可灵 Agent Harness 一面](https://www.nowcoder.com/discuss/946891033357381632)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)
+> 来源：百度大模型研发工程师二面（2026-08-21）【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：何为 Agent 应用？C 端 Agent 的架构模块？】；[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)；本轮追问：如果把这个 Agent 做到网页端使用，你觉得应该如何设计？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；本轮追问：把本地 Coding Agent 做成多人使用的 SaaS，架构、创建、复用与销毁如何设计？（[9.15科大讯飞AI应用一面](https://www.nowcoder.com/feed/main/detail/aece93373f9c47ea95c831aef6471886)）；本轮追问：讲一下这个视觉的人工智能客服的全流程你觉得应该是怎么样的？（[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)）；[快手可灵 Agent Harness 一面](https://www.nowcoder.com/discuss/946891033357381632)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[SAP STAR 群面与技术面](https://www.nowcoder.com/feed/main/detail/4b7a23e1f124413ea45760aee0a081c2)
 
 **新手答**：“前端接一个大模型，后端提供 RAG、Memory 和 Tools。”
 
@@ -442,7 +444,7 @@ C 端 Agent 要同时回答“用户如何持续使用”和“任务如何可�
 
 ## Q：设计订单客服 Agent 时，如何处理转人工和意图识别调优？
 
-> 来源：某 Java/Agent 岗面经（2026-08-12）；本轮追问：意图识别有误时有什么逻辑兜底？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；本轮追问：是否有人工介入？（[本轮追问](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)）
+> 来源：某 Java/Agent 岗面经（2026-08-12）；本轮追问：意图识别有误时有什么逻辑兜底？（[本轮追问](https://www.nowcoder.com/discuss/926539013991796736)）；本轮追问：是否有人工介入？（[本轮追问](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)）；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[蚂蚁集团 Agent 应用一面](https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33)
 
 **新手答**：“分类用户意图，查订单后回答；模型不会就转人工。”
 
@@ -459,7 +461,25 @@ C 端 Agent 要同时回答“用户如何持续使用”和“任务如何可�
 3. 先做规则、Prompt、few-shot 和 query rewrite；若错误集中且样本稳定，再训练分类器或 SFT。
 4. 用 macro-F1、关键意图召回率、误路由率、澄清率、转人工率和任务成功率共同评估；不能为了压低转人工率把高风险请求强留给 Agent。
 
+**追问补充**：保险场景可先区分条款解释、进度查询与退保办理。前两者分别依赖有效条款和授权查询，退保则进入独立确认流程。用应转人工却被自动处理的比例衡量高代价误判，而不只报意图分类平均分。
+
 **差距在哪**：新手把客服 Agent 视为问答机器人。高手把意图、业务动作、风险门禁、人工交接和数据回流组成闭环，并知道转人工率不是越低越好。
+
+---
+
+## Q：如何把多来源材料整理成可核对的摘要，处理规则与模型标签冲突？
+
+> 来源：[米哈游 Agent 方向一面](https://www.nowcoder.com/feed/main/detail/925738d51a77467d9f546aec46de588a)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)；[蚂蚁集团 Agent 应用一面](https://www.nowcoder.com/feed/main/detail/94b9da3ece204c8396942853fd5b9a33)；[华为 AI 应用三面](https://www.nowcoder.com/feed/main/detail/6003e1c10fc14b82a8c4a759983784d2)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)
+
+**新手答**：“把 PDF 和数据库字段都交给模型，让它输出一段总结。”
+
+**高手答**：
+
+先把每条事实绑定到文档版本、页码或字段路径，保留原值、规范值和缺失原因。按明确的类型和单位做映射；日期跨度等可计算项交给规则，职责描述等非结构化内容再由模型提取并附原句。不要让摘要代替原始记录。
+
+例如结构化起止日期与材料叙述冲突，输出两个来源、规则版本和待核实状态，交给授权人员更正。不能凭缺失日期推断个人经历，更不能据此自动做录用判断。对抽取、映射、冲突检出和最终引用分别回归，规则变化后只重算受影响项。
+
+**差距在哪**：能定位哪条证据支撑哪句话，才能纠正事实而不是反复改提示词。
 
 ---
 
@@ -503,6 +523,54 @@ Workflow可定义统一状态对象：采集输入URL与授权结果，输出正
 
 ---
 
+## Q：如何设计可信的业务分析 Agent，避免取数口径错误、计算错误和无证据结论？
+
+> 来源：[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[快手 AI 全栈开发 面经](https://www.nowcoder.com/feed/main/detail/b65f5ee779b34f1399be9d97bbae3937)；[快手 AI 应用开发一至三面](https://www.nowcoder.com/discuss/955480505846091776)
+
+**新手答**：“让 Agent 先确认指标口径，再通过受控查询和独立计算生成报告，并为每个结论附上数据来源与计算过程。”
+
+**高手答**：
+
+可信业务分析 Agent 不应只靠提示词，而应由语义层、查询工具、计算器、证据账本和审校器分工：语义层把指标定义、维度、时间范围和权限固化为版本化元数据；Agent 先将问题拆成可审计的查询计划，遇到歧义先澄清，查询工具只允许参数化、只读 SQL；聚合和同比等运算交给确定性计算组件。每个结论必须绑定查询语句、数据快照、过滤条件和计算链，无法溯源就降级为待确认。工程上建议加入行数、口径、单位、空值和异常波动校验，并用基准问题、对账结果、人工抽检和回归集评估；高风险报告设置人工审批、权限隔离和脱敏。主要权衡是审计与校验增加延迟和成本，但能减少幻觉、隐性口径漂移和不可复现结论。
+
+**追问补充**：销量诊断可关联订单、曝光、转化、库存、价格、促销和渠道等证据，按一致的时间、商品和地域口径计算变化，再分解流量、转化与供给因素。输出假设、依据和待验证项，不能把同期相关性直接当作销量下降的原因；通过业务复核与后续对照验证结论。
+
+**追问补充**：多数据源报告要先核对主键、统计粒度和刷新时点。比如订单与退款明细一对多，直接关联可能重复累计订单金额；应先聚合到相同粒度，再对照独立总数，任何一侧不可用都要显式标记缺口。
+
+**差距在哪**：浅层回答会说‘让模型引用数据’；深入回答要建立语义层、只读工具、确定性计算、证据链、权限控制和可量化评估闭环。
+
+---
+
+## Q：如何设计教育辅导 Agent 的整体流程？
+
+> 来源：[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/feed/main/detail/0c1ce2157965452aa4298ed6e03b3197)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
+
+**新手答**：“根据学习目标检索教材，生成讲解和练习，再根据学生反馈调整。”
+
+**高手答**：
+
+先明确学习阶段、课程范围和教学目标，再把 Agent 划成目标澄清、课程检索、讲解练习、判分反馈与学习记录几个环节。知识内容保留教材引用，题目和答案分别校验，无法确认的知识点转交教师；不能以流畅解释代替正确性。
+
+工程上可让固定 Workflow 控制测验与评分协议，模型负责解释和提示。学生答错时先诊断概念、推理或计算错误，再给分级提示，避免直接暴露完整答案；涉及高风险建议或敏感信息时限制数据收集和输出范围。按知识点、难度和学生类型建立回归集，分别观察正确性、提示有效性、学习增益、误导率和成本，不能只用对话轮数或满意度证明教学效果。这是设计建议，实际流程需按具体课程与使用者验证。
+
+**追问补充**：错题练习先识别题型，选择程序判定、规则比对或语义评阅。把标准答案、学生步骤与知识点绑定；模型和规则冲突时先核验证据。按题型看误判和人工复核率，再生成同一知识点但不同表述的练习。
+
+**差距在哪**：需要把讲解能力与教学目标、可验证判分、错误诊断和学生安全边界联系起来。
+
+## Q：医疗 Skill 如何与 HIS 系统协同，同时满足权限和审计要求？
+
+> 来源：[百川智能医疗大模型后训练一面](https://www.nowcoder.com/feed/main/detail/d209892dc2cf43c6859a776c5e526eca)（2026-08-22）【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：医疗 Skill 的设计动机及与 HIS 协同方案？】；[星序元 AI 全栈面试](https://www.nowcoder.com/feed/main/detail/e06f7ac71e3349678bc3efb24e30b423)
+
+**新手答**：“通过 MCP/API 查询患者数据，模型给出建议，医生确认。”
+
+**高手答**：HIS 是权威事实源，Skill 只按患者、角色和场景取得最小字段，使用短时授权且不把凭据放进模型。查询、建议和写回分开；诊断/医嘱只生成带证据和置信度的草稿，由规则校验和医务人员签署后写回。全链记录模型、知识版本、输入来源、人工修改和最终责任人，支持撤回、纠错和患者数据删除。
+
+**追问补充**：医疗问答入口先区分导诊、资料解释和需要专业人员判断的请求。只读取完成当前任务必需的记录，结果展示证据与不确定性。无法确认信息或需要诊疗判断时交由专业人员处理，不能把生成文本直接写成医嘱。
+
+**差距在哪**：新手完成接口连接，高手明确临床责任、最小权限和不可绕过的人工签署。
+
+---
+
 ## Q：网站访问量激增时，如何设计系统承载？
 
 > 来源：[9.11 Boss直聘--一面](https://www.nowcoder.com/feed/main/detail/51ff89e97d4949bd9db8e12a605b7aa9)；本轮追问：如何设计营销会场秒杀系统？（[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)）
@@ -518,22 +586,6 @@ Workflow可定义统一状态对象：采集输入URL与授权结果，输出正
 
 **差距在哪**：考察从容量评估到稳定性保护的完整链路。
 
-
-## Q：如何设计可信的业务分析 Agent，避免取数口径错误、计算错误和无证据结论？
-
-> 来源：[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[快手 AI 全栈开发 面经](https://www.nowcoder.com/feed/main/detail/b65f5ee779b34f1399be9d97bbae3937)
-
-**新手答**：“让 Agent 先确认指标口径，再通过受控查询和独立计算生成报告，并为每个结论附上数据来源与计算过程。”
-
-**高手答**：
-
-可信业务分析 Agent 不应只靠提示词，而应由语义层、查询工具、计算器、证据账本和审校器分工：语义层把指标定义、维度、时间范围和权限固化为版本化元数据；Agent 先将问题拆成可审计的查询计划，遇到歧义先澄清，查询工具只允许参数化、只读 SQL；聚合和同比等运算交给确定性计算组件。每个结论必须绑定查询语句、数据快照、过滤条件和计算链，无法溯源就降级为待确认。工程上建议加入行数、口径、单位、空值和异常波动校验，并用基准问题、对账结果、人工抽检和回归集评估；高风险报告设置人工审批、权限隔离和脱敏。主要权衡是审计与校验增加延迟和成本，但能减少幻觉、隐性口径漂移和不可复现结论。
-
-**追问补充**：销量诊断可关联订单、曝光、转化、库存、价格、促销和渠道等证据，按一致的时间、商品和地域口径计算变化，再分解流量、转化与供给因素。输出假设、依据和待验证项，不能把同期相关性直接当作销量下降的原因；通过业务复核与后续对照验证结论。
-
-**差距在哪**：浅层回答会说‘让模型引用数据’；深入回答要建立语义层、只读工具、确定性计算、证据链、权限控制和可量化评估闭环。
-
----
 
 ## Q：设计一个群聊 Agent，如何同时处理权限、上下文和并行请求？
 
@@ -592,18 +644,6 @@ flowchart LR
 
 ---
 
-## Q：医疗 Skill 如何与 HIS 系统协同，同时满足权限和审计要求？
-
-> 来源：[百川智能医疗大模型后训练一面](https://www.nowcoder.com/feed/main/detail/d209892dc2cf43c6859a776c5e526eca)（2026-08-22）【[阶跃星辰（Stepfun）- 大模型算法岗（Post-train）](https://www.nowcoder.com/discuss/926273007276814336)追问：医疗 Skill 的设计动机及与 HIS 协同方案？】
-
-**新手答**：“通过 MCP/API 查询患者数据，模型给出建议，医生确认。”
-
-**高手答**：HIS 是权威事实源，Skill 只按患者、角色和场景取得最小字段，使用短时授权且不把凭据放进模型。查询、建议和写回分开；诊断/医嘱只生成带证据和置信度的草稿，由规则校验和医务人员签署后写回。全链记录模型、知识版本、输入来源、人工修改和最终责任人，支持撤回、纠错和患者数据删除。
-
-**差距在哪**：新手完成接口连接，高手明确临床责任、最小权限和不可绕过的人工签署。
-
----
-
 ## Q：20K 流式长文本安全审核如何兼顾增量响应与全文语义？
 
 > 来源：[中国电信风控 Agent 二面](https://www.nowcoder.com/feed/main/detail/22e18a3d20734429aec41b37744beadc)（2026-08-22）；[(秋招) 10.15 - 银泰百货 - 银泰星AI工程师 - 一面](https://www.nowcoder.com/discuss/942055584050733056)
@@ -631,6 +671,21 @@ flowchart LR
 **差距在哪**：考察业务目标、工具编排和安全边界。
 
 
+## Q：视频处理系统如何设计？从上传到转码、存储和分发
+
+> 来源：[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
+
+**新手答**：“视频链路通常是上传到对象存储，经过异步转码生成多种清晰度，再通过 CDN 分发播放。”
+
+**高手答**：
+
+完整链路可拆为上传、处理、存储、分发和观测：客户端先申请上传凭证，将文件直传对象存储；服务端记录媒体元数据并投递转码任务，Worker 做病毒或格式检查、探测时长与编码，生成多码率文件、缩略图和播放清单，再写入持久化存储。播放端通过鉴权 URL 从 CDN 获取清单和分片，回源读取对象存储。设计重点是任务幂等、断点续传、大小与格式限制、租户隔离、加密和权限控制；转码失败要可重试、可人工补偿且避免重复扣费。用链路追踪、任务状态机、抽样播放和清晰度/首帧指标验证。预转码稳定但成本高，按需转码节省资源却增加首播延迟。
+
+**差距在哪**：浅层回答只描述上传、转码、播放的顺序，面试官还会考察异步任务状态机、幂等与补偿、对象存储和 CDN 边界、安全校验、失败重试及端到端质量评估。
+
+---
+
+
 ## Q：如何防止 LLM 在修正原文时引入错误？
 
 > 来源：[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)
@@ -642,6 +697,22 @@ flowchart LR
 建议把“修正”限定为可验证的编辑任务，而不是让模型自由重写：提供原文、修改范围、风格规则和“无问题则保持不变”的指令，并要求输出修改后的文本、变更位置及理由。工程上保留原文和版本差异，优先使用结构化 diff；对数字、日期、专有名词、引用和格式做规则校验，必要时让模型逐条引用原文证据。低温度只能降低随机性，不能保证正确，因此还应使用独立模型或规则做二次检查，按风险分级进行人工审核，并通过固定测试集、回归测试和抽样评估观察误改率。主要权衡是约束和审核会降低自动化效率，但能减少语义漂移；高风险内容应支持拒绝修改和回滚。
 
 **差距在哪**：浅层回答只强调提示词和人工审核，深入考察的是受限编辑、差异追踪、事实校验、风险分级与可回滚验证。
+
+---
+
+## Q：长视频生成如何编排素材依赖、并行出片并控制返工成本？
+
+> 来源：[B-up 多模态 Agent 实习一面](https://www.nowcoder.com/feed/main/detail/92181e7f3e35406a90809e52ea8b3004)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)
+
+**新手答**：“把每个镜头单独生成，最后按顺序拼起来。”
+
+**高手答**：
+
+先把角色参考图、场景、分镜、音轨、成片做成有版本的依赖图。共享角色资产先验收，独立镜头按就绪队列并行；需要上一个镜头尾帧的片段必须等待。新增依赖先检查环，再按显存、调用额度和剩余预算发任务。
+
+每个产物记录输入版本、生成参数与结果引用。先用低成本预览检查角色、画面连续性与时长，验收后再高质量渲染。改一张参考图只让引用它的下游失效，旧回调不能覆盖新版。比较每个合格镜头的费用、返工率和关键路径耗时，而非只看并发数。
+
+**差距在哪**：依赖图既决定哪些任务能同时做，也决定哪些素材改动后必须重做。
 
 ---
 
@@ -829,21 +900,6 @@ MCP 的价值是**跨 Host 复用、动态发现和协议标准化**，不是让
 
 ---
 
-## Q：视频处理系统如何设计？从上传到转码、存储和分发
-
-> 来源：[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)
-
-**新手答**：“视频链路通常是上传到对象存储，经过异步转码生成多种清晰度，再通过 CDN 分发播放。”
-
-**高手答**：
-
-完整链路可拆为上传、处理、存储、分发和观测：客户端先申请上传凭证，将文件直传对象存储；服务端记录媒体元数据并投递转码任务，Worker 做病毒或格式检查、探测时长与编码，生成多码率文件、缩略图和播放清单，再写入持久化存储。播放端通过鉴权 URL 从 CDN 获取清单和分片，回源读取对象存储。设计重点是任务幂等、断点续传、大小与格式限制、租户隔离、加密和权限控制；转码失败要可重试、可人工补偿且避免重复扣费。用链路追踪、任务状态机、抽样播放和清晰度/首帧指标验证。预转码稳定但成本高，按需转码节省资源却增加首播延迟。
-
-**差距在哪**：浅层回答只描述上传、转码、播放的顺序，面试官还会考察异步任务状态机、幂等与补偿、对象存储和 CDN 边界、安全校验、失败重试及端到端质量评估。
-
----
-
-
 ## Q：前端手动入口与 Agent Chat 入口如何划分职责和交互边界？
 
 > 来源：[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)
@@ -899,19 +955,85 @@ MCP 的价值是**跨 Host 复用、动态发现和协议标准化**，不是让
 
 ---
 
-## Q：如何设计教育辅导 Agent 的整体流程？
+## Q：金融问答的底库和评测集怎么建，怎样判断回答在当时是对的？
 
-> 来源：[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)
+> 来源：[苏州博世 AI 工程师学员技术面](https://www.nowcoder.com/discuss/961947793298419712)
 
-**新手答**：“根据学习目标检索教材，生成讲解和练习，再根据学生反馈调整。”
+**新手答**：“把研报切块，取一批常见问题，让模型给答案打分。”
 
 **高手答**：
 
-先明确学习阶段、课程范围和教学目标，再把 Agent 划成目标澄清、课程检索、讲解练习、判分反馈与学习记录几个环节。知识内容保留教材引用，题目和答案分别校验，无法确认的知识点转交教师；不能以流畅解释代替正确性。
+同一个问题“这家公司去年营收多少”，在年报披露前后可能有不同答案。先固定提问时间、主体、报告期、币种、单位和合并口径。底库把结构化指标和原文分开存，保留披露时间、版本、修订关系和表格位置；查询只取当时可见的版本。
 
-工程上可让固定 Workflow 控制测验与评分协议，模型负责解释和提示。学生答错时先诊断概念、推理或计算错误，再给分级提示，避免直接暴露完整答案；涉及高风险建议或敏感信息时限制数据收集和输出范围。按知识点、难度和学生类型建立回归集，分别观察正确性、提示有效性、学习增益、误导率和成本，不能只用对话轮数或满意度证明教学效果。这是设计建议，实际流程需按具体课程与使用者验证。
+评测集按查数、跨期比较、口径澄清、证据不足分层，用同一指标的原值与更正值构造时间对照。按主体和时间留出测试集，用独立计算校验数值、单位和舍入，逐条核对引用是否足以支持结论。把未来信息泄漏、错用单位和应拒未拒单独报出。
 
-**差距在哪**：需要把讲解能力与教学目标、可验证判分、错误诊断和学生安全边界联系起来。
+**差距在哪**：答对今天的数字，不代表能回答历史时点的问题。关键是能重放当时可用的证据。
+
+---
+
+## Q：批发报价 Agent 如何计算货款与运费，发现报价亏损怎么办？
+
+> 来源：[蔚森智能 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/9885ed76dc5f46b0aee12f98cb2ea8aa)
+
+**新手答**：“把价目表给模型，让它算出总价发给买家。”
+
+**高手答**：
+
+先补齐货号、数量、收货地和配送方式。价格服务按合同与数量阶梯取价，物流服务按包装、计费重量和地区试算。报价单保存明细、币种、有效期和规则版本，由程序核算含税金额、折扣和毛利，模型只解释允许公开的项目。
+
+例如多买一件达到折扣门槛，却需要第二个包裹。要重算整单，不能沿用上一轮运费。低于授权底价、运费未知或规则冲突时暂停对外报价，转审批或提供合规替代方案；已批准的促销有单独额度。下单时再校验报价版本，不向买家暴露成本。
+
+**差距在哪**：工程难点是避免错误报价变成承诺，而不只是让模型算对加法。
+
+---
+
+## Q：企业已有办公平台，Agent 该扩展哪些能力，哪些仍留在原系统？
+
+> 来源：[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)
+
+**新手答**：“把签到、薪资和报表功能都搬到聊天入口。”
+
+**高手答**：
+
+先画出每个业务对象由谁持有、谁能改、谁能审计。原平台负责考勤事实、计算规则和审批，Agent 做跨系统查找、解释和引导。只要用户点一次就能完成的确定操作，保留原入口往往更省事。
+
+例如用户问“为什么本月缺勤一天”，先以本人权限取考勤和请假记录，按日期列出冲突并附原单据。需要补签时跳转原流程，或经用户确认后提交并读取回执。查不到记录不能直接判缺勤。用办结时间、重复提交和人工纠错率验证是否有增益。
+
+**差距在哪**：区分交互入口和业务事实来源，才能解释为什么不复制一套办公系统。
+
+---
+
+## Q：怎样把 AI 助手接入选课系统，又不让它替学生误选？
+
+> 来源：[超聚变 AI 实习面试](https://www.nowcoder.com/feed/main/detail/19861a677f314407a006b13e2df011ca)
+
+**新手答**：“按兴趣推荐课程，学生点确认就提交。”
+
+**高手答**：
+
+先用教务数据校验先修课、学分上限、课表冲突和资格，模型在可选集内解释方案。区分硬约束与“偏好上午”这类软偏好。无解时指出冲突，不能悄悄跳过毕业要求。
+
+展示具体教学班和替代项，确认时绑定方案版本。名额可能在确认前被抢走，提交必须由选课服务重新校验并原子扣减，超时先查选课结果。替代班即使课程名相同也需要重新确认。
+
+**差距在哪**：推荐是否合适和选课是否成功是两次不同的验收。
+
+---
+
+## Q：车内摄像头能否可靠估计心率？怎样判断何时不该给出读数？
+
+> 来源：[联芸科技二面](https://www.nowcoder.com/feed/main/detail/28c529a309df4662afd07393dc13aa3a)
+
+**新手答**：“人脸检测稳定后就可以连续输出心率。”
+
+**高手答**：
+
+人脸视频可以用于估计随脉搏变化的微弱光学信号，参见[面部视频脉搏测量研究](https://arxiv.org/abs/1905.02419)。这不是直接测量心电活动，也不能据此断言车载环境下能可靠识别心脏异常。
+
+先在获得同意的条件下与同步参考设备对照，按逆光、夜间、车辆振动、转头和遮挡分组报告误差、可用时长与误报。信号质量不足时显示不可用，不能沿用旧值制造连续性；产品若涉及健康判断，需要独立专业验证。
+
+**差距在哪**：拒绝给出不可靠数字也是系统能力，不能只统计成功片段的平均误差。
+
+---
 
 ## 推荐阅读
 

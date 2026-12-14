@@ -16,7 +16,7 @@ Agent 的容错设计是面试中最容易暴露“做没做过真实系统”�
 
 ### Q：Agent 如何减少幻觉？在工业场景下怎么做？
 
-> 来源：字节后端开发 Agent 一面 【字节实习Agent开发一面追问：任务幻觉（Agent编造未请求的执行步骤）】 / [淘宝闪购 AI 应用研发二面](https://www.nowcoder.com/feed/main/detail/09ec7c36a2774223a93044a02b2c3ec0)；本轮追问：涉及财务数据时怎么降低大模型幻觉？（[本轮追问](https://www.nowcoder.com/feed/main/detail/14fe3975c0464b02bb58b24be1b63a21)）；本轮追问：有没有遇到一些幻觉严重、指令跟预期不达标的场景？（[本轮追问](https://www.nowcoder.com/feed/main/detail/4dab7dac5d114250a5b8025bb05cf17f)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)；本轮追问：Agent 动态调用工具，如何解决模型幻觉问题？哪些部分做固定流程，哪些交给模型决策？（[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)）；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[阿里云 ai应用开发 一面](https://www.nowcoder.com/feed/main/detail/7e27cf4dedb142d9b643471ba31276ed)；[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[淘天 Agent算法 一面](https://www.nowcoder.com/discuss/941801876566167552)；[未注明公司 技术面试（实习转正）](https://www.nowcoder.com/discuss/946807142583930880)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[字节跳动 后端 Agent 一面](https://www.nowcoder.com/feed/main/detail/6f9d862d77ec4284a05d07d3ec3cc92e)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)
+> 来源：字节后端开发 Agent 一面 【字节实习Agent开发一面追问：任务幻觉（Agent编造未请求的执行步骤）】 / [淘宝闪购 AI 应用研发二面](https://www.nowcoder.com/feed/main/detail/09ec7c36a2774223a93044a02b2c3ec0)；本轮追问：涉及财务数据时怎么降低大模型幻觉？（[本轮追问](https://www.nowcoder.com/feed/main/detail/14fe3975c0464b02bb58b24be1b63a21)）；本轮追问：有没有遇到一些幻觉严重、指令跟预期不达标的场景？（[本轮追问](https://www.nowcoder.com/feed/main/detail/4dab7dac5d114250a5b8025bb05cf17f)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/a11a3a9e0d824969b44db5bb2149ef9f)；本轮追问：Agent 动态调用工具，如何解决模型幻觉问题？哪些部分做固定流程，哪些交给模型决策？（[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)）；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[阿里云 ai应用开发 一面](https://www.nowcoder.com/feed/main/detail/7e27cf4dedb142d9b643471ba31276ed)；[美团AI Agent一面](https://www.nowcoder.com/feed/main/detail/50bcdc47e7754aa7be59b6318fea514b)；[经纬恒润ai应用开发一面面经](https://www.nowcoder.com/feed/main/detail/32d60ac358504e86aab2d634a15b996b)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[美团二面](https://www.nowcoder.com/feed/main/detail/886316b114144a8da0ef3438ba028588)；[淘天 Agent算法 一面](https://www.nowcoder.com/discuss/941801876566167552)；[未注明公司 技术面试（实习转正）](https://www.nowcoder.com/discuss/946807142583930880)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[字节跳动 后端 Agent 一面](https://www.nowcoder.com/feed/main/detail/6f9d862d77ec4284a05d07d3ec3cc92e)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)；[华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e)；[华为校招技术面](https://www.nowcoder.com/discuss/952889528929329152)
 
 **新手答**：“用 RAG 给模型提供事实依据。”
 
@@ -157,7 +157,7 @@ System Prompt 中的重试引导：
 
 ### Q：你会如何限制 Agent 的思考深度、工具调用次数和递归层级，避免无限循环？
 
-> 来源：Agent 开发面试 30 题【百度大模型研发二面追问：工具失败后如何避免无限重复调用】【阿里 Agent Infra 一面题库同题：重复 Tool Call 与停止条件】【[月之暗面（Moonshot）- Agent 应用开发岗](https://www.nowcoder.com/discuss/926274239747952640)追问：如何设计任务完成的停止条件？】；本轮追问：Agent 循环怎么控制？有哪些终止条件？最大循环次数、目标完成校验、重复调用检测、人工介入怎么做？（[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)）；本轮追问：Agent 如何处理工具调用、插件钩子、重试和最大循环次数？ / 如何识别并处理模型重复调用同一个工具的问题？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；本轮追问：这个 Agent 工具调用大概多少次、循环多少轮，为什么是这个量级？（[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)）；[中科曙光 AI Agent 一面](https://www.nowcoder.com/feed/main/detail/9ca655a5f5a9472da0c27670c8cc9d8c)；[10.8号顺丰AI全栈一面](https://www.nowcoder.com/discuss/937690332462927872)；[小天才ai应用开发一面10.21](https://www.nowcoder.com/discuss/942444785531473920)；[小红书 PE AI 与全栈一面](https://www.nowcoder.com/feed/main/detail/eb319df6903245df94f787a97205c73c)；[阿里 AI 应用开发二面](https://www.nowcoder.com/discuss/945984937780350976)；[阿里 AI 应用开发实习一面](https://www.nowcoder.com/discuss/945984162802995200)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/0979eecf57104fd483c8ad5c58e6632c)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)
+> 来源：Agent 开发面试 30 题【百度大模型研发二面追问：工具失败后如何避免无限重复调用】【阿里 Agent Infra 一面题库同题：重复 Tool Call 与停止条件】【[月之暗面（Moonshot）- Agent 应用开发岗](https://www.nowcoder.com/discuss/926274239747952640)追问：如何设计任务完成的停止条件？】；本轮追问：Agent 循环怎么控制？有哪些终止条件？最大循环次数、目标完成校验、重复调用检测、人工介入怎么做？（[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)）；本轮追问：Agent 如何处理工具调用、插件钩子、重试和最大循环次数？ / 如何识别并处理模型重复调用同一个工具的问题？（[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)）；本轮追问：这个 Agent 工具调用大概多少次、循环多少轮，为什么是这个量级？（[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)）；[中科曙光 AI Agent 一面](https://www.nowcoder.com/feed/main/detail/9ca655a5f5a9472da0c27670c8cc9d8c)；[10.8号顺丰AI全栈一面](https://www.nowcoder.com/discuss/937690332462927872)；[小天才ai应用开发一面10.21](https://www.nowcoder.com/discuss/942444785531473920)；[小红书 PE AI 与全栈一面](https://www.nowcoder.com/feed/main/detail/eb319df6903245df94f787a97205c73c)；[阿里 AI 应用开发二面](https://www.nowcoder.com/discuss/945984937780350976)；[阿里 AI 应用开发实习一面](https://www.nowcoder.com/discuss/945984162802995200)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/0979eecf57104fd483c8ad5c58e6632c)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)；[蔚森智能 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/9885ed76dc5f46b0aee12f98cb2ea8aa)；[科大讯飞一面](https://www.nowcoder.com/feed/main/detail/36f79403b25b4ae8afa08de37625bba5)
 
 **新手答**：“设一个最大步数上限就行。”
 
@@ -226,13 +226,15 @@ System Prompt 中的重试引导：
 
 **追问补充**：对子 Agent 维护当前调用路径、预算和进展证据，识别 a→b→a 等循环。重复节点不一定非法：有界反馈与迭代可以是正常流程；应结合调用栈、重复状态、无进展检测及最大深度决定拒绝、降级或终止，避免简单的全局 visited 集合误拦合法重入。
 
+**追问补充**：报价工具连续返回缺少收货地时，再请求模型不会增加信息。检测到相同参数、相同缺失字段且状态没有推进，就停止本轮，向买家询问地址。
+
 **差距在哪**：新手只想到硬上限——这是最后防线，不是第一道。高手用三层机制（硬上限兜底 + 行为检测及早发现 + 预算感知主动收敛）构建了完整的防循环体系。面试官考的是你有没有处理过 Agent 失控的实战经验。
 
 ---
 
 ### Q：幻觉的各种治理手段，优缺点分别是什么？行为限制在什么阶段做？
 
-> 来源：蚂蚁集团智能体与大模型应用一面 / [去哪儿 AI 全栈 AI 面](https://www.nowcoder.com/feed/main/detail/9cf516b3c2404100baeac52564e40709)；[接受加班吗....](https://www.nowcoder.com/discuss/930502345694203904)；本轮追问：大模型幻觉的原因是什么？如何解决？（[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)）；本轮追问：多模态模型产生幻觉的主要原因是什么？怎么通过后训练、RAG、规则缓解？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；本轮追问：如何解决幻觉、复读机问题（[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)）；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[记录小厂一面](https://www.nowcoder.com/discuss/939580601693229056)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)
+> 来源：蚂蚁集团智能体与大模型应用一面 / [去哪儿 AI 全栈 AI 面](https://www.nowcoder.com/feed/main/detail/9cf516b3c2404100baeac52564e40709)；[接受加班吗....](https://www.nowcoder.com/discuss/930502345694203904)；本轮追问：大模型幻觉的原因是什么？如何解决？（[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)）；本轮追问：多模态模型产生幻觉的主要原因是什么？怎么通过后训练、RAG、规则缓解？（[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)）；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；本轮追问：如何解决幻觉、复读机问题（[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)）；[度小满 - AI 全栈研发 - 一面](https://www.nowcoder.com/feed/main/detail/f9c29fa841664294b8ab7e9921072afd)；[记录小厂一面](https://www.nowcoder.com/discuss/939580601693229056)；[长鑫存储 Agent 开发面试](https://www.nowcoder.com/feed/main/detail/9d70e1b461fc481dba8f7d6875577d95)；[Awaken AI Agent 一面](https://www.nowcoder.com/discuss/943194203725570048)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[小厂AI应用开发面试](https://www.nowcoder.com/feed/main/detail/c9dd06bab88247348a5c42fd89646f3b)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805)
 
 **新手答**：“RAG 最好用，其他的都是辅助。”
 
@@ -345,80 +347,9 @@ flowchart LR
 
 ## 资源管理与安全防护
 
-### Q：Agent 执行 shell 命令怎么保证安全？还有哪些安全问题？
-
-> 来源：蚂蚁集团一面 【小红书 Agent 岗一面追问：危险命令拦截时机与规则引擎】【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：Agent 生成代码、执行命令的安全沙箱如何设计？】；本轮追问：数据存在云端会有安全问题吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)）；[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)；本轮追问：怎么保证 agent 不执行“导出所有供应商及员工敏感数据”这类指令？（[智谱ai native builder实习一面](https://www.nowcoder.com/discuss/929419257438302208)）；本轮追问：简历中的“安全执行”具体指什么？如何判断命令是否允许执行？批准、拒绝和后续授权如何处理？ / 如果用户要求读取本地密钥文件，系统如何处理？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)
-
-**新手答**：“加个白名单，只允许执行安全的命令。”
-
-**高手答**：
-
-Agent 执行 shell 命令的安全问题本质上和**代码注入**一样——模型生成的命令可能是恶意的、错误的、或者超出预期范围的。防护需要**多层纵深**：
-
-**第一层：命令生成阶段（预防）**
-
-1. **参数化构建**：不让模型直接生成完整命令字符串，而是生成结构化参数，由系统拼接命令。防止命令注入（如模型输出 `rm -rf /; ls`）
-2. **命令模板**：预定义允许的命令模板，模型只填参数，不能改变命令结构
-
-```text
-❌ 模型直接生成：git checkout main && rm -rf .git
-✅ 模板化执行：template="git checkout {branch}", params={branch: "main"}
-```
-
-**第二层：命令执行前（拦截）**
-
-3. **白名单 + 黑名单**：允许的命令集合（ls, cat, grep, git...）和绝对禁止的命令/参数（rm -rf, chmod 777, curl | bash, dd, mkfs...）
-4. **危险模式检测**：正则匹配危险模式——管道到 sh/bash、重定向覆盖系统文件、sudo 提权、网络外联
-5. **高风险操作人工确认**：写操作（写文件、删文件、修改配置）必须经过用户确认，不能自动执行
-
-本地诊断场景默认只开放只读能力，例如列进程、读取受限指标和采样堆栈。终止进程、修改启动项或提升权限属于另一能力级别，必须重新校验目标进程身份和启动时间，避免 PID 复用或状态变化造成误杀；执行前展示证据与影响范围并要求人工确认，执行后再回读系统状态。即使模型判断“异常”，也不能直接把诊断结论升级成 `kill` 权限。
-
-**第三层：执行环境（隔离）**
-
-6. **沙箱执行**：在容器/虚拟机/chroot 中执行，限制文件系统访问范围
-7. **最小权限**：执行用户无 root 权限，只能访问工作目录
-8. **资源限制**：CPU 时间、内存、磁盘 IO、网络访问都有 cgroup 限制，防止 fork 炸弹或挖矿
-
-**第四层：执行后（审计）**
-
-9. **完整日志**：每条命令的输入、输出、退出码、执行时长都记录
-10. **异常检测**：执行时间异常长、输出异常大、退出码非零——触发告警
-
-**Agent 系统还有哪些安全问题**：
-
-| 安全威胁 | 描述 | 防护 |
-|---------|------|------|
-| **Prompt Injection** | 用户输入中嵌入恶意指令，诱导模型执行危险操作 | 输入清洗 + 指令与数据分离 + 输出过滤 |
-| **数据泄露** | 模型在回答中泄露系统 prompt、API key、用户隐私数据 | 输出过滤 + 敏感信息脱敏 + 不在 prompt 中放密钥 |
-| **权限提升** | 模型通过工具调用链间接获取超出预期的权限 | 工具级权限控制 + 调用链审计 |
-| **供应链攻击** | 恶意 MCP server 或插件植入后门 | 插件签名验证 + 沙箱隔离 + 最小权限 |
-| **拒绝服务** | 构造让 Agent 陷入死循环或消耗大量资源的输入 | 步数限制 + token 预算 + 超时熔断 |
-
-
-不能仅靠模型拒答，应在数据访问层做分类分级与权限校验：按用户、租户、角色、字段和用途限制查询范围，默认最小字段与最小时间范围；批量导出需二次审批、脱敏和数量阈值，出口再做敏感信息检测，并记录请求、授权、结果摘要及审计日志。
-
-
-安全执行先对命令解析、规范化并结合用户、资源和风险等级做策略判定：低风险允许，高风险进入人工批准，明确拒绝则终止且不能由模型自行改写绕过；批准应绑定具体命令、参数、资源和短时效，执行前重新校验，执行后立即回收。读取本地密钥文件默认拒绝，确需使用时仅由受控密钥服务按用途提供短期凭据，不把原文返回模型，并审计全链路。
-
-**差距在哪**：新手只有白名单一道防线。高手构建了四层纵深防御（生成预防 → 执行拦截 → 环境隔离 → 执行审计），且系统梳理了 Agent 面临的五类安全威胁。面试官考的是你对 Agent 安全的全面认知——shell 安全只是冰山一角，Prompt Injection、数据泄露、权限提升才是 Agent 特有的安全挑战。
-
-**追问：Agent 对本地文件系统操作和代码执行环境，权限管理怎么设计？**
-
-> 来源：蚂蚁 AI应用开发 二面
-
-核心原则是**最小权限 + 沙箱隔离**：
-
-**文件系统**：Agent 只能访问预设的工作目录，不能读写系统文件或用户私有目录。用 chroot 或容器挂载限制可见范围。写操作需要白名单审批——Agent 可以创建临时文件，但不能覆盖已有文件。
-
-**代码执行**：在沙箱环境（Docker 容器或 gVisor）中运行，限制网络访问、CPU/内存用量、执行时长。禁止 `rm -rf`、`curl` 外部地址等高危操作。
-
-**权限增强**：当 Agent 需要超出基础权限的操作时，走**显式审批流程**——Agent 描述需要什么权限、为什么需要，由用户确认后临时授权，操作完成立即收回。这就是 Human-in-the-Loop 在权限层面的应用。
-
----
-
 ### Q：工具调用的安全控制是怎么实现的？如何限制模型调用敏感接口？
 
-> 来源：快手 AI Agent 开发一面；本轮追问：如果涉及车窗、车门等安全操作，怎么增加二次确认？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；本轮追问：Agent 的写操作权限通常如何控制？ / 非代码类的项目修改如何获得用户授权？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；本轮追问：Agent 权限管理怎么做的？（[拼多多 复活赛 agent 二面](https://www.nowcoder.com/feed/main/detail/db1ac008584f43dd9bfab65b35ff695c)）；[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)；本轮追问：工具副作用分级授权模型，两阶段提交+执行期0信任二次校验，具体指什么，如何落地？（[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)）；本轮追问：Agent 能否直接执行查询和写操作？涉及线上变更时如何控制风险？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)；[金蝶 软件开发 AI 岗一面](https://www.nowcoder.com/feed/main/detail/96615cf2fa874246b43c68bbc12dcc05)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)
+> 来源：快手 AI Agent 开发一面；本轮追问：如果涉及车窗、车门等安全操作，怎么增加二次确认？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；本轮追问：Agent 的写操作权限通常如何控制？ / 非代码类的项目修改如何获得用户授权？（[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)）；本轮追问：Agent 权限管理怎么做的？（[拼多多 复活赛 agent 二面](https://www.nowcoder.com/feed/main/detail/db1ac008584f43dd9bfab65b35ff695c)）；[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)；本轮追问：工具副作用分级授权模型，两阶段提交+执行期0信任二次校验，具体指什么，如何落地？（[药明康德（AI数据方向-二面）](https://www.nowcoder.com/feed/main/detail/365904cd189149ffb52c36286ab23b37)）；本轮追问：Agent 能否直接执行查询和写操作？涉及线上变更时如何控制风险？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[水滴 AI 全栈一面](https://www.nowcoder.com/discuss/948270457868804096)；[金蝶 软件开发 AI 岗一面](https://www.nowcoder.com/feed/main/detail/96615cf2fa874246b43c68bbc12dcc05)；[小天才 AI 应用工程师（穿戴）一面](https://www.nowcoder.com/discuss/943115023751053312)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
 
 **新手答**：“加个白名单。”
 
@@ -489,6 +420,77 @@ Agent 执行 shell 命令的安全问题本质上和**代码注入**一样——
 **追问补充**：编排器可按身份、租户和任务裁剪可见工具与上下文，短时令牌应在可信执行层保存，不把秘密写入提示词。每次调用由策略与工具服务核验授权、资源范围和有效期，撤权后阻止后续副作用；审计保留决策标识与必要摘要，避免记录凭证。
 
 **差距在哪**：新手只有白名单一招。高手从权限分级、参数校验、频率限制、敏感接口隔离、审计日志五个层面构建了完整的工具安全控制体系。面试官考的是你有没有意识到 Agent 工具调用是一个需要系统性安全设计的问题，而不是“加个过滤”就能解决的。
+
+---
+
+### Q：Agent 执行 shell 命令怎么保证安全？还有哪些安全问题？
+
+> 来源：蚂蚁集团一面 【小红书 Agent 岗一面追问：危险命令拦截时机与规则引擎】【[百度 - Agent 研发岗（架构方向）](https://www.nowcoder.com/discuss/926273622006665216)追问：Agent 生成代码、执行命令的安全沙箱如何设计？】；本轮追问：数据存在云端会有安全问题吗？（[本轮追问](https://www.nowcoder.com/feed/main/detail/39ba19b7cc204f339ce07a6aced7565b)）；[百度Agent二面，不看简历不问八股](https://www.nowcoder.com/feed/main/detail/c7f00d0e48aa4017911b46ed928d15f3)；本轮追问：怎么保证 agent 不执行“导出所有供应商及员工敏感数据”这类指令？（[智谱ai native builder实习一面](https://www.nowcoder.com/discuss/929419257438302208)）；本轮追问：简历中的“安全执行”具体指什么？如何判断命令是否允许执行？批准、拒绝和后续授权如何处理？ / 如果用户要求读取本地密钥文件，系统如何处理？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)
+
+**新手答**：“加个白名单，只允许执行安全的命令。”
+
+**高手答**：
+
+Agent 执行 shell 命令的安全问题本质上和**代码注入**一样——模型生成的命令可能是恶意的、错误的、或者超出预期范围的。防护需要**多层纵深**：
+
+**第一层：命令生成阶段（预防）**
+
+1. **参数化构建**：不让模型直接生成完整命令字符串，而是生成结构化参数，由系统拼接命令。防止命令注入（如模型输出 `rm -rf /; ls`）
+2. **命令模板**：预定义允许的命令模板，模型只填参数，不能改变命令结构
+
+```text
+❌ 模型直接生成：git checkout main && rm -rf .git
+✅ 模板化执行：template="git checkout {branch}", params={branch: "main"}
+```
+
+**第二层：命令执行前（拦截）**
+
+3. **白名单 + 黑名单**：允许的命令集合（ls, cat, grep, git...）和绝对禁止的命令/参数（rm -rf, chmod 777, curl | bash, dd, mkfs...）
+4. **危险模式检测**：正则匹配危险模式——管道到 sh/bash、重定向覆盖系统文件、sudo 提权、网络外联
+5. **高风险操作人工确认**：写操作（写文件、删文件、修改配置）必须经过用户确认，不能自动执行
+
+本地诊断场景默认只开放只读能力，例如列进程、读取受限指标和采样堆栈。终止进程、修改启动项或提升权限属于另一能力级别，必须重新校验目标进程身份和启动时间，避免 PID 复用或状态变化造成误杀；执行前展示证据与影响范围并要求人工确认，执行后再回读系统状态。即使模型判断“异常”，也不能直接把诊断结论升级成 `kill` 权限。
+
+**第三层：执行环境（隔离）**
+
+6. **沙箱执行**：在容器/虚拟机/chroot 中执行，限制文件系统访问范围
+7. **最小权限**：执行用户无 root 权限，只能访问工作目录
+8. **资源限制**：CPU 时间、内存、磁盘 IO、网络访问都有 cgroup 限制，防止 fork 炸弹或挖矿
+
+**第四层：执行后（审计）**
+
+9. **完整日志**：每条命令的输入、输出、退出码、执行时长都记录
+10. **异常检测**：执行时间异常长、输出异常大、退出码非零——触发告警
+
+**Agent 系统还有哪些安全问题**：
+
+| 安全威胁 | 描述 | 防护 |
+|---------|------|------|
+| **Prompt Injection** | 用户输入中嵌入恶意指令，诱导模型执行危险操作 | 输入清洗 + 指令与数据分离 + 输出过滤 |
+| **数据泄露** | 模型在回答中泄露系统 prompt、API key、用户隐私数据 | 输出过滤 + 敏感信息脱敏 + 不在 prompt 中放密钥 |
+| **权限提升** | 模型通过工具调用链间接获取超出预期的权限 | 工具级权限控制 + 调用链审计 |
+| **供应链攻击** | 恶意 MCP server 或插件植入后门 | 插件签名验证 + 沙箱隔离 + 最小权限 |
+| **拒绝服务** | 构造让 Agent 陷入死循环或消耗大量资源的输入 | 步数限制 + token 预算 + 超时熔断 |
+
+
+不能仅靠模型拒答，应在数据访问层做分类分级与权限校验：按用户、租户、角色、字段和用途限制查询范围，默认最小字段与最小时间范围；批量导出需二次审批、脱敏和数量阈值，出口再做敏感信息检测，并记录请求、授权、结果摘要及审计日志。
+
+
+安全执行先对命令解析、规范化并结合用户、资源和风险等级做策略判定：低风险允许，高风险进入人工批准，明确拒绝则终止且不能由模型自行改写绕过；批准应绑定具体命令、参数、资源和短时效，执行前重新校验，执行后立即回收。读取本地密钥文件默认拒绝，确需使用时仅由受控密钥服务按用途提供短期凭据，不把原文返回模型，并审计全链路。
+
+**差距在哪**：新手只有白名单一道防线。高手构建了四层纵深防御（生成预防 → 执行拦截 → 环境隔离 → 执行审计），且系统梳理了 Agent 面临的五类安全威胁。面试官考的是你对 Agent 安全的全面认知——shell 安全只是冰山一角，Prompt Injection、数据泄露、权限提升才是 Agent 特有的安全挑战。
+
+**追问：Agent 对本地文件系统操作和代码执行环境，权限管理怎么设计？**
+
+> 来源：蚂蚁 AI应用开发 二面
+
+核心原则是**最小权限 + 沙箱隔离**：
+
+**文件系统**：Agent 只能访问预设的工作目录，不能读写系统文件或用户私有目录。用 chroot 或容器挂载限制可见范围。写操作需要白名单审批——Agent 可以创建临时文件，但不能覆盖已有文件。
+
+**代码执行**：在沙箱环境（Docker 容器或 gVisor）中运行，限制网络访问、CPU/内存用量、执行时长。禁止 `rm -rf`、`curl` 外部地址等高危操作。
+
+**权限增强**：当 Agent 需要超出基础权限的操作时，走**显式审批流程**——Agent 描述需要什么权限、为什么需要，由用户确认后临时授权，操作完成立即收回。这就是 Human-in-the-Loop 在权限层面的应用。
 
 ---
 
@@ -626,7 +628,7 @@ flowchart TB
 
 ## Q：Skill 间需要传递敏感信息时，如何做到内部可用、对用户不可见？
 
-> 来源：[百度 Coding Agent 二面](https://www.nowcoder.com/feed/main/detail/b9521e2b51e04afeac0a3a32e13f4da9)【[pdd agent 一面](https://www.nowcoder.com/feed/main/detail/ee971b755cbd475a91ef62cee38cdac8)追问：使用Skill实现时，如何防止向用户泄漏业务数据和核心脚本？】；本轮追问：你提到的鉴权逻辑，在 Skill 中是否实现？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：座舱场景下，怎么保证Agent的隐私安全？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）
+> 来源：[百度 Coding Agent 二面](https://www.nowcoder.com/feed/main/detail/b9521e2b51e04afeac0a3a32e13f4da9)【[pdd agent 一面](https://www.nowcoder.com/feed/main/detail/ee971b755cbd475a91ef62cee38cdac8)追问：使用Skill实现时，如何防止向用户泄漏业务数据和核心脚本？】；本轮追问：你提到的鉴权逻辑，在 Skill 中是否实现？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：座舱场景下，怎么保证Agent的隐私安全？（[蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)）；[启云方 AI 应用工程师二面](https://www.nowcoder.com/feed/main/detail/a46abe372e4445bc8c16c3b6def34e56)
 
 **新手答**：“在 Prompt 里告诉模型不要把密钥输出给用户。”
 
@@ -666,7 +668,7 @@ Prompt 不是机密性边界。真正的设计目标是：**让下游 Skill 获�
 
 ### Q：Agent 系统的安全护栏怎么设计？敏感词拦截的工程方案有哪些？
 
-> 来源：小红书AI应用开发一面【[腾讯/csig/元宝/内容安全/日常实习/三轮技术面试](https://www.nowcoder.com/feed/main/detail/60f381f558a848ceac18c666268dc7da)追问：我现在需要对云端 Agent 的输出做安全校验，你会怎么设计校验方案？】；本轮追问：如果从架构层面改造，你会怎样设计敏感内容的读取和输出流程？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：一个长视频，怎么做安全审查？（[Agent 开发面经](https://www.nowcoder.com/discuss/930572525178748928)）；[绿盟科技一晚速通三面已offer](https://www.nowcoder.com/feed/main/detail/39776141d05c462aa212a9adc229052d)；本轮追问：系统既要灵活处理，又要求所有动作符合合规、不能越权，你会怎么选择技术方案？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[小鹏AI安全一面（10.8）](https://www.nowcoder.com/feed/main/detail/b370dc556c924fa6a2dedc5e1128085d)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[华为 后训练与强化学习实习一面](https://www.nowcoder.com/feed/main/detail/bd8dc3f838c541bfbf8c5689f2fc2bac)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)
+> 来源：小红书AI应用开发一面【[腾讯/csig/元宝/内容安全/日常实习/三轮技术面试](https://www.nowcoder.com/feed/main/detail/60f381f558a848ceac18c666268dc7da)追问：我现在需要对云端 Agent 的输出做安全校验，你会怎么设计校验方案？】；本轮追问：如果从架构层面改造，你会怎样设计敏感内容的读取和输出流程？（[本轮追问](https://www.nowcoder.com/discuss/926528416512315392)）；本轮追问：一个长视频，怎么做安全审查？（[Agent 开发面经](https://www.nowcoder.com/discuss/930572525178748928)）；[绿盟科技一晚速通三面已offer](https://www.nowcoder.com/feed/main/detail/39776141d05c462aa212a9adc229052d)；本轮追问：系统既要灵活处理，又要求所有动作符合合规、不能越权，你会怎么选择技术方案？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[小鹏AI安全一面（10.8）](https://www.nowcoder.com/feed/main/detail/b370dc556c924fa6a2dedc5e1128085d)；[10.13 上海初创小厂面经](https://www.nowcoder.com/discuss/939554787337441280)；[华为 后训练与强化学习实习一面](https://www.nowcoder.com/feed/main/detail/bd8dc3f838c541bfbf8c5689f2fc2bac)；[科大讯飞Agent一面](https://www.nowcoder.com/feed/main/detail/c325a58591c44b42919f2a4984ed12b8)；[SAP STAR 群面与技术面](https://www.nowcoder.com/feed/main/detail/4b7a23e1f124413ea45760aee0a081c2)；[bilibili 数据平台部一面](https://www.nowcoder.com/feed/main/detail/74770f9698074de8a4e806910d9ddcc0)
 
 **新手答**：“用正则表达式匹配敏感词，匹配到就拒绝回答。”
 
@@ -717,13 +719,15 @@ flowchart LR
 
 **追问补充**：建议把外部文档视为不可信数据，隔离解析并保留来源，避免其中的指令改变任务授权。文件读取限制目录和凭证访问；外发动作在工具层核验接收方、数据范围与授权，高风险操作再请求确认。提示词、检测器和沙箱各有盲区，需用注入与越权样例联合验证。
 
+**追问补充**：发送给模型前先按任务选取允许出站的字段。比如查订单状态通常只需订单引用，姓名、电话和完整地址都不应随整行数据进入上下文。对日志、重试队列和评测样本也执行同一套规则。
+
 **差距在哪**：新手只想到正则匹配——这是最弱的方案，绕过成本极低。高手展示了三层纵深防御（输入/推理/输出）+ 两种互补的检测技术（规则快筛 + 语义深筛）。面试官考的是你对安全系统“纵深防御”理念的理解——单点防线一定会被突破，只有多层才能可靠。
 
 ---
 
 ### Q：高风险在线环境中，Agent 的异常管控方案怎么设计？
 
-> 来源：淘宝闪购一面【[中国电信风控 Agent 二面](https://www.nowcoder.com/feed/main/detail/22e18a3d20734429aec41b37744beadc)追问：央国企高安全水位、端侧配置与私钥保护】【[快手 AI 全栈一面](https://www.nowcoder.com/feed/main/detail/a30242712e8d456c839ff4223470f491)追问：模型不遵循 Skill 时如何防越权】；本轮追问：你在美团实习中负责的“上线前风险检测”方案是怎么设计的？最终形成的方案是什么样的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/26eac83de56c4e6daf6fa79a5addb01a)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1)；本轮追问：把解析错误返回给大模型重生成的纠错方案，在生产环境会带来哪些额外问题？如何应对？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)
+> 来源：淘宝闪购一面【[中国电信风控 Agent 二面](https://www.nowcoder.com/feed/main/detail/22e18a3d20734429aec41b37744beadc)追问：央国企高安全水位、端侧配置与私钥保护】【[快手 AI 全栈一面](https://www.nowcoder.com/feed/main/detail/a30242712e8d456c839ff4223470f491)追问：模型不遵循 Skill 时如何防越权】；本轮追问：你在美团实习中负责的“上线前风险检测”方案是怎么设计的？最终形成的方案是什么样的？（[本轮追问](https://www.nowcoder.com/feed/main/detail/26eac83de56c4e6daf6fa79a5addb01a)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/612a1c20eea744a288b142f5b43f57e1)；本轮追问：把解析错误返回给大模型重生成的纠错方案，在生产环境会带来哪些额外问题？如何应对？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)
 
 **新手答**：“加个 try-catch 兜底，出错就重试。”
 
@@ -788,7 +792,7 @@ flowchart TD
 
 ### Q：支付等高敏感操作场景下，Human-in-the-Loop 流程怎么设计？
 
-> 来源：蚂蚁 AI应用开发 二面 【淘宝闪购一面同题：人工强制中断 Agent 执行与 HiL 处理】；本轮追问：Agent 的读操作和写操作分别如何鉴权与控制风险？为什么写操作最终仍要跳转工单由用户确认？（[9.21 蚂蚁二面](https://www.nowcoder.com/feed/main/detail/52b419448b854e24bbdf41ca9e6ffe06)）；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[微店ai全栈一面](https://www.nowcoder.com/discuss/940646573107650560)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)
+> 来源：蚂蚁 AI应用开发 二面 【淘宝闪购一面同题：人工强制中断 Agent 执行与 HiL 处理】；本轮追问：Agent 的读操作和写操作分别如何鉴权与控制风险？为什么写操作最终仍要跳转工单由用户确认？（[9.21 蚂蚁二面](https://www.nowcoder.com/feed/main/detail/52b419448b854e24bbdf41ca9e6ffe06)）；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[微店ai全栈一面](https://www.nowcoder.com/discuss/940646573107650560)；[10.21小红书一面面经](https://www.nowcoder.com/feed/main/detail/bab2ccabb366403492901c712278329e)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
 
 **新手答**：“敏感操作前弹个确认框让用户点确认。”
 
@@ -823,13 +827,15 @@ flowchart TD
 
 **追问补充**：需要把执行流建模为可持久化的暂停状态：生成授权或追问请求后保存 checkpoint、待确认动作、参数摘要、会话及过期时间，释放执行线程并返回等待状态。用户回复后校验身份、请求版本和授权范围，恢复 checkpoint，重新校验参数与幂等键；拒绝、超时或状态失效则安全终止，不能依赖进程内上下文续跑。
 
+**追问补充**：确认页展示的参数版本和执行时读取的版本必须相同。若等待期间收款方或金额有变化，应让原确认失效，重新展示差异并请求确认，而不是沿用旧批准。
+
 **差距在哪**：新手把 HITL 简化为“弹确认框”。高手设计了操作分级、信息展示规范、超时兜底、审计日志四层机制——这不是 UX 问题，是**安全工程问题**。面试官考的是你对 Agent 安全性的理解深度——高敏感场景下，默认行为必须是“不执行”。
 
 ---
 
 ### Q：为什么在复杂的 Agent 闭环场景中，仅靠 RAG 无法彻底解决幻觉问题？
 
-> 来源：淘天 AI Agent 一面 【腾讯金融科技一面追问：知识库无内容但模型输出正确时的信任边界】；本轮追问：输出不按约定输出、幻觉和降级检索之间是什么因果关系？（[本轮追问](https://www.nowcoder.com/feed/main/detail/fbd28b541e1b4f498a58e84efb7314cf)）
+> 来源：淘天 AI Agent 一面 【腾讯金融科技一面追问：知识库无内容但模型输出正确时的信任边界】；本轮追问：输出不按约定输出、幻觉和降级检索之间是什么因果关系？（[本轮追问](https://www.nowcoder.com/feed/main/detail/fbd28b541e1b4f498a58e84efb7314cf)）；[华为 AI 应用技术面](https://www.nowcoder.com/feed/main/detail/a7dc754c8dda42c6baba7b9d30b4c38c)
 
 **新手答**：“加了 RAG 就不会幻觉了。”
 
@@ -1041,7 +1047,7 @@ flowchart LR
 
 ## Q：NL2SQL 场景下的 SQL 安全防护怎么做？
 
-> 来源：秋招AI面经问题汇总
+> 来源：秋招AI面经问题汇总；[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)
 
 **新手答**：“让模型不要生成 DROP 和 DELETE 就行。”
 
@@ -1103,7 +1109,7 @@ flowchart LR
 
 ### Q：Agent 系统的 fallback 是怎么做的？
 
-> 来源：字节Agent开发一面（某大厂） / [百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/53542e2dcfd44b1d84b0ae55b4fc1b35)
+> 来源：字节Agent开发一面（某大厂） / [百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/53542e2dcfd44b1d84b0ae55b4fc1b35)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176)
 
 **新手答**：“调用失败就报错呗。”
 
@@ -1134,7 +1140,7 @@ Fallback 要分层设计——不同层级的失败对应不同的降级策略�
 
 ### Q：介绍下整体的失败重试机制——node、RAG 链、tools 分别怎么做？
 
-> 来源：字节Agent开发一面（某大厂）【阿里 Agent Infra 一面题库追问：分层 Timeout 与 Retry】；[同花顺一面 10.9](https://www.nowcoder.com/feed/main/detail/9bcb709926ff4fbdb522179049d5b6da)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)
+> 来源：字节Agent开发一面（某大厂）【阿里 Agent Infra 一面题库追问：分层 Timeout 与 Retry】；[同花顺一面 10.9](https://www.nowcoder.com/feed/main/detail/9bcb709926ff4fbdb522179049d5b6da)；[滴滴企业级算法实习生 一面](https://www.nowcoder.com/feed/main/detail/ea411234bf9f4e129eb5b8711861d6a3)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/0d53d7c1b74744ce9446d91a1fe6ddcf)
 
 **新手答**：“统一加个重试装饰器，失败了重试 3 次。”
 
@@ -1211,7 +1217,7 @@ Fallback 要分层设计——不同层级的失败对应不同的降级策略�
 
 ## Q：工具调用返回结果为空或调用失败，Agent 应该怎么处理？是直接重试还是换策略？
 
-> 来源：最有料 AI 实习生面经【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：工具调用失败率较高时，应从描述、重试、降级等哪些维度进行优化？】；本轮追问：遇到 429 和 retry-after 连续重试时，在预算 6 步、8 次调用的约束下怎么修改？停止原因是什么？给用户返回什么？（[本轮追问](https://www.nowcoder.com/discuss/928253581973553152)）；本轮追问：如果订单查询连接失败，工具也没有执行，返回了空列表，应该怎么告诉用户？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)；本轮追问：工具调用超时怎么办？（[面完字节Agent，我人都傻了](https://www.nowcoder.com/discuss/929492609167290368)）；本轮追问：Agent 调用工具时做了哪些异常、超时、重试处理？模型是怎么做负载/排队调度的？（[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)）；本轮追问：大模型调用的时候出现了异常，例如超时等问题，你应该如何进行处理的？（[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)）；[乐堡AI应用开发岗四面面经，面试官非常nice！](https://www.nowcoder.com/discuss/939480702876123136)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)
+> 来源：最有料 AI 实习生面经【[快手 - Agent 开发岗（应用落地 + AI 工具）](https://www.nowcoder.com/discuss/926274020192841728)追问：工具调用失败率较高时，应从描述、重试、降级等哪些维度进行优化？】；本轮追问：遇到 429 和 retry-after 连续重试时，在预算 6 步、8 次调用的约束下怎么修改？停止原因是什么？给用户返回什么？（[本轮追问](https://www.nowcoder.com/discuss/928253581973553152)）；本轮追问：如果订单查询连接失败，工具也没有执行，返回了空列表，应该怎么告诉用户？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/8f0f005a1f7a48958ac5f07bea3c5d88)；[千问AI研发一面凉经](https://www.nowcoder.com/feed/main/detail/ebf0ec03e5ee4fa8a140cc8d247b1e20)；本轮追问：工具调用超时怎么办？（[面完字节Agent，我人都傻了](https://www.nowcoder.com/discuss/929492609167290368)）；本轮追问：Agent 调用工具时做了哪些异常、超时、重试处理？模型是怎么做负载/排队调度的？（[阿里云二面](https://www.nowcoder.com/feed/main/detail/640ec3ff1d7d4e9c8e42f5ededb1e4a6)）；本轮追问：大模型调用的时候出现了异常，例如超时等问题，你应该如何进行处理的？（[杭州微链词元  AI应用开发](https://www.nowcoder.com/feed/main/detail/0fa200b70a5442f2aad559323802d889)）；[乐堡AI应用开发岗四面面经，面试官非常nice！](https://www.nowcoder.com/discuss/939480702876123136)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[零一万物 知识图谱算法实习生一面](https://www.nowcoder.com/feed/main/detail/de81855bb25447bda52e11fe4d6af61d)；[海康威视 9.12 Agent开发 线下一面](https://www.nowcoder.com/feed/main/detail/d9ffae547f2049eca64e49e0085701bf)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[千问 Agent 社招一面](https://www.nowcoder.com/feed/main/detail/25f0445d66b947bf9f979c6acdbf9fef)；[视源股份 应用开发工程师一面](https://www.nowcoder.com/feed/main/detail/f2233c6940df4b42b818db288d59c232)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[秋招 淘天 AI Agent / 大模型应用研发 二面](https://www.nowcoder.com/feed/main/detail/f2995b761244484db735fd2ccf62db50)；[未注明公司 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/8e1b513f99054bebbdcfdb4cefd5991c)；[未注明公司 RAG 校招面试官记录](https://www.nowcoder.com/discuss/959131488123994112)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
 
 **新手答**：“重试几次，还不行就报错。”
 
@@ -1286,6 +1292,8 @@ Agent 的重试预算：
 
 **追问补充**：并行调用应按调用 ID 记录状态，成功结果先合并，失败项按错误类型独立重试，不因单项失败丢弃全部结果；达到预算后保留部分结果并标注缺口，若缺口影响结论则降级为不完整结果、澄清或转人工，否则正常返回并记录失败项。
 
+**追问补充**：检索分支正常返回空集，意味着在该条件下没有命中；分支超时只说明没有拿到证据。聚合时保留各分支状态，关键来源缺失就标记结果不完整，不能把超时解释为不存在。
+
 **差距在哪**：新手的“重试几次再报错”是最粗暴的一刀切策略——对瞬时故障有效，对其他三类失败完全无效甚至有害。高手先做失败分类，再根据类型选择不同的恢复路径（退避重试/参数修正/换策略/直接报告），且设置了重试预算防止无限循环。面试官考的是你对“Agent 工具调用失败”这个最常见问题的处理精细度——不是“会不会重试”，而是“知不知道什么时候该重试、什么时候不该”。
 
 ---
@@ -1349,7 +1357,7 @@ Agent 的重试预算：
 
 ## Q：Agent 失败通常有哪些原因？如何快速定位责任层？
 
-> 来源：点点互动/Agent开发秋招一面【阿里 Agent Infra 一面题库同题：模型与 Infra 故障归因】【[8.26百度二面](https://www.nowcoder.com/feed/main/detail/190c6c68414b491d856091e42aef2386)追问：根因定位的 Agent 能详细讲一下吗？】；本轮追问：模型和Agent工具调用中间的过程终止，可能会有哪些原因？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)；[本轮来源](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)；本轮追问：讲一下你在这个项目里遇到最难定位的一个 Bad Case 是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)）；[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)；本轮追问：你这个系统的订单量是不是很少？并发、服务运维、任务失败归因怎么做？（[Agent 开发面经](https://www.nowcoder.com/discuss/930572525178748928)）；本轮追问：对失败的任务怎么进行分析并且反过来迭代优化？（[华为AI开发二面](https://www.nowcoder.com/feed/main/detail/3b0187e22236408f90cc63dd6f9fad06)）；本轮追问：混合云故障排查如何确保 Agent 定位正确？（[中兴未来领军计划AI算法一面](https://www.nowcoder.com/discuss/932316204088180736)）；本轮追问：请介绍故障定位的整体工作链路，中间哪些部分是你具体负责、投入比较多的？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；本轮追问：如何排查锁定根因是流程设计问题，而不是 prompt 写法、模型版本等其他因素？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[同花顺一面 10.9](https://www.nowcoder.com/feed/main/detail/9bcb709926ff4fbdb522179049d5b6da)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[未注明公司 AI 全栈开发实习转正面试](https://www.nowcoder.com/feed/main/detail/facaecedc70e4fffbc4e556ba7b7998d)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)
+> 来源：点点互动/Agent开发秋招一面【阿里 Agent Infra 一面题库同题：模型与 Infra 故障归因】【[8.26百度二面](https://www.nowcoder.com/feed/main/detail/190c6c68414b491d856091e42aef2386)追问：根因定位的 Agent 能详细讲一下吗？】；本轮追问：模型和Agent工具调用中间的过程终止，可能会有哪些原因？（[本轮追问](https://www.nowcoder.com/feed/main/detail/89e9597f580840f5a6e9f740cc6b0b97)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)；[本轮来源](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)；本轮追问：讲一下你在这个项目里遇到最难定位的一个 Bad Case 是什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/ed25d2f60ddc4436b0139a7c52e62a61)）；[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)；本轮追问：你这个系统的订单量是不是很少？并发、服务运维、任务失败归因怎么做？（[Agent 开发面经](https://www.nowcoder.com/discuss/930572525178748928)）；本轮追问：对失败的任务怎么进行分析并且反过来迭代优化？（[华为AI开发二面](https://www.nowcoder.com/feed/main/detail/3b0187e22236408f90cc63dd6f9fad06)）；本轮追问：混合云故障排查如何确保 Agent 定位正确？（[中兴未来领军计划AI算法一面](https://www.nowcoder.com/discuss/932316204088180736)）；本轮追问：请介绍故障定位的整体工作链路，中间哪些部分是你具体负责、投入比较多的？（[度小满 AI 全栈二面](https://www.nowcoder.com/discuss/931952631340077056)）；本轮追问：如何排查锁定根因是流程设计问题，而不是 prompt 写法、模型版本等其他因素？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[快手二面](https://www.nowcoder.com/feed/main/detail/2e044b336930429a9667909a27026382)；[同花顺一面 10.9](https://www.nowcoder.com/feed/main/detail/9bcb709926ff4fbdb522179049d5b6da)；[携程 Agent 二面](https://www.nowcoder.com/feed/main/detail/fc1899a553c7462585f18749c4b37bbb)；[未注明公司 AI 全栈开发实习转正面试](https://www.nowcoder.com/feed/main/detail/facaecedc70e4fffbc4e556ba7b7998d)；[秋招 淘天 AI Agent / 大模型应用研发 一面面经](https://www.nowcoder.com/feed/main/detail/6d45897f57b0484eb9863bc991993866)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
 
 **新手答**：“可能是模型幻觉、工具报错或者网络超时，失败了就重试。”
 
@@ -1384,7 +1392,7 @@ Agent 的重试预算：
 
 ## Q：所有模型超时或故障时怎么兜底？什么时候用规则引擎，什么时候转人工，服务恢复后怎么回切？
 
-> 来源：商汤/大模型算法应用实习二面；拼多多 AI Agent 提前批二面（API Provider 故障切换、自动恢复与回切）；本轮追问：你说的工具层“兜底”具体是做什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/cd9443129c2a4b05ad4e6b630bf46ad6)；本轮追问：模型熔断切换怎么保证上下文一致？（[9.17 润科通用一面](https://www.nowcoder.com/feed/main/detail/f426a93495c34fd7a66a91d1e59bf2e7)）；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)
+> 来源：商汤/大模型算法应用实习二面；拼多多 AI Agent 提前批二面（API Provider 故障切换、自动恢复与回切）；本轮追问：你说的工具层“兜底”具体是做什么？（[本轮追问](https://www.nowcoder.com/feed/main/detail/bb8c28105f364770b57ff5eb5649cc60)）；[本轮来源](https://www.nowcoder.com/feed/main/detail/cd9443129c2a4b05ad4e6b630bf46ad6)；本轮追问：模型熔断切换怎么保证上下文一致？（[9.17 润科通用一面](https://www.nowcoder.com/feed/main/detail/f426a93495c34fd7a66a91d1e59bf2e7)）；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[大疆 AI 全栈开发一面](https://www.nowcoder.com/feed/main/detail/3f358c64eb5a4daaab07071e14a91bf1)；[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
 
 **新手答**：“超时就重试，重试失败就报错给用户。”
 
@@ -1442,13 +1450,15 @@ flowchart LR
 
 **追问补充**：搜索链路应拆分记录召回、重排、上下文拼接、模型生成和工具调用各阶段的耗时，并以端到端 P95/P99 设预算。超预算时可截断候选、减少检索量或并行调用；先返回缓存/规则结果，异步补全长答案，设置全链路超时并避免无界重试。
 
+**追问补充**：中途切换模型先核对上下文容量、工具格式和已提交动作。从最近一个明确完成的步骤继续；把故障注入同一批评测任务，分别统计恢复率、降级后的任务正确率和额外开销。
+
 **差距在哪**：新手只有“重试”和“报错”两个选项。高手设计了完整的降级链路（主模型 → 备用模型 → 规则引擎 → 人工），明确了每层的触发条件，且给出了服务恢复后的渐进回切策略。面试官考察的是生产级系统的韧性设计——不只是“重试”，而是完整的降级-兜底-恢复闭环。
 
 ---
 
 ## Q：工具失败后，哪些异常处理应由大模型参与，哪些必须由确定性程序控制？
 
-> 来源：影石创新 AI Agent 一面（2026-08-17）；本轮追问：当 Agent 回答失败、置信度不足或出现异常时，系统如何处理？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；本轮追问：如果一个非常长的任务运行到一半终止或出现异常，可以怎么处理？可以做哪些优化？（[本轮追问](https://www.nowcoder.com/discuss/927969546672046080)）；本轮追问：有考虑过把 Skill 拆分吗？哪些问题该由工程化解决、哪些该由大模型解决，如何判断？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)）；本轮追问：大模型给出规则之外的处理方案，如何区分是合理创新还是违规越权？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[未注明公司 技术面试（实习转正）](https://www.nowcoder.com/discuss/946807142583930880)
+> 来源：影石创新 AI Agent 一面（2026-08-17）；本轮追问：当 Agent 回答失败、置信度不足或出现异常时，系统如何处理？（[本轮追问](https://www.nowcoder.com/discuss/927597050630270976)）；本轮追问：如果一个非常长的任务运行到一半终止或出现异常，可以怎么处理？可以做哪些优化？（[本轮追问](https://www.nowcoder.com/discuss/927969546672046080)）；本轮追问：有考虑过把 Skill 拆分吗？哪些问题该由工程化解决、哪些该由大模型解决，如何判断？（[本轮追问](https://www.nowcoder.com/feed/main/detail/c366afaed5b84de2b05d70bc6f2b81f2)）；本轮追问：大模型给出规则之外的处理方案，如何区分是合理创新还是违规越权？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[虾皮agent开发一面](https://www.nowcoder.com/feed/main/detail/4d4b1c6d952942cea43417678fe5ea53)；[未注明公司 技术面试（实习转正）](https://www.nowcoder.com/discuss/946807142583930880)；[恒生聚源 AI 应用开发一、二面](https://www.nowcoder.com/discuss/958057148020240384)
 
 **新手答**：“把错误信息交给模型，让它决定重试还是换工具。”
 
@@ -1639,6 +1649,24 @@ flowchart TB
 
 ---
 
+## Q：如何设计可靠的 Webhook 投递保障？
+
+> 来源：[要务科技-面筋](https://www.nowcoder.com/discuss/926539013991796736)；[bilibili 数据平台部一面](https://www.nowcoder.com/feed/main/detail/74770f9698074de8a4e806910d9ddcc0)
+
+**新手答**：通常从发送重试、签名验真和幂等去重三方面保证可靠性。
+
+**高手答**：
+
+发送端持久化事件，采用指数退避、抖动和最大重试次数，失败进入死信队列；请求携带时间戳和 HMAC 签名，接收端校验时间窗防重放；事件带唯一 ID，接收端以数据库唯一键或幂等表去重。再配合超时、熔断、投递状态监控和人工补偿，明确“至少一次”语义及重复处理要求。
+
+**追问补充**：本地测试时，可由受控的公开接收服务先验收并入队，再由开发环境取回测试事件。生产接收端不应依赖某台开发机常在线。[GitHub 投递建议](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks)还说明了如何识别重送。
+
+**差距在哪**：考察是否覆盖投递可靠性、安全性和业务幂等三个层面。
+
+---
+
+
+
 ## Q：Agent 如何发现并处理未覆盖场景？
 
 > 来源：[字节一面](https://www.nowcoder.com/feed/main/detail/71da2b6d8a7b481bb1fa7eacd075281f)
@@ -1650,22 +1678,6 @@ flowchart TB
 Agent 需要把“未覆盖场景”当作可观测的失败类型，而不是只依赖模型自我判断：记录脱敏后的输入、计划、工具调用、结果、拒答或转人工原因，并用低置信度、异常输出、用户纠正和任务未完成信号触发复盘。处理上应优先安全降级，例如澄清问题、限制工具权限、返回可验证的部分结果或转人工，避免猜测执行高风险操作。将线上样本分层加入回放集和对抗集，离线评估成功率、误用率、拒答质量与成本，再灰度发布并监控回归。主要权衡是覆盖率、延迟、成本与安全边界；自动补规则可能过拟合，必须保留版本化配置、回滚和人工审核。
 
 **差距在哪**：浅层回答只会说“补充规则和人工兜底”，深层回答还要说明如何观测漏场景、如何安全降级，以及如何用分层评估和灰度验证改动。
-
-## Q：如何设计可靠的 Webhook 投递保障？
-
-> 来源：[要务科技-面筋](https://www.nowcoder.com/discuss/926539013991796736)
-
-**新手答**：通常从发送重试、签名验真和幂等去重三方面保证可靠性。
-
-**高手答**：
-
-发送端持久化事件，采用指数退避、抖动和最大重试次数，失败进入死信队列；请求携带时间戳和 HMAC 签名，接收端校验时间窗防重放；事件带唯一 ID，接收端以数据库唯一键或幂等表去重。再配合超时、熔断、投递状态监控和人工补偿，明确“至少一次”语义及重复处理要求。
-
-**差距在哪**：考察是否覆盖投递可靠性、安全性和业务幂等三个层面。
-
----
-
-
 
 ## Q：如何识别和防范外部 Skill 的供应链安全风险？
 
