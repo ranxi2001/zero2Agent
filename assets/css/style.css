@@ -1375,13 +1375,15 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
    赞助商区块（Hero 内紧贴按钮下方，横线分隔，广告位样式）
    ============================================= */
 .hero-sponsor {
-    margin-top: 28px;
-    max-width: 560px;
+    margin: 28px auto 0;
+    width: fit-content;
+    max-width: 100%;
 }
 .hero-sponsor-divider {
     display: flex;
     align-items: center;
     gap: 14px;
+    width: 100%;
     margin-bottom: 14px;
 }
 .hero-sponsor-line {
@@ -1434,6 +1436,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
 .sponsor-desc {
     font-size: 0.82rem;
     color: var(--text-secondary);
+    white-space: nowrap;
 }
 .sponsor-cta {
     margin-left: auto;
@@ -1454,5 +1457,8 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
     }
     .sponsor-cta {
         margin-left: 0;
+    }
+    .sponsor-desc {
+        white-space: normal;
     }
 }
