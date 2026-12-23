@@ -1411,6 +1411,15 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
     border-color: var(--text-tertiary);
     background: var(--surface-hover);
 }
+.sponsor-logo {
+    flex: none;
+}
+.sponsor-logo img {
+    display: block;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+}
 .sponsor-info {
     display: flex;
     flex-direction: column;

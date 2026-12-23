@@ -12,6 +12,8 @@
 
 </div>
 
+> **赞助商**：<img src="assets/images/sponsor-tosky.png" width="18" alt="Tosky"> [Tosky · AI API 服务](https://tosky.io/) — Claude / GPT / Gemini 一个 Key 全部搞定，按量付费，不降智，全网最低价
+
 ---
 
 ## 📗 绿皮书发布
